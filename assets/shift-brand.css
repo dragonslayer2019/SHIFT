@@ -299,7 +299,7 @@
   max-width: 100%;
   padding: 0.8rem 0;
   border: none;
-  color: rgb(var(--color-button));
+  color: rgb(var(--color-foreground));
   background: transparent;
   gap: 0.8rem;
 }
@@ -314,7 +314,7 @@
 }
 
 .product-grid .quick-add .quick-add__submit[disabled] {
-  color: rgb(var(--color-foreground));
+  opacity: 0.75;
 }
 
 .product-grid .quick-add__submit .shift-add-icon {
