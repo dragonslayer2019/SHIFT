@@ -1,12 +1,13 @@
 {% doc %}
   Renders a header drawer menu for mobile and desktop.
 
+  @param {linklist} menu - Selected navigation menu.
   @param {boolean} [show_country_selector] - Whether to render the country selector in the drawer.
   @param {boolean} [show_language_selector] - Whether to render the language selector in the drawer.
   @param {boolean} [show_social_links] - Whether to render social links list in the drawer.
 
   @example
-  {% render 'header-drawer', show_language_selector: true %}
+  {% render 'header-drawer', menu: section.settings.menu, show_language_selector: true %}
 {% enddoc %}
 
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
@@ -25,7 +26,15 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- for link in section.settings.menu.links -%}
+              {%- if menu.handle == 'main-menu' -%}
+                {%- render 'shift-header-links', menu: menu, drawer: true -%}
+              {%- endif -%}
+              {%- for link in menu.links -%}
+                {%- if menu.handle == 'main-menu' and link.links == blank -%}
+                  {%- if link.url == routes.root_url or link.url == routes.all_products_collection_url and collections.catalog != blank -%}
+                    {%- continue -%}
+                  {%- endif -%}
+                {%- endif -%}
                 <li>
                   {%- if link.links != blank -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">

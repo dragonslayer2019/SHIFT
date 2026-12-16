@@ -4,15 +4,14 @@
       "type": "shift-hero",
       "settings": {
         "eyebrow": "",
-        "heading": "Small-space goods that earn their place.",
-        "text": "<p>Useful pieces for rental living rooms and hardworking desks.</p>",
-        "primary_label": "Shop the catalog",
+        "heading": "Come home to <em>your own pace.</em>",
+        "text": "<p>Thoughtful finds for small homes, from the desk you work at to the corner you unwind in.</p>",
+        "primary_label": "Shop the collection",
         "primary_link": "shopify://collections/catalog",
         "secondary_label": "",
         "secondary_link": "",
         "color_scheme": "scheme-1",
-        "image": "shopify://shop_images/shift-home-hero.jpg",
-        "image_alt": "Warm compact apartment arranged for everyday living"
+        "image_alt": "Evening light on a yellow phone stand, an open book and a reading lamp in a Japanese apartment"
       }
     },
     "space_paths": {

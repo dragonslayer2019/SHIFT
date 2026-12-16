@@ -2,12 +2,20 @@
   Renders a standard dropdown style menu for the header.
 
   Usage:
-  {% render 'header-dropdown-menu' %}
+  {% render 'header-dropdown-menu', menu: section.settings.menu %}
 {% endcomment %}
 
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
-    {%- for link in section.settings.menu.links -%}
+    {%- if menu.handle == 'main-menu' -%}
+      {%- render 'shift-header-links', menu: menu, drawer: false -%}
+    {%- endif -%}
+    {%- for link in menu.links -%}
+      {%- if menu.handle == 'main-menu' and link.links == blank -%}
+        {%- if link.url == routes.root_url or link.url == routes.all_products_collection_url and collections.catalog != blank -%}
+          {%- continue -%}
+        {%- endif -%}
+      {%- endif -%}
       <li>
         {%- if link.links != blank -%}
           <header-menu>

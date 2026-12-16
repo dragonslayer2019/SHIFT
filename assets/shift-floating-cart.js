@@ -7,7 +7,7 @@ if (!customElements.get('shift-floating-cart')) {
         this.count = this.querySelector('.shift-floating-cart__count');
         this.liveText = this.querySelector('[data-cart-live-text]');
         this.drawer = document.querySelector('cart-drawer');
-        this.lastCount = Number(this.count?.textContent) || 0;
+        this.lastCount = parseInt(this.count?.textContent, 10) || 0;
 
         this.button?.addEventListener('click', () => {
           if (this.drawer?.open) {
@@ -30,7 +30,7 @@ if (!customElements.get('shift-floating-cart')) {
           });
         }
 
-        this.headerRoot = document.querySelector('header');
+        this.headerRoot = document.querySelector('header.header');
         if (this.headerRoot) {
           this.headerObserver = new MutationObserver(() => this.syncFromHeader());
           this.headerObserver.observe(this.headerRoot, { childList: true, subtree: true });
@@ -44,17 +44,20 @@ if (!customElements.get('shift-floating-cart')) {
       }
 
       syncDrawerState() {
-        this.hidden = this.drawer?.classList.contains('active') || false;
+        this.hidden = this.lastCount === 0 || this.drawer?.classList.contains('active') || false;
       }
 
       syncFromHeader() {
         const headerCount = document.querySelector('#cart-icon-bubble .cart-count-bubble [aria-hidden="true"]');
+        const bubble = document.querySelector('#cart-icon-bubble .cart-count-bubble');
+        if (bubble && !headerCount) return;
         const itemCount = headerCount ? Number(headerCount.textContent.trim()) : 0;
         if (Number.isInteger(itemCount) && itemCount !== this.lastCount) this.updateCount(itemCount, true);
       }
 
       updateCount(itemCount, announce = false) {
         this.lastCount = itemCount;
+        this.syncDrawerState();
         this.count.textContent = itemCount > 99 ? '99+' : String(itemCount);
         this.button.setAttribute('aria-label', `Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`);
         if (announce) this.liveText.textContent = `Cart updated: ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;

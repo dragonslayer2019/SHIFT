@@ -1,7 +1,7 @@
 {{ 'section-shift-home.css' | asset_url | stylesheet_tag }}
 
 <section class="shift-section shift-section--hero color-{{ section.settings.color_scheme }} gradient">
-  <div class="shift-section__inner shift-hero__inner page-width">
+  <div class="shift-section__inner shift-hero__inner">
     <div class="shift-hero__grid">
       <div class="shift-hero__merchandise">
         {%- if section.settings.image != blank -%}
@@ -11,26 +11,31 @@
               | image_url: width: 2000
               | image_tag:
                 widths: '550, 750, 1100, 1500, 2000',
-                sizes: '(min-width: 990px) calc(100vw - 10rem), 100vw',
+                sizes: '(min-width: 750px) 58vw, 100vw',
                 fetchpriority: 'high',
                 class: 'shift-hero__image',
                 alt: section.settings.image_alt
             }}
           </div>
         {%- else -%}
-          <div class="shift-hero__media shift-hero__placeholder shift-placeholder" role="img" aria-label="Products not configured">
-            <span class="shift-placeholder__label">Scene image not configured</span>
-            <div>
-              <p class="shift-placeholder__title">Show small-space life.</p>
-              <p class="shift-placeholder__text">Add an editable apartment scene in the theme editor.</p>
-            </div>
+          <div class="shift-hero__media">
+            <img
+              class="shift-hero__image"
+              src="{{ 'shift-homecoming.webp' | asset_url }}"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              alt="{{ section.settings.image_alt | escape }}"
+            >
           </div>
         {%- endif -%}
       </div>
 
-      <span class="shift-hero__scrim" aria-hidden="true"></span>
-
       <div class="shift-hero__copy">
+        <svg class="shift-hero__sun" viewBox="0 0 68 36" fill="none" aria-hidden="true">
+          <path d="M19 29a15 15 0 0 1 30 0Z" fill="currentColor"/>
+          <path d="M2 29h64M15 34h38M34 3v6M21 6l3 6M47 6l-3 6M10 16l6 3M58 16l-6 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
         {%- if section.settings.eyebrow != blank -%}
           <p class="shift-kicker">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
@@ -47,6 +52,7 @@
               {% if section.settings.primary_link != blank %}href="{{ section.settings.primary_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
             >
               {{ section.settings.primary_label | escape }}
+              <span class="svg-wrapper" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
             </a>
           {%- endif -%}
           {%- if section.settings.secondary_label != blank -%}
