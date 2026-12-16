@@ -1,0 +1,81 @@
+.shift-founder__inner {
+  display: grid;
+  align-items: center;
+  gap: 2.8rem;
+  padding-block: clamp(4rem, 6vw, 8rem);
+}
+
+.shift-founder__figure {
+  margin: 0;
+}
+
+.shift-founder__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--shift-radius-sm);
+}
+
+.shift-founder__figure figcaption {
+  margin-top: 0.8rem;
+  color: rgba(var(--color-foreground), 0.74);
+  font-size: 1.25rem;
+  letter-spacing: 0.025em;
+}
+
+.shift-founder__letter {
+  max-width: 52rem;
+}
+
+.shift-founder__label {
+  margin: 0 0 1.6rem;
+  font-size: 1.2rem;
+  font-weight: var(--shift-weight-semibold);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.shift-founder__letter h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(3.4rem, 3.7vw, 5.4rem);
+  line-height: 1.05;
+  letter-spacing: var(--shift-tracking-display);
+  text-wrap: balance;
+}
+
+.shift-founder__body {
+  font-size: clamp(1.6rem, 1.24vw, 1.8rem);
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.shift-founder__body p {
+  margin-block: 0 1.2rem;
+}
+
+.shift-founder__signature {
+  margin: 1.6rem 0 0.8rem;
+  font: italic var(--font-heading-weight) 2.6rem/1.2 var(--shift-font-display);
+}
+
+@media screen and (min-width: 990px) {
+  .shift-founder__inner {
+    grid-template-columns: 1.08fr 1fr;
+    gap: clamp(4rem, 6vw, 9rem);
+  }
+
+  .shift-founder__figure img {
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .shift-founder__inner {
+    max-width: 74rem;
+  }
+
+  .shift-founder__letter {
+    max-width: none;
+  }
+}

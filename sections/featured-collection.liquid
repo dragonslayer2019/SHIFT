@@ -70,7 +70,7 @@
 -%}
 
 <div
-  class="shift-commerce{% if section.settings.enable_shift_home_motion %} shift-commerce--motion{% endif %} color-{{ section.settings.color_scheme }} isolate gradient"
+  class="shift-commerce{% if section.settings.catalog_link != blank %} shift-favorites{% endif %}{% if section.settings.enable_shift_home_motion %} shift-commerce--motion{% endif %} color-{{ section.settings.color_scheme }} isolate gradient"
 >
   <div
     class="collection{% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %} section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}"
@@ -82,6 +82,11 @@
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           {{ section.settings.title }}
         </h2>
+      {%- endif -%}
+      {%- if section.settings.catalog_link != blank -%}
+        <a class="shift-editorial-link" href="{{ section.settings.catalog_link }}">
+          Shop all <span aria-hidden="true">→</span>
+        </a>
       {%- endif -%}
       {%- if section.settings.show_description -%}
         {%- if section.settings.description != blank -%}
@@ -99,7 +104,7 @@
 
     {%- if section.settings.collection == blank and section.settings.show_shift_empty_state -%}
       <div class="shift-featured-empty page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <p class="shift-featured-empty__label">Collection not selected</p>
+        {%- if request.design_mode -%}<p class="shift-featured-empty__label">Collection not selected</p>{%- endif -%}
         <p class="shift-featured-empty__heading h2">{{ section.settings.empty_state_heading | escape }}</p>
         <div class="shift-featured-empty__text rte">{{ section.settings.empty_state_text }}</div>
         {%- if request.design_mode -%}
@@ -256,6 +261,7 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    { "type": "url", "id": "catalog_link", "label": "Shop all link beside heading" },
     {
       "type": "collection",
       "id": "collection",

@@ -63,8 +63,12 @@
             {%- if product != blank -%}
               <li class="shift-layered__product">
                 <a class="shift-layered__product-link" href="{{ product.url }}">
-                  <span class="shift-layered__product-title">{{ product.title | escape }}</span>
-                  <span class="shift-layered__product-price">{{ product.price | money }}</span>
+                  <span class="shift-layered__product-title">
+                    {{ product.title | escape }}
+                    {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
+                    {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
+                  </span>
+                  <span class="shift-layered__product-price">{{ product.price | money }} <span aria-hidden="true">→</span></span>
                 </a>
               </li>
             {%- endif -%}
