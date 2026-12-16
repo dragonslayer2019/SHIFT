@@ -105,6 +105,8 @@
                     width="{{ card_product.media[1].width }}"
                     height="{{ card_product.media[1].height }}"
                   >
+                {%- elsif show_secondary_image -%}
+                  {% render 'shift-scene', item: card_product, decorative: true %}
                 {%- endif -%}
               </div>
             </div>

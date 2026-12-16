@@ -5,6 +5,12 @@
   assign story_copy = product.metafields.custom.use_case
   if story_copy == blank
     case product.handle
+      when 'the-pocket-tile'
+        assign story_copy = 'Down to the last spoonful of coffee? Keep a pencil and a few cards on the fridge to start the next shopping list.'
+      when 'the-note-bloom'
+        assign story_copy = 'A tiny drawing from someone you love can make you smile every time you reach for the milk.'
+      when 'the-key-perch'
+        assign story_copy = 'Hang up your key as you put the kettle on. Tomorrow morning, you’ll know just where to find it.'
       when 'the-little-horizon'
         assign story_copy = 'A phone within sight, a little more room for your notebook. The low arch gives your phone a spot of its own beside the keyboard.'
       when 'the-pebble-pause'
@@ -15,10 +21,14 @@
   endif
 -%}
 
-{%- if story_media != blank and story_media.preview_image != blank -%}
+{%- capture scene -%}{% render 'shift-scene', item: product %}{%- endcapture -%}
+{%- if story_media.preview_image != blank or scene != blank -%}
   <section class="shift-commerce shift-product-story color-{{ section.settings.color_scheme }} gradient" aria-labelledby="ShiftProductStory-{{ section.id }}">
     <div class="shift-product-story__inner page-width">
       <div class="shift-product-story__media">
+        {%- if scene != blank -%}
+          {{ scene }}
+        {%- else -%}
         {{
           story_media.preview_image
           | image_url: width: 1600
@@ -28,10 +38,12 @@
             loading: 'lazy',
             alt: story_media.alt
         }}
+        {%- endif -%}
       </div>
       <div class="shift-product-story__copy">
         <h2 id="ShiftProductStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
         {%- if story_copy != blank -%}<p>{{ story_copy | escape }}</p>{%- endif -%}
+        {%- if scene != blank -%}<small>AI illustration of the concept design</small>{%- endif -%}
       </div>
     </div>
   </section>

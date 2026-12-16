@@ -1,0 +1,22 @@
+{% doc %}
+  Optional concept scene for a single-image product. Native media takes priority.
+  @param {product} item - Product to illustrate
+  @param {boolean} [decorative] - Hide redundant hover imagery from screen readers
+{% enddoc %}
+{%- if item.media.size == 1 -%}
+  {%- liquid
+    case item.handle
+      when 'the-pocket-tile'
+        assign description = 'A hand taking a pencil from the sage pocket on a refrigerator'
+      when 'the-note-bloom'
+        assign description = 'A yellow flower clip holding a pencil drawing of a tomato'
+      when 'the-key-perch'
+        assign description = 'A hand reaching for a brass key on the arched hook'
+    endcase
+  -%}
+  {%- if description != blank -%}
+    {%- assign scene = item.handle | replace_first: 'the-', 'shift-' | append: '.webp' -%}
+    <img src="{{ scene | asset_url }}" width="1448" height="1086" class="motion-reduce shift-scene"
+      loading="lazy" alt="{% unless decorative %}{{ description | escape }}{% endunless %}">
+  {%- endif -%}
+{%- endif -%}
