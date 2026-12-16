@@ -16,7 +16,7 @@
 .shift-wishlist-button--card .shift-wishlist-button__control {
   border: 0;
   box-shadow: none;
-  background: radial-gradient(circle, rgb(var(--color-background) / 0.96) 56%, transparent 58%);
+  background: radial-gradient(circle, rgba(var(--color-background), 0.96) 56%, transparent 58%);
 }
 
 .shift-wishlist-button--card .shift-wishlist-button__icon,
