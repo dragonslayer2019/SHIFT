@@ -68,7 +68,7 @@
                     {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
                     {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
                   </span>
-                  <span class="shift-layered__product-price">{{ product.price | money }} <span aria-hidden="true">→</span></span>
+                  <span class="shift-layered__product-price">{% if settings.currency_code_enabled %}{{ product.price | money_with_currency }}{% else %}{{ product.price | money }}{% endif %} <span aria-hidden="true">→</span></span>
                 </a>
               </li>
             {%- endif -%}

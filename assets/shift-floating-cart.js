@@ -32,6 +32,14 @@ if (!customElements.get('shift-floating-cart')) {
 
         this.headerRoot = document.querySelector('header.header');
         if (this.headerRoot) {
+          const headerCart = this.headerRoot.querySelector('#cart-icon-bubble');
+          if (headerCart && 'IntersectionObserver' in window) {
+            this.cartObserver = new IntersectionObserver(([entry]) => {
+              this.headerCartVisible = entry.isIntersecting;
+              this.syncDrawerState();
+            });
+            this.cartObserver.observe(headerCart);
+          }
           this.headerObserver = new MutationObserver(() => this.syncFromHeader());
           this.headerObserver.observe(this.headerRoot, { childList: true, subtree: true });
         }
@@ -41,10 +49,11 @@ if (!customElements.get('shift-floating-cart')) {
         this.unsubscribe?.();
         this.drawerObserver?.disconnect();
         this.headerObserver?.disconnect();
+        this.cartObserver?.disconnect();
       }
 
       syncDrawerState() {
-        this.hidden = this.lastCount === 0 || this.drawer?.classList.contains('active') || false;
+        this.hidden = this.lastCount === 0 || this.headerCartVisible || !!this.drawer?.classList.contains('active');
       }
 
       syncFromHeader() {

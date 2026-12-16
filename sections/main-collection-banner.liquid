@@ -20,6 +20,19 @@
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}
+      {%- assign spaces = 'catalog,living-spaces,desk-spaces' | split: ',' -%}
+      {%- if spaces contains collection.handle -%}
+        <nav class="shift-space-nav" aria-label="Shop by space">
+          {%- for handle in spaces -%}
+            {%- assign space = collections[handle] -%}
+            {%- if space != blank -%}
+              <a href="{{ space.url }}"{% if space.handle == collection.handle %} aria-current="page"{% endif %}>
+                {%- if handle == 'catalog' -%}Shop all{%- else -%}{{ space.title | escape }}{%- endif -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
     </div>
 
     {%- if section.settings.show_collection_image and collection.image -%}

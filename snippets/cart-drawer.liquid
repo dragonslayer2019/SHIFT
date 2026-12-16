@@ -165,6 +165,9 @@
                             -%}
                           </div>
 
+                          {%- capture purpose -%}{% render 'shift-product-use', item: item.product %}{%- endcapture -%}
+                          {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
+
                           {%- if item.original_price != item.final_price -%}
                             <div class="cart-item__discounted-prices">
                               <span class="visually-hidden">

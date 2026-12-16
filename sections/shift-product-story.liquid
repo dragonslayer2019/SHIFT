@@ -3,8 +3,15 @@
 {%- liquid
   assign story_media = product.media[1]
   assign story_copy = product.metafields.custom.use_case
-  if story_copy == blank and product.description != blank
-    assign story_copy = product.description | strip_html | split: '.' | first | append: '.'
+  if story_copy == blank
+    case product.handle
+      when 'the-little-horizon'
+        assign story_copy = 'A phone within sight, a little more room for your notebook. The low arch gives your phone a spot of its own beside the keyboard.'
+      when 'the-pebble-pause'
+        assign story_copy = 'Between the last line of one page and the first of the next, rest your pen in the shallow groove.'
+      when 'the-cloud-rest'
+        assign story_copy = 'Unplug for the evening and leave the cable in the curve of the cloud, ready for tomorrow.'
+    endcase
   endif
 -%}
 
@@ -17,7 +24,7 @@
           | image_url: width: 1600
           | image_tag:
             widths: '550, 750, 1100, 1500',
-            sizes: '(min-width: 750px) 58vw, 100vw',
+            sizes: '(min-width: 1300px) 660px, (min-width: 750px) 55vw, 100vw',
             loading: 'lazy',
             alt: story_media.alt
         }}
