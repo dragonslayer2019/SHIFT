@@ -19,7 +19,7 @@
     else
       assign target = collections[destination]
     endif
-    if target.url == blank or existing_urls contains target.url
+    if target.url == blank or destination != 'catalog' and existing_urls contains target.url
       continue
     endif
   -%}
