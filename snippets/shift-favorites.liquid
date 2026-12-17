@@ -1,0 +1,48 @@
+{% doc %}
+  Illustrated product carousel with a static grid fallback.
+  @param {section} section - Featured collection settings.
+{% enddoc %}
+<shift-favorites class="page-width" role="region" aria-label="{{ section.settings.title | strip_html | escape }}" aria-roledescription="carousel">
+  <div class="paper-controls" hidden>
+    <button type="button" data-play aria-label="Pause slideshow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path data-pause-icon d="M8 5v14M16 5v14"/><path data-play-icon d="M6 4l13 8-13 8z"/></svg>
+    </button>
+    <button type="button" data-step="-1" aria-label="Previous product">←</button>
+    <span data-count></span>
+    <button type="button" data-step="1" aria-label="Next product">→</button>
+  </div>
+  <ul class="paper-deck product-grid grid grid--3-col-desktop grid--1-col-tablet-down" role="list">
+    {%- liquid
+      assign pieces = section.settings.collection.products
+      case section.settings.product_order
+        when 'title_ascending'
+          assign pieces = pieces | sort: 'title'
+        when 'title_descending'
+          assign pieces = pieces | sort: 'title' | reverse
+        when 'price_ascending'
+          assign pieces = pieces | sort: 'price'
+        when 'price_descending'
+          assign pieces = pieces | sort: 'price' | reverse
+      endcase
+    -%}
+    {% for piece in pieces limit: section.settings.products_to_show %}
+      <li class="grid__item" data-title="{{ piece.title | escape }}">
+        {% render 'card-product',
+          card_product: piece,
+          media_aspect_ratio: section.settings.image_ratio,
+          image_shape: section.settings.image_shape,
+          lazy_load: true,
+          show_vendor: section.settings.show_vendor,
+          show_rating: section.settings.show_rating,
+          skip_styles: skip_styles,
+          section_id: section.id,
+          quick_add: section.settings.quick_add,
+          paper_feature: true,
+          product_view_context: 'collection'
+        %}
+      </li>
+      {% assign skip_styles = true %}
+    {% endfor %}
+  </ul>
+  <span class="visually-hidden" role="status"></span>
+</shift-favorites>

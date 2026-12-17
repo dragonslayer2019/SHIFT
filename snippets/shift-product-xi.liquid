@@ -1,0 +1,23 @@
+{% doc %}
+  Paper illustration paired with a catalog item.
+  @param {product} item - Product shown in the main photograph.
+{% enddoc %}
+{%- liquid
+  case item.handle
+    when 'the-little-horizon'
+      assign pose = 'phone'
+    when 'the-pebble-pause'
+      assign pose = 'write'
+    when 'the-cloud-rest'
+      assign pose = 'cable'
+    when 'the-key-perch'
+      assign pose = 'key'
+    when 'the-note-bloom'
+      assign pose = 'note'
+    when 'the-pocket-tile'
+      assign pose = 'read'
+    else
+      assign pose = 'hello'
+  endcase
+  render 'shift-xi', pose: pose
+-%}

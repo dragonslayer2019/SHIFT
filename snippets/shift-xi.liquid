@@ -2,7 +2,6 @@
   Decorative illustrated resident of the SHIFT apartment.
   @param {string} pose - Name of the illustration.
 {% enddoc %}
-{%- if request.page_type == 'index' -%}
 {%- assign character = pose | prepend: 'shift-xi-' | append: '.webp' -%}
 <shift-xi aria-hidden="true" data-pose="{{ pose }}">
   <img src="{{ character | asset_url }}" width="350" height="350" alt="" loading="lazy" draggable="false">
@@ -19,4 +18,3 @@
     {%- endcase -%}
   </svg>
 </shift-xi>
-{%- endif -%}
