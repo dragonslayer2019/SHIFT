@@ -32,10 +32,7 @@
       </div>
 
       <div class="shift-hero__copy">
-        <svg class="shift-hero__sun" viewBox="0 0 68 36" fill="none" aria-hidden="true">
-          <path d="M19 29a15 15 0 0 1 30 0Z" fill="currentColor"/>
-          <path d="M2 29h64M15 34h38M34 3v6M21 6l3 6M47 6l-3 6M10 16l6 3M58 16l-6 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
+        {% render 'shift-evening', scene: 'catalog' %}
         {%- if section.settings.eyebrow != blank -%}
           <p class="shift-kicker">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}

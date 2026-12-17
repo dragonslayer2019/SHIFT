@@ -41,6 +41,12 @@
         {%- endif -%}
       </div>
       <div class="shift-product-story__copy">
+        {%- assign memberships = product.collections | map: 'handle' -%}
+        {%- if memberships contains 'desk-spaces' -%}
+          {% render 'shift-evening', scene: 'desk-spaces' %}
+        {%- elsif memberships contains 'living-spaces' -%}
+          {% render 'shift-evening', scene: 'living-spaces' %}
+        {%- endif -%}
         <h2 id="ShiftProductStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
         {%- if story_copy != blank -%}<p>{{ story_copy | escape }}</p>{%- endif -%}
         {%- if scene != blank -%}<small>AI illustration of the concept design</small>{%- endif -%}

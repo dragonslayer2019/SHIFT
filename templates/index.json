@@ -5,7 +5,7 @@
       "settings": {
         "eyebrow": "",
         "heading": "Come home to <em>your own pace.</em>",
-        "text": "<p>Thoughtful finds for small homes, from the desk you work at to the corner you unwind in.</p>",
+        "text": "<p>Small things for small homes. A place to set down your keys, put away work and start your evening.</p>",
         "primary_label": "Shop the collection",
         "primary_link": "shopify://collections/catalog",
         "secondary_label": "",
@@ -18,10 +18,10 @@
       "type": "shift-space-paths",
       "blocks": {
         "living": { "type": "space", "settings": { "heading": "Living spaces", "text": "A place for your keys, the grocery list and that note you meant to keep.", "context_label": "", "link_label": "Shop living spaces", "link": "shopify://collections/living-spaces", "image": "shopify://shop_images/shift-living-spaces.jpg" } },
-        "desk": { "type": "space", "settings": { "heading": "Desk spaces", "text": "Keep a pen close and the cables in place, then make room for the evening.", "context_label": "", "link_label": "Shop desk spaces", "link": "shopify://collections/desk-spaces", "image": "shopify://shop_images/shift-desk-spaces.jpg" } }
+        "desk": { "type": "space", "settings": { "heading": "Desk spaces", "text": "A pen by your notebook, a cable where you left it, and room to close the laptop.", "context_label": "", "link_label": "Shop desk spaces", "link": "shopify://collections/desk-spaces", "image": "shopify://shop_images/shift-desk-spaces.jpg" } }
       },
       "block_order": ["living", "desk"],
-      "settings": { "eyebrow": "", "heading": "Shop by space", "text": "", "color_scheme": "scheme-1" }
+      "settings": { "eyebrow": "", "heading": "Find your corner", "text": "", "color_scheme": "scheme-1" }
     },
     "founder_letter": {
       "type": "shift-founder",
@@ -39,7 +39,7 @@
     "top_sellers": {
       "type": "featured-collection",
       "settings": {
-        "title": "Everyday favorites",
+        "title": "Everyday <em>favorites</em>",
         "catalog_link": "shopify://collections/catalog",
         "heading_size": "h1",
         "show_description": false,

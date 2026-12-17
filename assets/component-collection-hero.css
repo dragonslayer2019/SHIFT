@@ -135,3 +135,24 @@
   border-color: rgb(var(--color-button));
   color: rgb(var(--color-button));
 }
+
+.collection-hero__text-wrapper > .shift-evening {
+  float: right;
+  width: clamp(9rem, 16vw, 22rem);
+  margin: 0 0 0.8rem 2rem;
+}
+
+.collection-hero__text-wrapper .shift-space-nav {
+  clear: both;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-hero__text-wrapper > .shift-evening {
+    width: 7.6rem;
+    margin-left: 0.6rem;
+  }
+
+  .collection-hero__text-wrapper > .shift-evening ~ .collection-hero__description {
+    clear: both;
+  }
+}

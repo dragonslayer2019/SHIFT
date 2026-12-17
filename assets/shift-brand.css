@@ -495,3 +495,48 @@ cart-drawer.is-empty .drawer__inner {
   margin-top: 0;
   font-size: 1.4rem;
 }
+
+/* The evening illustrations share one baseline and use the local paper colour. */
+.shift-evening {
+  display: block;
+  width: 10rem;
+  height: auto;
+  color: rgb(var(--color-foreground));
+  pointer-events: none;
+}
+
+.shift-evening__clay { fill: #c35f3e; }
+.shift-evening__sage { fill: #92a185; }
+.shift-evening__light { fill: #efc773; opacity: 0.4; }
+.shift-evening__paper { fill: rgb(var(--color-background)); }
+.shift-evening__rays { stroke: #b24f32; stroke-width: 2.6; }
+
+.shift-dusk {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.6rem;
+}
+
+.shift-dusk::before,
+.shift-dusk::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid rgba(var(--color-foreground), 0.18);
+  align-self: end;
+  margin-bottom: 0.9rem;
+}
+
+.shift-dusk .shift-evening {
+  width: 13rem;
+}
+
+.shift-dusk + .footer__content-bottom {
+  border: none;
+  padding-top: 0;
+}
+
+.shift-product-story__copy .shift-evening {
+  width: 12rem;
+  margin-left: -0.5rem;
+}
