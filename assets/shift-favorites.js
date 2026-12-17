@@ -13,16 +13,23 @@ if (!customElements.get('shift-favorites')) {
       let index = 0;
       let playing = !motion.matches;
       let visible = false;
-      let hover = false;
-      let timer;
+      // The ring itself is the clock. Pausing it also suspends the next slide.
+      const clock = play.querySelector('[data-remaining]').animate(
+        [{ strokeDashoffset: '0' }, { strokeDashoffset: '100' }],
+        { duration: 4000, fill: 'both' }
+      );
+      clock.pause();
+      const overlays = [...document.querySelectorAll('dialog, cart-drawer, quick-add-modal')];
+      const blocked = () => overlays.some((node) => node.matches('dialog[open], cart-drawer.active, quick-add-modal[open]'));
+      let pressing = false;
       const schedule = () => {
-        clearTimeout(timer);
-        if (!playing || !visible || hover || document.hidden) return;
-        timer = setTimeout(() => {
-          if (document.querySelector('dialog[open], cart-drawer.active, quick-add-modal[open]')) schedule();
-          else show(1);
-        }, 6500);
+        if (playing && visible && !pressing && !document.hidden && !blocked()) clock.play();
+        else clock.pause();
       };
+      const overlaysChanged = new MutationObserver(schedule);
+      overlays.forEach((node) => overlaysChanged.observe(node, {
+        attributes: true, attributeFilter: ['open', 'class'],
+      }));
       const setPlay = (value) => {
         playing = value;
         play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
@@ -30,6 +37,7 @@ if (!customElements.get('shift-favorites')) {
         schedule();
       };
       const show = (delta) => {
+        clock.currentTime = 0;
         index = (index + delta + n) % n;
         slides.forEach((slide, i) => {
           const distance = (i - index + n) % n;
@@ -42,8 +50,8 @@ if (!customElements.get('shift-favorites')) {
         if (!playing) this.querySelector('[role=status]').textContent = slides[index].dataset.title;
         schedule();
       };
+      clock.onfinish = () => show(1);
       const step = (direction) => {
-        setPlay(false);
         if (deck.contains(document.activeElement)) controls.querySelector('[data-step="' + direction + '"]').focus({preventScroll:true});
         show(direction);
       };
@@ -54,15 +62,25 @@ if (!customElements.get('shift-favorites')) {
         event.preventDefault();
         step(event.key === 'ArrowRight' ? 1 : -1);
       });
-      on(this, 'focusin', ({target}) => { if (!play.contains(target)) setPlay(false); });
-      on(this, 'pointerenter', (event) => { hover = event.pointerType === 'mouse'; schedule(); });
-      on(this, 'pointerleave', () => { hover = false; schedule(); });
+      on(this, 'focusin', ({target}) => {
+        if (!play.contains(target) && target.matches(':focus-visible')) setPlay(false);
+      });
+      const release = () => {
+        if (!pressing) return;
+        pressing = false;
+        schedule();
+      };
+      on(window, 'pointerup', release);
+      on(window, 'pointercancel', release);
+      on(window, 'blur', release);
       on(document, 'visibilitychange', schedule);
       on(motion, 'change', () => setPlay(false));
       let start;
       let swiped = false;
       on(deck, 'pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
+        pressing = true;
+        schedule();
         swiped = false;
         start = [event.clientX, event.clientY];
       });
@@ -88,15 +106,20 @@ if (!customElements.get('shift-favorites')) {
         }
       }, {capture:true, signal:abort.signal});
       const watcher = new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= .35;
+        visible = entry.isIntersecting && entry.intersectionRatio >= .2;
         schedule();
-      }, {threshold:[0,.35]});
+      }, {threshold:[0,.2]});
       watcher.observe(this);
       this.setAttribute('data-ready', '');
       controls.hidden = false;
       show(0);
       setPlay(playing);
-      this.cleanup = () => { abort.abort(); watcher.disconnect(); clearTimeout(timer); };
+      this.cleanup = () => {
+        abort.abort();
+        watcher.disconnect();
+        overlaysChanged.disconnect();
+        clock.cancel();
+      };
     }
     disconnectedCallback() { this.cleanup?.(); }
   });

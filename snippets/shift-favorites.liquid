@@ -5,6 +5,10 @@
 <shift-favorites class="page-width" role="region" aria-label="{{ section.settings.title | strip_html | escape }}" aria-roledescription="carousel">
   <div class="paper-controls" hidden>
     <button type="button" data-play aria-label="Pause slideshow">
+      <svg class="paper-clock" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" />
+        <circle data-remaining cx="22" cy="22" r="20" pathLength="100" stroke-dasharray="100" />
+      </svg>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path data-pause-icon d="M8 5v14M16 5v14"/><path data-play-icon d="M6 4l13 8-13 8z"/></svg>
     </button>
     <button type="button" data-step="-1" aria-label="Previous product">←</button>

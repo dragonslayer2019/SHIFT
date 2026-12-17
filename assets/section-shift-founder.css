@@ -9,7 +9,7 @@
   margin: 0;
 }
 
-.shift-founder__figure img {
+.shift-founder__figure > img {
   display: block;
   width: 100%;
   height: auto;
@@ -64,7 +64,7 @@
     gap: clamp(4rem, 6vw, 9rem);
   }
 
-  .shift-founder__figure img {
+  .shift-founder__figure > img {
     aspect-ratio: 6 / 5;
     object-fit: cover;
   }

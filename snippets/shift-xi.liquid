@@ -4,7 +4,7 @@
 {% enddoc %}
 {%- assign character = pose | prepend: 'shift-xi-' | append: '.webp' -%}
 <shift-xi aria-hidden="true" data-pose="{{ pose }}">
-  <img src="{{ character | asset_url }}" width="350" height="350" alt="" loading="lazy" draggable="false">
+  <img src="{{ character | asset_url }}" width="350" height="{% if pose == 'laptop' %}271{% else %}350{% endif %}" alt="" loading="lazy" draggable="false">
   <svg viewBox="0 0 40 40" fill="none" stroke="#fff6d9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
     {%- case pose -%}
       {%- when 'sofa' -%}

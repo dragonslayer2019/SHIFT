@@ -55,7 +55,18 @@ shift-favorites[data-ready] .paper-deck > [data-side="0"] {
   width: 4.4rem;
   height: 4.4rem;
 }
-.paper-controls [data-play] { border: none; }
+.paper-controls [data-play] { position: relative; border: none; }
+.paper-controls svg.paper-clock {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(var(--color-foreground), .16);
+  stroke-width: 2.5;
+  transform: rotate(-90deg);
+}
+.paper-clock [data-remaining] { stroke: var(--shift-accent); stroke-linecap: round; }
+.paper-controls [data-paused] .paper-clock { opacity: .68; }
 .paper-controls button:hover { color: var(--shift-accent); border-color: currentColor; }
 .paper-controls [data-count] { min-width: 6rem; text-align: center; }
 .paper-controls svg { width: 1.8rem; stroke: currentColor; fill: none; stroke-width: 2; }
