@@ -18,16 +18,7 @@
             }}
           </div>
         {%- else -%}
-          <div class="shift-hero__media">
-            <img
-              class="shift-hero__image"
-              src="{{ 'shift-homecoming.webp' | asset_url }}"
-              width="1536"
-              height="1024"
-              fetchpriority="high"
-              alt="{{ section.settings.image_alt | escape }}"
-            >
-          </div>
+          {% render 'shift-room' %}
         {%- endif -%}
       </div>
 

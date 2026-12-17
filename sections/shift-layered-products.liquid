@@ -11,7 +11,7 @@
         <h2 class="shift-layered__heading">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
 
-      <p class="shift-desk-hint" hidden>Tap a number to try a piece on or off your desk. Your cart stays the same.</p>
+      <p class="shift-desk-hint" hidden>Tap a number to try a piece on or off your desk. Add your favorites together when you’re ready.</p>
       <div class="shift-layered__layout">
         <div class="shift-layered__scene">
           {%- if section.settings.background_image != blank -%}
@@ -71,7 +71,11 @@
             -%}
             {%- if product != blank -%}
               <li class="shift-layered__product">
-                <button hidden type="button" class="shift-desk-switch" data-piece="{{ product_setting }}" aria-pressed="true" aria-label="{{ product_setting }} · {{ product.title | escape }}">{{ product_setting }}</button>
+                <button hidden type="button" class="shift-desk-switch"
+                  {% if product.available and product.has_only_default_variant and product.requires_selling_plan == false %}
+                    data-variant="{{ product.selected_or_first_available_variant.id }}"
+                  {% endif %}
+                  data-piece="{{ product_setting }}" aria-pressed="true" aria-label="{{ product_setting }} · {{ product.title | escape }}">{{ product_setting }}</button>
                 <a class="shift-layered__product-link" href="{{ product.url }}">
                   <span class="shift-layered__product-title">
                     {{ product.title | escape }}
@@ -105,6 +109,8 @@
             {%- endfor -%}
           </div>
           <button type="button" data-reset>Clear desk</button>
+          <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
+          <p class="shift-desk-message" role="status"></p>
         </div>
         </div>
       </div>

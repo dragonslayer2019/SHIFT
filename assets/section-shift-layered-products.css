@@ -270,3 +270,22 @@
   .shift-layered [data-piece] { transition: scale 160ms ease; }
   .shift-layered [data-piece]:hover { scale: 1.08; }
 }
+
+.shift-desk-summary .button[data-add-desk] {
+  color: rgb(var(--color-button-text));
+  background: rgb(var(--color-button));
+  font-size: 1.5rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.shift-desk-summary .button[data-add-desk]:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.shift-desk-message:not(:empty) {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  margin: 1rem 0 0;
+}

@@ -1,0 +1,56 @@
+{% doc %}
+  Interactive fixed-camera scene for the original SHIFT apartment.
+{% enddoc %}
+{{ 'shift-room.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shift-room.js' | asset_url }}" defer></script>
+<shift-room data-time="evening" data-lit="true">
+  <div class="room-frame">
+    <img class="room-photo" src="{{ 'shift-lit.webp' | asset_url }}" width="1536" height="1024" fetchpriority="high" alt="A reading lamp, phone stand and open book by an apartment window in Japan">
+    <img class="room-photo" data-photo="evening" src="{{ 'shift-evening.webp' | asset_url }}" width="1536" height="1024" fetchpriority="low" alt="">
+    <img class="room-photo" data-photo="morning" src="{{ 'shift-morning.webp' | asset_url }}" width="1536" height="1024" fetchpriority="low" alt="">
+    <img class="room-photo" data-photo="afternoon" src="{{ 'shift-homecoming.webp' | asset_url }}" width="1536" height="1024" fetchpriority="low" alt="">
+    <div class="room-bulb"></div>
+    <svg class="room-air" viewBox="0 0 768 512" aria-hidden="true">
+      <g class="room-curtain" fill="#fff9e9">
+        <path opacity=".21" d="M0 0H63C54 94 101 195 98 234Q60 229 0 246Z"/>
+        <path opacity=".18" d="M54 0Q63 140 74 233L88 233Q60 87 59 0Z"/>
+      </g>
+      <g class="room-sprig" fill="#394b28">
+        <path d="M302 1Q326 53 365 75" stroke="#45341b" stroke-width="2" fill="none"/>
+        <path d="M320 37Q329 4 346 11Q342 32 320 37M333 51Q345 35 366 44Q350 59 333 51M349 64Q336 73 346 96Q364 85 349 64M361 72Q380 61 391 81Q370 86 361 72"/>
+      </g>
+    </svg>
+    <button hidden type="button" class="room-pin room-switch" aria-label="Reading lamp" aria-pressed="true" title="Switch the lamp off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.5 5.8a8.5 8.5 0 1 0 11 0"/></svg>
+    </button>
+    <button hidden type="button" class="room-pin room-phone" data-story="phone" aria-label="Explore the phone stand" aria-haspopup="dialog">+</button>
+    <button hidden type="button" class="room-pin room-book" data-story="book" aria-label="Read a note about the open book" aria-haspopup="dialog">+</button>
+  </div>
+  <div hidden class="room-tools" role="group" aria-label="Time of day">
+    {%- assign hours = 'morning,afternoon,evening' | split: ',' -%}
+    {%- for hour in hours -%}
+      <button type="button" data-hour="{{ hour }}" aria-pressed="{% if hour == 'evening' %}true{% else %}false{% endif %}">{{ hour | capitalize }}</button>
+    {%- endfor -%}
+    <button type="button" class="room-wind" title="Window breeze" aria-label="Window breeze" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>
+    </button>
+  </div>
+  {%- assign stand = all_products['the-little-horizon'] -%}
+  <dialog class="room-note" aria-label="A corner of home">
+    <form method="dialog"><button aria-label="Close">{{ 'icon-close.svg' | inline_asset_content }}</button></form>
+    <div data-note="phone">
+      {% render 'shift-evening', scene: 'desk-spaces' %}
+      <h2>{{ stand.title | default: 'A spot for your phone' | escape }}</h2>
+      <p>Put on a record, stand your phone beside the cup and leave the rest of the desk for your book.</p>
+      {%- if stand != blank -%}
+        <a class="button" href="{{ stand.url }}">View phone stand · {{ stand.price | money_with_currency }}</a>
+      {%- endif -%}
+    </div>
+    <div data-note="book">
+      {% render 'shift-evening', scene: 'catalog' %}
+      <h2>One page after work</h2>
+      <p>Close the laptop. Turn on the little lamp. Read a page before you decide what to do with the evening. Even in a 40 m² apartment, the same desk can feel like a different place.</p>
+      {%- if collections['desk-spaces'] != blank -%}<a class="shift-editorial-link" href="{{ collections['desk-spaces'].url }}">Explore desk pieces →</a>{%- endif -%}
+    </div>
+  </dialog>
+</shift-room>

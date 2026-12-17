@@ -540,3 +540,13 @@ cart-drawer.is-empty .drawer__inner {
   width: 12rem;
   margin-left: -0.5rem;
 }
+
+.header .shift-wordmark {
+  display: block;
+  width: clamp(9.2rem, 26vw, 13.2rem);
+  height: auto;
+}
+
+@media (max-width: 374px) {
+  .header .shift-wordmark { width: 7.5rem; }
+}

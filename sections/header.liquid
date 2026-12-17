@@ -205,7 +205,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <img class="shift-wordmark" src="{{ 'shift-wordmark.svg' | asset_url }}" width="132" height="30" alt="{{ shop.name | escape }}" loading="eager">
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +248,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <img class="shift-wordmark" src="{{ 'shift-wordmark.svg' | asset_url }}" width="132" height="30" alt="{{ shop.name | escape }}" loading="eager">
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -473,6 +473,8 @@
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% else %}
+      "logo": {{ 'shift-wordmark.svg' | asset_url | prepend: 'https:' | json }},
     {% endif %}
     "sameAs": [
       {{ settings.social_twitter_link | json }},

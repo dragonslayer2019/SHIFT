@@ -43,6 +43,11 @@ if (!customElements.get('shift-layered-products')) {
         const bit = (slot) => 1 << (Number(slot) - 1);
         const full = this.objects.reduce((mask, object) => mask | bit(object.dataset.layeredObject), 0);
         let mask = full;
+        const add = this.querySelector('[data-add-desk]');
+        const message = this.querySelector('.shift-desk-message');
+        const selected = () => controls.filter((control) =>
+          control.matches('.shift-desk-switch[aria-pressed="true"]')
+        );
         const render = () => {
           controls.forEach((control) => {
             control.setAttribute('aria-pressed', String(Boolean(mask & bit(control.dataset.piece))));
@@ -54,11 +59,54 @@ if (!customElements.get('shift-layered-products')) {
             total.hidden = Number(total.dataset.total) !== mask;
           });
           reset.textContent = mask ? 'Clear desk' : 'Restore all';
+          const unavailable = selected().some((button) => !button.dataset.variant);
+          add.disabled = !mask || unavailable;
+          message.textContent = unavailable ? 'Open the selected pieces to check options and availability.' : '';
         };
         this.listeners = new AbortController();
+        add.addEventListener('click', async () => {
+          if (add.disabled) return;
+          const items = selected().map((button) => ({ id: button.dataset.variant, quantity: 1 }));
+          if (!items.length || items.some((item) => !item.id)) return;
+          const drawer = document.querySelector('cart-drawer');
+          const sections = drawer?.getSectionsToRender().map((section) => section.id);
+          const payload = { items, sections, sections_url: location.pathname };
+          const label = add.textContent;
+          const lock = (busy) => {
+            [add, reset, ...controls].forEach((button) => { button.disabled = busy; });
+            add.textContent = busy ? 'Adding…' : label;
+          };
+          message.textContent = '';
+          lock(true);
+          try {
+            const response = await fetch(window.routes.cart_add_url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            const cart = await response.json();
+            if (!response.ok || cart.status) {
+              message.textContent = typeof cart.description === 'string'
+                ? cart.description : 'Check availability and try again.';
+              return;
+            }
+            if (!drawer || !sections.every((id) => cart.sections?.[id])) {
+              location.assign(window.routes.cart_url);
+              return;
+            }
+            drawer.setActiveElement(add);
+            drawer.classList.remove('is-empty');
+            drawer.renderContents(cart);
+            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'shift-desk', cartData: cart });
+          } catch {
+            message.textContent = 'We couldn’t confirm the update. Check your cart before trying again.';
+          } finally {
+            lock(false);
+          }
+        }, { signal: this.listeners.signal });
         const select = (event) => {
           const button = event.target.closest('[data-piece], [data-reset]');
-          if (!button) return;
+          if (!button || button.disabled) return;
           this.editing = true;
           this.stopMotion();
           this.showFinalState();
