@@ -21,6 +21,8 @@
               {%- else -%}
                 <img class="shift-layered__background" src="{{ 'shift-studio-oak.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
               {%- endif -%}
+              <img class="shift-layered__background" data-surface="1" src="{{ 'shift-studio-stone.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
+              <img class="shift-layered__background" data-surface="2" src="{{ 'shift-studio-walnut.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
               {%- assign photos = 'phone,pen,cable' | split: ',' -%}
               {%- for slot in (1..3) -%}
                 {%- liquid
@@ -43,10 +45,10 @@
               {%- endfor -%}
             </div>
             <div class="shift-desk-tools" hidden>
-              <div role="group" aria-label="Desk layouts">
-                <button type="button" data-arrange="0" aria-pressed="true">Everyday</button>
-                <button type="button" data-arrange="1" aria-pressed="false">Writing</button>
-                <button type="button" data-arrange="2" aria-pressed="false">Focus</button>
+              <div role="group" aria-label="Desk surfaces and layouts">
+                <button type="button" data-arrange="0" aria-pressed="true">Oak</button>
+                <button type="button" data-arrange="1" aria-pressed="false">Stone</button>
+                <button type="button" data-arrange="2" aria-pressed="false">Walnut</button>
               </div>
               <button type="button" data-rewind title="Reset positions" aria-label="Reset positions">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>

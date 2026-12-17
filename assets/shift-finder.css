@@ -53,10 +53,16 @@ body:has(.shift-find[open]) { overflow: hidden; }
   .shift-find [data-page]:not([hidden]) { animation: shift-answer 220ms ease-out; }
   @keyframes shift-answer { from { opacity: .35; transform: translateY(.5rem); } }
 }
-.shift-find [data-preview] {
+.shift-find [data-style-choice]:not([data-skip]) {
+  display: flex;
   width: 100%;
-  margin-top: .8rem;
-  border: 1px solid rgba(var(--color-foreground), .35);
-  border-radius: var(--shift-control-radius);
-  font-size: 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: left;
+  padding: 1.2rem 0;
+  border-top: 1px solid rgba(var(--color-foreground), .16);
 }
+.shift-find [data-style-choice] img { width: 26%; height: auto; aspect-ratio: 1.6; }
+.shift-find [data-style-choice] small { display: block; color: var(--shift-muted); }
+.shift-find [data-style-choice] span:last-child { margin-left: auto; }
+.shift-find [data-skip] { color: var(--shift-accent); font-size: 1.5rem; text-decoration: none; }

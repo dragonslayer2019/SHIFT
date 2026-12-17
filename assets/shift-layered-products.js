@@ -23,6 +23,7 @@ if (!customElements.get('shift-layered-products')) {
       ];
       const positions = new Map();
       let layout = 0;
+
       let manual = false;
       const bit = (slot) => 1 << (Number(slot) - 1);
       const full = pins.reduce((mask, pin) => mask | bit(pin.dataset.piece), 0);
@@ -44,7 +45,7 @@ if (!customElements.get('shift-layered-products')) {
       };
       const markLayout = () => {
         this.querySelectorAll('[data-arrange]').forEach((button) => {
-          button.setAttribute('aria-pressed', !manual && Number(button.dataset.arrange) === layout);
+          button.setAttribute('aria-pressed', Number(button.dataset.arrange) === layout);
         });
       };
       const arrange = () => {
@@ -57,6 +58,7 @@ if (!customElements.get('shift-layered-products')) {
           place(pin, ...point);
         });
         manual = false;
+        scene.dataset.style = layout;
         markLayout();
       };
       const settle = (pin) => {
@@ -82,7 +84,6 @@ if (!customElements.get('shift-layered-products')) {
           if (point) place(pin, ...point);
         }
         manual = true;
-        markLayout();
         const [left, top] = positions.get(pin);
         this.querySelector('[data-placement]').textContent = 'Position ' + Math.round(left) + '% across, ' + Math.round(top) + '% down.';
       };
@@ -152,11 +153,7 @@ if (!customElements.get('shift-layered-products')) {
       const select = (event) => {
         const button = event.target.closest('[data-piece], [data-reset]');
         if (!button || button.disabled) return;
-        if (event.type === 'shift:preview') {
-          layout = 0;
-          manual = false;
-          mask = bit(button.dataset.piece);
-        } else if (button === reset) {
+        if (button === reset) {
           mask = mask ? 0 : full;
         } else {
           const pin = pins.find((item) => item.dataset.piece === button.dataset.piece);
@@ -170,7 +167,12 @@ if (!customElements.get('shift-layered-products')) {
         render();
       };
       this.addEventListener('click', select, options);
-      this.addEventListener('shift:preview', select, options);
+      this.addEventListener('shift:preview', (event) => {
+        layout = event.detail.layout;
+        mask = full;
+        manual = false;
+        render();
+      }, options);
       this.querySelectorAll('[data-arrange], [data-rewind]').forEach((button) => {
         button.addEventListener('click', () => {
           layout = Number(button.dataset.arrange ?? layout);
