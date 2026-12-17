@@ -1,6 +1,9 @@
 {% doc %}
   Collection shortcuts for empty carts and searches.
+  @param {boolean} [drawer] - Defer images in the hidden drawer.
 {% enddoc %}
+{%- assign loading = 'eager' -%}
+{%- if drawer -%}{%- assign loading = 'lazy' -%}{%- endif -%}
 {%- assign handles = 'living-spaces,desk-spaces' | split: ',' -%}
 <nav class="shift-browse" aria-label="Shop by space">
   {%- for handle in handles -%}
@@ -12,7 +15,7 @@
       -%}
       <a href="{{ space.url }}">
         {%- if photo != blank -%}
-          {{ photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '180, 320, 480, 600', sizes: '(max-width: 600px) 44vw, 260px', alt: '' }}
+          {{ photo | image_url: width: 600 | image_tag: loading: loading, widths: '180, 320, 480, 600', sizes: '(max-width: 600px) 44vw, 260px', alt: '' }}
         {%- endif -%}
         <span>{{ space.title | escape }} <span aria-hidden="true">→</span></span>
       </a>
