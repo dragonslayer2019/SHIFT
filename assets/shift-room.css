@@ -130,3 +130,11 @@ body:has(.room-note[open]) { overflow: hidden; }
   .room-book { left: 76%; top: 67%; }
   .room-phone { top: 58%; }
 }
+
+/* Reserve separate 44px touch targets for the book and the time controls. */
+@media (max-width: 389px) {
+  .shift-hero__merchandise:has(shift-room) { aspect-ratio: 5 / 4; }
+}
+@container (min-width: 461px) and (max-width: 555px) {
+  .room-book { top: 70%; }
+}
