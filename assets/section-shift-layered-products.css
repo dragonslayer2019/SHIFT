@@ -203,3 +203,14 @@ body:has(.shift-desk-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .shift-layered__background[data-surface] { transition: opacity .38s ease; }
 }
+@media (orientation: landscape) and (max-height: 540px) {
+  .shift-desk-dialog {
+    width: min(99vw, 150svh + 8rem);
+    max-height: 100svh;
+    padding: .8rem;
+  }
+  .shift-desk-dialog .shift-desk-board { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; }
+  .shift-desk-dialog [data-close-desk] { position: absolute; right: .8rem; width: 10rem; }
+  .shift-desk-dialog .shift-desk-tools { margin: 4.4rem 0 0; justify-content: center; flex-direction: column; }
+  .shift-desk-dialog .shift-desk-tools [role=group] { flex-direction: column; gap: 0; margin: 0; }
+}
