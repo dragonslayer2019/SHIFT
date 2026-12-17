@@ -24,9 +24,9 @@
       <p>02 / 02 · Optional</p>
       <h2 tabindex="-1">How should your desk feel?</h2>
       {%- for surface in surfaces -%}
-        {%- assign photo = 'shift-studio-' | append: surface | append: '.webp' -%}
+        {%- assign photo = 'shift-studio-' | append: surface | append: '-small.webp' -%}
         <button type="button" data-style-choice="{{ forloop.index0 }}">
-          <img src="{{ photo | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
+          <img src="{{ photo | asset_url }}" alt="" width="240" height="160" loading="eager" fetchpriority="low">
           <span>{{ moods[forloop.index0] }}<small>{{ surface | capitalize }}</small></span>
           <span aria-hidden="true">→</span>
         </button>
@@ -57,10 +57,18 @@
     <div hidden data-page="kitchen-set">
       <p>Our kitchen picks</p>
       <h2 tabindex="-1">A corner for the everyday</h2>
-      {%- assign kitchen = images['shift-living-spaces.jpg'] -%}
-      {%- if kitchen != blank -%}
-        {{ kitchen | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}
-      {%- endif -%}
+      <div class="shift-find-trio">
+        {%- for handle in handles -%}
+          {%- assign item = all_products[handle] -%}
+          {%- if item != blank -%}
+            {%- assign photo = handle | remove_first: 'the-' | prepend: 'shift-' | append: '-small.webp' -%}
+            <a href="{{ item.url }}">
+              <img src="{{ photo | asset_url }}" width="320" height="240" alt="" loading="lazy">
+              {{ item.title | escape }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
       <div class="shift-find-reason">Keep keys by the edge of the fridge, a favourite note at eye level and a shopping list within reach.</div>
       <a class="button" href="{{ collections['living-spaces'].url | default: routes.all_products_collection_url }}">Explore the collection</a>
       <button type="button" data-back data-to="living">← Back</button>
