@@ -1,0 +1,21 @@
+{% doc %}
+  Collection shortcuts for empty carts and searches.
+{% enddoc %}
+{%- assign handles = 'living-spaces,desk-spaces' | split: ',' -%}
+<nav class="shift-browse" aria-label="Shop by space">
+  {%- for handle in handles -%}
+    {%- assign space = collections[handle] -%}
+    {%- if space != blank and space.all_products_count > 0 -%}
+      {%- liquid
+        assign filename = handle | prepend: 'shift-' | append: '.jpg'
+        assign photo = images[filename] | default: space.featured_image
+      -%}
+      <a href="{{ space.url }}">
+        {%- if photo != blank -%}
+          {{ photo | image_url: width: 600 | image_tag: loading: 'lazy', widths: '180, 320, 480, 600', sizes: '(max-width: 600px) 44vw, 260px', alt: '' }}
+        {%- endif -%}
+        <span>{{ space.title | escape }} <span aria-hidden="true">→</span></span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</nav>

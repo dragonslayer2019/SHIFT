@@ -294,3 +294,45 @@
   font-size: 1.4rem;
   letter-spacing: 0;
 }
+
+.shift-product-main .product-form__quantity:not(:has(price-per-item, volume-pricing)) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: none;
+  gap: 0.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.14);
+}
+
+.shift-product-main .quantity__label.form__label {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+
+.shift-product-main .quantity__rules:not(:empty) {
+  width: 100%;
+}
+
+.shift-product-main .shift-purchase-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.shift-purchase-links .shift-wishlist-button--product,
+.shift-purchase-links .shift-product-help {
+  margin: 0;
+  border: none;
+}
+
+.shift-purchase-links .shift-wishlist-button__control.button {
+  padding-inline: 0.8rem;
+  min-width: 0;
+  font-size: 1.5rem;
+}

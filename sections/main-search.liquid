@@ -29,7 +29,7 @@
   }
 
   .template-search--empty {
-    padding-bottom: 18rem;
+    padding-bottom: 4rem;
   }
 
   @media screen and (min-width: 750px) {
@@ -141,8 +141,11 @@
           {%- endif -%}
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
-          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          <p class="shift-browse-intro" role="status">{{ 'templates.search.no_results' | t: terms: terms }}</p>
+          {% render 'shift-browse-spaces' %}
         {%- endif -%}
+      {%- else -%}
+        {% render 'shift-browse-spaces' %}
       {%- endif -%}
     </div>
     {%- if search.performed -%}
@@ -244,6 +247,7 @@
                   }}
                 </h2>
               </div>
+              {% render 'shift-browse-spaces' %}
             </div>
           {%- else -%}
             <div
@@ -274,6 +278,7 @@
                         {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
                         {% render 'card-product',
                           card_product: item,
+                          section_id: section.id,
                           media_aspect_ratio: section.settings.image_ratio,
                           image_shape: section.settings.image_shape,
                           show_secondary_image: section.settings.show_secondary_image,

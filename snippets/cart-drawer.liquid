@@ -44,6 +44,8 @@
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </span>
               </button>
+              <p class="shift-browse-intro">Which corner of home would you like to start with?</p>
+              {% render 'shift-browse-spaces' %}
               <a href="{{ shift_catalog_url }}" class="button">
                 {{ 'general.continue_shopping' | t }}
               </a>

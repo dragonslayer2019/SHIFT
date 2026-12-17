@@ -159,6 +159,8 @@
                           </div>
                         {%- endif -%}
                         <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
+                        {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
+                        {%- if purpose != blank -%}<span class="shift-search-purpose">{{ purpose }}</span>{%- endif -%}
                         {%- if settings.predictive_search_show_price -%}
                           {% render 'price', product: product, use_variant: true, show_badges: false %}
                         {%- endif -%}

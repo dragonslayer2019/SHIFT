@@ -512,12 +512,14 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
-                  {% render 'shift-wishlist-button', product: product, context: 'product' %}
-                  <nav class="shift-product-help quick-add-hidden" aria-label="Product help">
-                    {%- if shop.shipping_policy.body != blank -%}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{%- endif -%}
-                    {%- if shop.refund_policy.body != blank -%}<a href="{{ shop.refund_policy.url }}">Returns</a>{%- endif -%}
-                    {%- if pages.contact != blank -%}<a href="{{ pages.contact.url }}">Ask about this piece</a>{%- endif -%}
-                  </nav>
+                  <div class="shift-purchase-links">
+                    {% render 'shift-wishlist-button', product: product, context: 'product' %}
+                    <nav class="shift-product-help quick-add-hidden" aria-label="Product help">
+                      {%- if shop.shipping_policy.body != blank -%}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{%- endif -%}
+                      {%- if shop.refund_policy.body != blank -%}<a href="{{ shop.refund_policy.url }}">Returns</a>{%- endif -%}
+                      {%- if pages.contact != blank -%}<a href="{{ pages.contact.url }}">Ask about this piece</a>{%- endif -%}
+                    </nav>
+                  </div>
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">

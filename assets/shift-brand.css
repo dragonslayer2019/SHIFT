@@ -388,3 +388,110 @@
   font-size: var(--shift-type-meta);
   color: var(--shift-muted);
 }
+
+.shift-browse:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: clamp(1rem, 2vw, 2.4rem);
+  max-width: 54rem;
+  margin: 2.4rem auto;
+}
+
+.shift-browse a {
+  color: inherit;
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.shift-browse a > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 4.4rem;
+  text-align: left;
+  gap: 0.4rem;
+}
+
+.shift-browse a:hover,
+.shift-browse a:focus-visible {
+  color: var(--shift-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+.shift-browse img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  border-radius: var(--shift-radius-md);
+}
+
+.shift-browse-intro {
+  max-width: 40ch;
+  margin: 0 auto;
+  line-height: 1.5;
+  color: var(--shift-muted);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.template-search .template-search__search {
+  max-width: 54rem;
+  margin-bottom: 2rem;
+}
+
+.template-search .template-search__header h1,
+.is-empty .cart__empty-text {
+  font-size: clamp(3rem, 4vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: var(--shift-tracking-display);
+  margin: 0 0 1.6rem;
+}
+
+.predictive-search .predictive-search__image {
+  border-radius: var(--shift-radius-sm);
+}
+
+.shift-search-purpose {
+  display: block;
+  color: var(--shift-muted);
+  font-size: 1.35rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+cart-drawer.is-empty .drawer__inner-empty {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 5.6rem 2rem 2rem;
+}
+
+cart-drawer.is-empty .drawer__inner {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.cart-drawer__empty-content .cart__empty-text {
+  font-size: 3.2rem;
+}
+
+.cart-drawer__empty-content .shift-browse {
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.cart-drawer__empty-content .button {
+  width: 100%;
+}
+
+.is-empty :is(.cart__warnings, .cart-drawer__empty-content) .cart__login-title {
+  font-size: 2rem;
+  margin: 2.4rem 0 0.4rem;
+}
+
+.is-empty .cart__login-paragraph {
+  margin-top: 0;
+  font-size: 1.4rem;
+}
