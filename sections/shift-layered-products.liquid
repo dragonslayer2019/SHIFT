@@ -13,10 +13,10 @@
         {%- liquid
           if room == 'living'
             assign prefix = 'living_'
-            assign surfaces = 'cream,sage,clay' | split: ','
+            assign surfaces = 'fridge,kitchen,sofa,tv' | split: ','
             assign photos = 'hook,bloom,pocket' | split: ','
             assign heading = section.settings.living_heading
-            assign surface = 'board'
+            assign surface = 'space'
           else
             assign prefix = ''
             assign surfaces = 'oak,stone,walnut' | split: ','
@@ -32,7 +32,7 @@
               <h2 class="shift-layered__heading">{{ heading | escape }}</h2>
             {%- endif -%}
 
-            <p class="shift-desk-hint" hidden>{% if room == 'living' %}Drag the magnets on the board.{% else %}Drag to arrange.{% endif %} Tap a piece to remove it, or use the checklist.</p>
+            <p class="shift-desk-hint" hidden>{% if room == 'living' %}Choose a spot and drag the magnets into place.{% else %}Drag to arrange.{% endif %} Tap a piece to remove it, or use the checklist.</p>
             <div class="shift-layered__layout">
               <div class="shift-desk-stage">
                 <div class="shift-desk-board">
@@ -45,6 +45,13 @@
                         <img class="shift-layered__background" {% unless forloop.first %}data-surface="{{ forloop.index0 }}"{% endunless %} src="{{ image | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
                       {%- endif -%}
                     {%- endfor -%}
+                    {%- if room == 'living' -%}
+                      {%- for zone in surfaces -%}
+                        {% render 'shift-xi', pose: zone %}
+                      {%- endfor -%}
+                    {%- else -%}
+                      {% render 'shift-xi', pose: 'write' %}
+                    {%- endif -%}
                     {%- for slot in (1..3) -%}
                       {%- liquid
                         assign setting = 'product_' | prepend: prefix | append: slot
@@ -68,7 +75,7 @@
                   <div class="shift-desk-tools" hidden>
                     <div role="group" aria-label="{{ surface | capitalize }} surfaces and layouts">
                       {%- for finish in surfaces -%}
-                        <button type="button" data-arrange="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ finish | capitalize }}</button>
+                        <button type="button" data-arrange="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{% if finish == 'tv' %}TV area{% else %}{{ finish | capitalize }}{% endif %}</button>
                       {%- endfor -%}
                     </div>
                     <button type="button" data-rewind title="Reset positions" aria-label="Reset positions">
@@ -138,7 +145,7 @@
                   {%- endfor -%}
                 </div>
                 <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
-                <small>{% if room == 'living' %}Illustrative preview. Magnetic board and props not included.{% else %}Illustrative preview. Sizes and accessories may vary.{% endif %}</small>
+                <small>{% if room == 'living' %}Use on a magnetic fridge door or metal board. Board and props not included.{% else %}Illustrative preview. Sizes and accessories may vary.{% endif %}</small>
                 <p class="shift-desk-message" role="status"></p>
               </div>
               </div>

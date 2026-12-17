@@ -26,6 +26,7 @@
     <button hidden type="button" class="room-pin room-phone" data-story="phone" aria-label="Explore the phone stand" aria-haspopup="dialog">+</button>
     <button hidden type="button" class="room-pin room-book" data-story="book" aria-label="Read a note about the open book" aria-haspopup="dialog">+</button>
   </div>
+  {% render 'shift-xi', pose: 'hello' %}
   <div hidden class="room-tools" role="group" aria-label="Time of day">
     {%- assign hours = 'morning,afternoon,evening' | split: ',' -%}
     {%- for hour in hours -%}

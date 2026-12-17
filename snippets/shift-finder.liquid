@@ -17,8 +17,8 @@
     {%- for room in rooms -%}
       {%- liquid
         if room == 'living'
-          assign surfaces = 'cream,sage,clay' | split: ','
-          assign moods = 'Warm and welcoming|Fresh and calm|Cosy after dark' | split: '|'
+          assign surfaces = 'fridge,kitchen,sofa,tv' | split: ','
+          assign moods = 'Fridge door|Kitchen counter|Sofa corner|TV area' | split: '|'
           assign space = 'living space'
         else
           assign surfaces = 'oak,stone,walnut' | split: ','
@@ -29,12 +29,12 @@
       -%}
       <div hidden data-page="{{ room }}">
         <p>02 / 02 · Optional</p>
-        <h2 tabindex="-1">How should your {{ space }} feel?</h2>
+        <h2 tabindex="-1">{% if room == 'living' %}Which corner of home?{% else %}How should your desk feel?{% endif %}</h2>
         {%- for surface in surfaces -%}
           {%- assign photo = 'shift-studio-' | append: surface | append: '-small.webp' -%}
           <button type="button" data-style-choice="{{ forloop.index0 }}">
             <img src="{{ photo | asset_url }}" alt="" width="240" height="160" loading="eager" fetchpriority="low">
-            <span>{{ moods[forloop.index0] }}<small>{{ surface | capitalize }}</small></span>
+            <span>{{ moods[forloop.index0] }}{% if room == 'desk' %}<small>{{ surface | capitalize }}</small>{% endif %}</span>
             <span aria-hidden="true">→</span>
           </button>
         {%- endfor -%}

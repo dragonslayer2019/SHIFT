@@ -53,6 +53,10 @@
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+    {%- if request.page_type == 'index' -%}
+      {{ 'shift-xi.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'shift-xi.js' | asset_url }}" defer></script>
+    {%- endif -%}
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'cart-disclosure-modal.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'cart-disclosure-tooltip.js' | asset_url }}" defer="defer"></script>

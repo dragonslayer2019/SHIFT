@@ -179,8 +179,10 @@ body:has(.shift-desk-dialog[open]) { overflow: hidden; }
 }
 .shift-layered__background[data-surface] { opacity: 0; }
 .shift-layered__scene[data-style="1"] [data-surface="1"],
+.shift-layered__scene[data-style="3"] [data-surface="3"],
 .shift-layered__scene[data-style="2"] [data-surface="2"] { opacity: 1; }
-.shift-layered__scene[data-style="2"] .shift-layered__object {
+[data-room=desk] .shift-layered__scene[data-style="2"] .shift-layered__object,
+[data-room=living] .shift-layered__scene[data-style="3"] .shift-layered__object {
   filter: brightness(.83) sepia(.24) drop-shadow(.6rem .6rem .6rem #18090070);
 }
 .shift-desk-tools [data-arrange]::before {
@@ -234,9 +236,9 @@ shift-layered-products:not([hidden]) { display: block; }
   color: var(--shift-accent);
   box-shadow: 0 2px var(--shift-accent);
 }
-[data-room=living] .shift-layered__object[data-piece="1"] { --x: 27%; --y: 70%; --size: 10%; --ratio: .356; }
-[data-room=living] .shift-layered__object[data-piece="2"] { --x: 48%; --y: 60%; --size: 15%; --ratio: .535; }
-[data-room=living] .shift-layered__object[data-piece="3"] { --x: 71%; --y: 76%; --size: 19%; --ratio: .747; }
+[data-room=living] .shift-layered__object[data-piece="1"] { --x: 31%; --y: 70%; --size: 10%; --ratio: .356; }
+[data-room=living] .shift-layered__object[data-piece="2"] { --x: 49%; --y: 56%; --size: 15%; --ratio: .535; }
+[data-room=living] .shift-layered__object[data-piece="3"] { --x: 68%; --y: 75%; --size: 19%; --ratio: .747; }
 [data-room=living] .shift-layered__object::before { display: none; }
 [data-room=living] .shift-layered__object[data-piece] img {
   inset: 0;
@@ -245,6 +247,12 @@ shift-layered-products:not([hidden]) { display: block; }
   object-fit: contain;
   filter: drop-shadow(.15rem .3rem .18rem #44251548) drop-shadow(.45rem .7rem .55rem #45250c30);
 }
-[data-room=living] .shift-desk-tools [data-arrange="0"]::before { background: #ead3b4; }
-[data-room=living] .shift-desk-tools [data-arrange="1"]::before { background: #a1ab89; }
-[data-room=living] .shift-desk-tools [data-arrange="2"]::before { background: #af6047; }
+[data-room=living] [data-arrange]::before { display: none; }
+[data-room=living] .shift-desk-tools [role=group] { gap: clamp(1rem, 2vw, 2.6rem); }
+@media (max-width: 389px) {
+  [data-room=living] .shift-desk-tools { flex-wrap: wrap; justify-content: end; }
+  [data-room=living] .shift-desk-tools [role=group] { width: 100%; justify-content: space-between; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  [data-room=living] .shift-desk-dialog .shift-desk-tools [role=group] { gap: 0; }
+}

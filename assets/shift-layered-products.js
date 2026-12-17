@@ -18,14 +18,17 @@ if (!customElements.get('shift-layered-products')) {
       const controls = [...this.querySelectorAll('[data-piece]')];
       const living = this.dataset.room === 'living';
       const layouts = living ? [
-        [[27, 70], [48, 60], [71, 76]],
-        [[71, 63], [28, 76], [50, 59]],
-        [[49, 77], [70, 62], [27, 59]],
+        [[31, 70], [49, 56], [68, 75]],
+        [[72, 60], [30, 73], [52, 63]],
+        [[51, 71], [35, 55], [72, 65]],
+        [[32, 58], [69, 55], [50, 72]],
       ] : [
         [[29, 65], [49, 86], [72, 57]],
         [[76, 62], [41, 81], [24, 55]],
         [[48, 61], [24, 86], [76, 81]],
       ];
+      // Safe mounting rectangles in the four photographs, as percentages.
+      const bounds = [[22, 81, 10, 88], [17, 84, 12, 83], [24, 87, 11, 74], [22, 82, 11, 76]];
       const positions = new Map();
       let layout = 0;
 
@@ -38,10 +41,13 @@ if (!customElements.get('shift-layered-products')) {
 
       // Coordinates refer to the bottom centre of each piece, in percent of the scene.
       const place = (pin, x, y) => {
-        y = living ? clamp(y, 57, 82) : clamp(y, 51, 93);
+        const style = getComputedStyle(pin);
+        const width = parseFloat(style.getPropertyValue('--size'));
+        const [left, right, top, bottom] = living ? bounds[layout] : [2, 98, 0, 93];
+        const height = 1.5 * width / parseFloat(style.getPropertyValue('--ratio'));
+        y = clamp(y, living ? top + height : 51, bottom);
         const depth = living ? 1 : .8 + y * .003;
-        const margin = parseFloat(getComputedStyle(pin).getPropertyValue('--size')) * depth / 2 + (living ? 13 : 2);
-        x = clamp(x, margin, 100 - margin);
+        x = clamp(x, left + width * depth / 2, right - width * depth / 2);
         positions.set(pin, [x, y]);
         pin.style.setProperty('--x', x + '%');
         pin.style.setProperty('--y', y + '%');
@@ -60,7 +66,7 @@ if (!customElements.get('shift-layered-products')) {
           let point = preset(pin);
           if (living && visible.length === 1) point = [50, 68];
           else if (visible.length === 1) point = [[50, 74], [38, 79], [62, 65]][layout];
-          if (visible.length === 2) point = [[[32, 63], [66, 79]], [[34, 81], [69, 60]], [[30, 73], [70, 73]]][layout][index];
+          if (visible.length === 2) point = [[[32, 63], [66, 79]], [[34, 81], [69, 60]], [[35, 69], [70, 62]], [[34, 60], [66, 72]]][layout][index];
           place(pin, ...point);
         });
         manual = false;
@@ -82,8 +88,10 @@ if (!customElements.get('shift-layered-products')) {
         if (!free(x, y)) {
           let best = Infinity;
           let point;
-          for (let a = living ? 23 : 21; a <= (living ? 77 : 79); a += 2) {
-            for (let b = living ? 57 : 51; b <= (living ? 82 : 93); b += 2) {
+          const edge = widths.get(pin) / 2;
+          const [start, end] = living ? [bounds[layout][0] + edge, bounds[layout][1] - edge] : [21, 79];
+          for (let a = start; a <= end; a += 1) {
+            for (let b = living ? y : 51; b <= (living ? y : 93); b += 2) {
               const distance = Math.hypot(a - x, (b - y) / 1.5);
               if (distance < best && free(a, b)) {
                 point = [a, b];
@@ -94,7 +102,7 @@ if (!customElements.get('shift-layered-products')) {
           if (point) place(pin, ...point);
           else if (living) {
             const row = pins.filter(active).sort((a, b) => positions.get(a)[0] - positions.get(b)[0]);
-            row.forEach((item, index) => place(item, 27 + index * 23, positions.get(item)[1]));
+            row.forEach((item, index) => place(item, 33 + index * 18, positions.get(item)[1]));
           }
         }
         manual = true;
@@ -118,7 +126,7 @@ if (!customElements.get('shift-layered-products')) {
         });
         if (!manual) arrange();
         expand.disabled = !mask;
-        reset.textContent = mask ? (living ? 'Clear board' : 'Clear desk') : 'Restore all';
+        reset.textContent = mask ? (living ? 'Clear space' : 'Clear desk') : 'Restore all';
         const unavailable = selected().some((button) => !button.dataset.variant);
         add.disabled = !mask || unavailable;
         message.textContent = unavailable ? 'Open the selected pieces to check options and availability.' : '';

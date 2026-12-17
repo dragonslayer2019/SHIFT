@@ -29,6 +29,11 @@
                   </div>
                 </div>
               {%- endif -%}
+              {% if block.settings.link contains 'living-spaces' %}
+                {% render 'shift-xi', pose: 'read' %}
+              {% else %}
+                {% render 'shift-xi', pose: 'stretch' %}
+              {% endif %}
             </div>
             <div class="shift-path__content">
               {%- assign space_handle = block.settings.link | split: '/' | last -%}

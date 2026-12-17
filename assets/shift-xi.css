@@ -1,0 +1,69 @@
+.shift-founder__figure, .shift-path__media { position: relative; }
+shift-xi {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  width: 22%;
+  aspect-ratio: 1;
+  left: 3%;
+  bottom: 5%;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 .25rem .2rem #35220d30);
+}
+shift-xi::before {
+  content: '';
+  position: absolute;
+  inset: 91% 16% 0;
+  background: radial-gradient(ellipse, #40231062, transparent 70%);
+}
+shift-xi > img { display: block; width: 100%; height: auto; position: relative; }
+shift-xi > svg {
+  width: 28%;
+  position: absolute;
+  right: -5%;
+  top: 8%;
+  opacity: 0;
+  filter: drop-shadow(0 1px 1px #503a2466);
+}
+shift-xi.is-missing { display: none; }
+shift-room > shift-xi { width: min(25cqw, 31cqh); left: 5%; bottom: max(22%, 6.4rem); }
+.shift-founder__figure shift-xi { left: 53%; bottom: 15%; width: 26%; }
+.shift-path__media shift-xi { width: 24%; left: auto; right: 6%; }
+.shift-path__media [data-pose=read] { left: 12%; }
+[data-room=desk] shift-xi { width: 15%; left: 84%; bottom: 69%; }
+[data-room=living] shift-xi { display: none; width: 19%; left: 0; bottom: 1%; }
+[data-style="0"] [data-pose=fridge],
+[data-style="1"] [data-pose=kitchen],
+[data-style="2"] [data-pose=sofa],
+[data-style="3"] [data-pose=tv] { display: block; }
+[data-room=living] [data-pose=fridge] { left: 81%; bottom: 3%; }
+[data-room=living] [data-pose=sofa] { left: 6%; bottom: 2%; width: 23%; }
+[data-room=living] [data-pose=tv] { left: 81%; bottom: 5%; }
+@media (prefers-reduced-motion: no-preference) {
+  shift-xi:defined:not(.has-arrived) { opacity: 0; }
+  shift-xi.has-arrived { animation: xi-arrive .62s cubic-bezier(.2,.75,.28,1) both; }
+  shift-xi.has-arrived svg { animation: xi-marks 1.5s .44s ease-out both; }
+  shift-xi[data-pose=move].has-arrived { animation-name: xi-step; }
+  shift-xi[data-pose=sofa].has-arrived svg { animation: xi-sleep 2s .4s ease-out 2 both; }
+  @keyframes xi-arrive {
+    from { opacity: 0; translate: 0 18%; }
+    65% { opacity: 1; translate: 0 -3%; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes xi-step {
+    from { opacity: 0; translate: -26% 0; }
+    60% { opacity: 1; translate: -8% -4%; }
+    to { translate: 0 0; }
+  }
+  @keyframes xi-marks {
+    from { opacity: 0; translate: -14% 16%; }
+    18%, 60% { opacity: 1; translate: 0 0; }
+    to { opacity: 0; translate: 6% -10%; }
+  }
+  @keyframes xi-sleep {
+    0% { opacity: 0; translate: -15% 65%; }
+    35%, 70% { opacity: 1; }
+    100% { opacity: 0; translate: 12% -38%; }
+  }
+}
