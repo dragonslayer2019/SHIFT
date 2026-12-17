@@ -45,7 +45,21 @@ shift-xi > svg {
   filter: drop-shadow(0 1px 1px #503a2466);
 }
 shift-xi.is-missing { display: none; }
-shift-room > shift-xi { width: min(31cqw, 36cqh); left: 5%; bottom: max(22%, 6.4rem); }
+/* Anchor the figure by its centre because the square artwork has transparent sides. */
+shift-room > shift-xi {
+  width: min(23cqw, 27cqh);
+  left: 7.5%;
+  translate: -50% 0;
+  bottom: max(8%, 6.4rem);
+}
+shift-room > shift-xi > svg { display: none; }
+@container (max-width: 560px) {
+  shift-room > shift-xi {
+    left: 9%;
+    bottom: max(21%, 6.4rem);
+    width: min(25cqw, 31cqh);
+  }
+}
 .shift-founder__figure shift-xi { left: 51%; bottom: 14%; width: 31%; }
 .shift-path__media shift-xi { width: 24%; left: auto; right: 6%; }
 .shift-path__media [data-pose=read] { left: 12%; }
