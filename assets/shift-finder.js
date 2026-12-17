@@ -20,18 +20,20 @@ if (window.HTMLDialogElement && !customElements.get('shift-finder')) {
         if (target?.hasAttribute('data-close')) dialog.close();
         if (target?.dataset.to) show(target.dataset.to);
         if (target?.hasAttribute('data-style-choice')) {
-          const desk = document.querySelector('shift-layered-products');
+          const room = target.closest('[data-page]').dataset.page;
+          const desk = document.querySelector('shift-layered-products[data-room="' + room + '"]');
           const surface = desk?.querySelector('[data-arrange="' + target.dataset.styleChoice + '"]');
           if (!surface || !desk.querySelector('.shift-desk-pin:enabled')) {
-            show('desk-fallback');
+            show(room + '-fallback');
             return;
           }
           dialog.close();
+          desk.closest('shift-studio').selectRoom(room);
           desk.dispatchEvent(new CustomEvent('shift:preview', { detail: { layout: Number(target.dataset.styleChoice) } }));
           surface.focus({ preventScroll: true });
-          desk.querySelector('.shift-desk-board').scrollIntoView({
+          desk.closest('shift-studio').scrollIntoView({
             behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-            block: 'center',
+            block: 'start',
           });
         }
       });

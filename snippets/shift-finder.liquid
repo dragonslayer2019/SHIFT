@@ -10,87 +10,44 @@
     <div data-page="start">
       <p>01 / 02</p>
       <h2 tabindex="-1">Where shall we start?</h2>
-      <button type="button" data-to="desk">{% render 'shift-evening', scene: 'desk-spaces' %}At my desk</button>
-      <button type="button" data-to="living">{% render 'shift-evening', scene: 'living-spaces' %}Around the kitchen</button>
+      <button type="button" data-to="desk">{% render 'shift-evening', scene: 'desk-spaces' %}Desk Space</button>
+      <button type="button" data-to="living">{% render 'shift-evening', scene: 'living-spaces' %}Living Space</button>
     </div>
-    {%- liquid
-      assign surfaces = 'oak,stone,walnut' | split: ','
-      assign moods = 'Warm and familiar|Light and airy|Quiet and cosy' | split: '|'
-      assign handles = 'the-key-perch,the-note-bloom,the-pocket-tile' | split: ','
-      assign needs = 'An easier morning|A more personal touch|A little less clutter' | split: '|'
-      assign reasons = 'Hang your keys on the fridge when you get home, right where you’ll see them at breakfast.|Keep a handwritten note where you’ll see it each time you reach for the milk.|Gather loose shopping lists and a pencil in one small spot on the fridge.' | split: '|'
-    -%}
-    <div hidden data-page="desk">
-      <p>02 / 02 · Optional</p>
-      <h2 tabindex="-1">How should your desk feel?</h2>
-      {%- for surface in surfaces -%}
-        {%- assign photo = 'shift-studio-' | append: surface | append: '-small.webp' -%}
-        <button type="button" data-style-choice="{{ forloop.index0 }}">
-          <img src="{{ photo | asset_url }}" alt="" width="240" height="160" loading="eager" fetchpriority="low">
-          <span>{{ moods[forloop.index0] }}<small>{{ surface | capitalize }}</small></span>
-          <span aria-hidden="true">→</span>
-        </button>
-      {%- endfor -%}
-      <div class="shift-find-nav">
-        <button type="button" data-back data-to="start">← Back</button>
-        <button type="button" data-skip data-style-choice="0">Skip · Try our layout →</button>
-      </div>
-    </div>
-    <div hidden data-page="desk-fallback">
-      <h2 tabindex="-1">Desk pieces</h2>
-      <a class="button" href="{{ collections['desk-spaces'].url | default: routes.all_products_collection_url }}">Explore the collection</a>
-      <button type="button" data-back data-to="desk">← Back</button>
-    </div>
-    <div hidden data-page="living">
-      <p>02 / 02 · Optional</p>
-      <h2 tabindex="-1">What would feel good in your kitchen?</h2>
-      {%- for handle in handles -%}
-        {%- if all_products[handle] != blank -%}
-          <button type="button" data-to="{{ handle }}">{{ needs[forloop.index0] }} <span aria-hidden="true">→</span></button>
-        {%- endif -%}
-      {%- endfor -%}
-      <div class="shift-find-nav">
-        <button type="button" data-back data-to="start">← Back</button>
-        <button type="button" data-back data-skip data-to="kitchen-set">Skip · See our picks →</button>
-      </div>
-    </div>
-    <div hidden data-page="kitchen-set">
-      <p>Our kitchen picks</p>
-      <h2 tabindex="-1">A corner for the everyday</h2>
-      <div class="shift-find-trio">
-        {%- for handle in handles -%}
-          {%- assign item = all_products[handle] -%}
-          {%- if item != blank -%}
-            {%- assign photo = handle | remove_first: 'the-' | prepend: 'shift-' | append: '-small.webp' -%}
-            <a href="{{ item.url }}">
-              <img src="{{ photo | asset_url }}" width="320" height="240" alt="" loading="lazy">
-              {{ item.title | escape }}
-            </a>
-          {%- endif -%}
+    {%- assign rooms = 'desk,living' | split: ',' -%}
+    {%- for room in rooms -%}
+      {%- liquid
+        if room == 'living'
+          assign surfaces = 'cream,sage,clay' | split: ','
+          assign moods = 'Warm and welcoming|Fresh and calm|Cosy after dark' | split: '|'
+          assign space = 'living space'
+        else
+          assign surfaces = 'oak,stone,walnut' | split: ','
+          assign moods = 'Warm and familiar|Light and airy|Quiet and cosy' | split: '|'
+          assign space = 'desk'
+        endif
+        assign collection_key = room | append: '-spaces'
+      -%}
+      <div hidden data-page="{{ room }}">
+        <p>02 / 02 · Optional</p>
+        <h2 tabindex="-1">How should your {{ space }} feel?</h2>
+        {%- for surface in surfaces -%}
+          {%- assign photo = 'shift-studio-' | append: surface | append: '-small.webp' -%}
+          <button type="button" data-style-choice="{{ forloop.index0 }}">
+            <img src="{{ photo | asset_url }}" alt="" width="240" height="160" loading="eager" fetchpriority="low">
+            <span>{{ moods[forloop.index0] }}<small>{{ surface | capitalize }}</small></span>
+            <span aria-hidden="true">→</span>
+          </button>
         {%- endfor -%}
+        <div class="shift-find-nav">
+          <button type="button" data-back data-to="start">← Back</button>
+          <button type="button" data-skip data-style-choice="0">Skip · Try our layout →</button>
+        </div>
       </div>
-      <div class="shift-find-reason">Keep keys by the edge of the fridge, a favourite note at eye level and a shopping list within reach.</div>
-      <a class="button" href="{{ collections['living-spaces'].url | default: routes.all_products_collection_url }}">Explore the collection</a>
-      <button type="button" data-back data-to="living">← Back</button>
-    </div>
-    {%- for handle in handles -%}
-        {%- assign item = all_products[handle] -%}
-        {%- assign position = forloop.index0 -%}
-        {%- if item != blank -%}
-          <div hidden data-page="{{ handle }}">
-            <p>A piece for your kitchen</p>
-            <h2 tabindex="-1">{{ item.title | escape }}</h2>
-            {%- if item.featured_image -%}
-              {{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 900', sizes: '(max-width: 540px) 84vw, 440px', alt: '' }}
-            {%- endif -%}
-            <div class="shift-find-reason">{{ reasons[position] | escape }}</div>
-            <a class="button" href="{{ item.url }}">View piece · {% if item.available %}{{ item.price | money_with_currency }}{% else %}Sold out{% endif %}</a>
-            <div class="shift-find-nav">
-              <button type="button" data-back data-to="living">← Back</button>
-              <button type="button" data-back data-to="start">Start over</button>
-            </div>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
+      <div hidden data-page="{{ room }}-fallback">
+        <h2 tabindex="-1">{{ space | capitalize }} pieces</h2>
+        <a class="button" href="{{ collections[collection_key].url | default: routes.all_products_collection_url }}">Explore the collection</a>
+        <button type="button" data-back data-to="{{ room }}">← Back</button>
+      </div>
+    {%- endfor -%}
   </dialog>
 </shift-finder>

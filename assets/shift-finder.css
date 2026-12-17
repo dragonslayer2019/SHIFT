@@ -66,6 +66,3 @@ body:has(.shift-find[open]) { overflow: hidden; }
 .shift-find [data-style-choice] small { display: block; color: var(--shift-muted); }
 .shift-find [data-style-choice] span:last-child { margin-left: auto; }
 .shift-find [data-skip] { color: var(--shift-accent); font-size: 1.5rem; text-decoration: none; }
-.shift-find-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
-.shift-find-trio a { color: inherit; text-underline-offset: .3rem; font-size: 1.35rem; line-height: 1.35; }
-.shift-find-trio img { height: auto; aspect-ratio: 4 / 5; margin-bottom: .8rem; }

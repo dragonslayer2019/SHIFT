@@ -16,7 +16,12 @@ if (!customElements.get('shift-layered-products')) {
       const expand = this.querySelector('[data-expand]');
       const reset = this.querySelector('[data-reset]');
       const controls = [...this.querySelectorAll('[data-piece]')];
-      const layouts = [
+      const living = this.dataset.room === 'living';
+      const layouts = living ? [
+        [[27, 70], [48, 60], [71, 76]],
+        [[71, 63], [28, 76], [50, 59]],
+        [[49, 77], [70, 62], [27, 59]],
+      ] : [
         [[29, 65], [49, 86], [72, 57]],
         [[76, 62], [41, 81], [24, 55]],
         [[48, 61], [24, 86], [76, 81]],
@@ -33,9 +38,9 @@ if (!customElements.get('shift-layered-products')) {
 
       // Coordinates refer to the bottom centre of each piece, in percent of the scene.
       const place = (pin, x, y) => {
-        y = clamp(y, 51, 93);
-        const depth = .8 + y * .003;
-        const margin = parseFloat(getComputedStyle(pin).getPropertyValue('--size')) * depth / 2 + 2;
+        y = living ? clamp(y, 57, 82) : clamp(y, 51, 93);
+        const depth = living ? 1 : .8 + y * .003;
+        const margin = parseFloat(getComputedStyle(pin).getPropertyValue('--size')) * depth / 2 + (living ? 13 : 2);
         x = clamp(x, margin, 100 - margin);
         positions.set(pin, [x, y]);
         pin.style.setProperty('--x', x + '%');
@@ -53,7 +58,8 @@ if (!customElements.get('shift-layered-products')) {
         const visible = pins.filter(active).sort((a, b) => preset(a)[0] - preset(b)[0]);
         visible.forEach((pin, index) => {
           let point = preset(pin);
-          if (visible.length === 1) point = [[50, 74], [38, 79], [62, 65]][layout];
+          if (living && visible.length === 1) point = [50, 68];
+          else if (visible.length === 1) point = [[50, 74], [38, 79], [62, 65]][layout];
           if (visible.length === 2) point = [[[32, 63], [66, 79]], [[34, 81], [69, 60]], [[30, 73], [70, 73]]][layout][index];
           place(pin, ...point);
         });
@@ -63,17 +69,21 @@ if (!customElements.get('shift-layered-products')) {
       };
       const settle = (pin) => {
         const [x, y] = positions.get(pin);
+        const widths = new Map(pins.map((item) => [item, parseFloat(getComputedStyle(item).getPropertyValue('--size'))]));
         const free = (a, b) => pins.every((other) => {
           if (other === pin || !active(other)) return true;
           const [u, v] = positions.get(other);
+          if (living) {
+            return Math.abs(u - a) >= (widths.get(pin) + widths.get(other)) / 2 + 1;
+          }
           return Math.hypot((u - a) / 23, (v - b) / 17) >= 1;
         });
         // Find a nearby open spot when two bases would cover one another.
         if (!free(x, y)) {
           let best = Infinity;
           let point;
-          for (let a = 21; a <= 79; a += 2) {
-            for (let b = 51; b <= 93; b += 2) {
+          for (let a = living ? 23 : 21; a <= (living ? 77 : 79); a += 2) {
+            for (let b = living ? 57 : 51; b <= (living ? 82 : 93); b += 2) {
               const distance = Math.hypot(a - x, (b - y) / 1.5);
               if (distance < best && free(a, b)) {
                 point = [a, b];
@@ -82,6 +92,10 @@ if (!customElements.get('shift-layered-products')) {
             }
           }
           if (point) place(pin, ...point);
+          else if (living) {
+            const row = pins.filter(active).sort((a, b) => positions.get(a)[0] - positions.get(b)[0]);
+            row.forEach((item, index) => place(item, 27 + index * 23, positions.get(item)[1]));
+          }
         }
         manual = true;
         const [left, top] = positions.get(pin);
@@ -104,7 +118,7 @@ if (!customElements.get('shift-layered-products')) {
         });
         if (!manual) arrange();
         expand.disabled = !mask;
-        reset.textContent = mask ? 'Clear desk' : 'Restore all';
+        reset.textContent = mask ? (living ? 'Clear board' : 'Clear desk') : 'Restore all';
         const unavailable = selected().some((button) => !button.dataset.variant);
         add.disabled = !mask || unavailable;
         message.textContent = unavailable ? 'Open the selected pieces to check options and availability.' : '';
@@ -229,6 +243,32 @@ if (!customElements.get('shift-layered-products')) {
       render();
       this.querySelectorAll('.shift-desk-switch, .shift-desk-tools, .shift-desk-label, .shift-desk-hint, .shift-desk-summary').forEach((el) => {
         el.hidden = false;
+      });
+    }
+  });
+}
+
+if (!customElements.get('shift-studio')) {
+  customElements.define('shift-studio', class extends HTMLElement {
+    connectedCallback() {
+      const group = this.querySelector('.shift-rooms');
+      const buttons = [...group.querySelectorAll('[data-room-choice]')];
+      for (const button of buttons) {
+        const room = button.dataset.roomChoice;
+        button.hidden = !this.querySelector('[data-room="' + room + '"] [data-piece]');
+        button.onclick = () => this.selectRoom(room);
+      }
+      const available = buttons.filter((button) => !button.hidden);
+      group.hidden = available.length < 2;
+      this.selectRoom(available[0]?.dataset.roomChoice);
+    }
+
+    selectRoom(room) {
+      this.querySelectorAll('[data-room]').forEach((panel) => {
+        panel.hidden = panel.dataset.room !== room;
+      });
+      this.querySelectorAll('[data-room-choice]').forEach((button) => {
+        button.setAttribute('aria-pressed', button.dataset.roomChoice === room);
       });
     }
   });

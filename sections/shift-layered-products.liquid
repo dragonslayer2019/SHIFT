@@ -2,134 +2,151 @@
 <script src="{{ 'shift-layered-products.js' | asset_url }}" defer="defer"></script>
 
 {%- if section.settings.enable_section -%}
-  <shift-layered-products
-    class="shift-layered shift-section color-{{ section.settings.color_scheme }} gradient"
-    data-section-id="{{ section.id }}"
-  >
+  <shift-studio class="shift-layered shift-section color-{{ section.settings.color_scheme }} gradient">
     <div class="shift-layered__inner page-width">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="shift-layered__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-
-      <p class="shift-desk-hint" hidden>Drag to arrange. Tap a piece to remove it, or use the checklist.</p>
-      <div class="shift-layered__layout">
-        <div class="shift-desk-stage">
-          <div class="shift-desk-board">
-            <div class="shift-layered__scene">
-              {%- if section.settings.background_image != blank -%}
-                {{ section.settings.background_image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1800', sizes: '100vw', loading: 'lazy', class: 'shift-layered__background', alt: '' }}
-              {%- else -%}
-                <img class="shift-layered__background" src="{{ 'shift-studio-oak.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
-              {%- endif -%}
-              <img class="shift-layered__background" data-surface="1" src="{{ 'shift-studio-stone.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
-              <img class="shift-layered__background" data-surface="2" src="{{ 'shift-studio-walnut.webp' | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
-              {%- assign photos = 'phone,pen,cable' | split: ',' -%}
-              {%- for slot in (1..3) -%}
-                {%- liquid
-                  assign setting = 'product_' | append: slot
-                  assign piece = section.settings[setting]
-                  assign cutout = 'cutout_' | append: slot
-                  assign photo = photos[forloop.index0] | prepend: 'shift-studio-' | append: '.webp'
-                -%}
-                {%- if piece != blank -%}
-                  <button class="shift-layered__object shift-desk-pin" type="button" disabled
-                    data-layered-object="{{ slot }}" data-piece="{{ slot }}" data-handle="{{ piece.handle | escape }}"
-                    aria-label="Move {{ piece.title | escape }}" aria-describedby="DeskHelp-{{ section.id }}">
-                    {%- if section.settings[cutout] != blank -%}
-                      {{ section.settings[cutout] | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', class: 'shift-desk-custom' }}
-                    {%- else -%}
-                      <img src="{{ photo | asset_url }}" alt="" width="880" height="880" loading="lazy" draggable="false">
-                    {%- endif -%}
-                  </button>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-            <div class="shift-desk-tools" hidden>
-              <div role="group" aria-label="Desk surfaces and layouts">
-                <button type="button" data-arrange="0" aria-pressed="true">Oak</button>
-                <button type="button" data-arrange="1" aria-pressed="false">Stone</button>
-                <button type="button" data-arrange="2" aria-pressed="false">Walnut</button>
-              </div>
-              <button type="button" data-rewind title="Reset positions" aria-label="Reset positions">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
-              </button>
-              <button type="button" data-expand aria-label="Expand desk" title="Expand desk">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-              </button>
-            </div>
-            <span class="visually-hidden" id="DeskHelp-{{ section.id }}">Drag or use arrow keys to move. In the main view, press Enter to remove.</span>
-            <span class="visually-hidden" role="status" data-placement></span>
-          </div>
-          <dialog class="shift-desk-dialog" aria-label="Arrange your desk">
-            <button type="button" data-close-desk>Done ×</button>
-          </dialog>
-        </div>
-        <div class="shift-desk-options">
-        <div class="shift-desk-label" hidden>Choose your pieces <button type="button" data-reset>Clear desk</button></div>
-        <ul class="shift-layered__products" role="list">
-          {%- for product_setting in (1..3) -%}
-            {%- liquid
-              case product_setting
-                when 1
-                  assign product = section.settings.product_1
-                when 2
-                  assign product = section.settings.product_2
-                when 3
-                  assign product = section.settings.product_3
-              endcase
-            -%}
-            {%- if product != blank -%}
-              <li class="shift-layered__product">
-                <button hidden type="button" class="shift-desk-switch"
-                  {% if product.available and product.has_only_default_variant and product.requires_selling_plan == false %}
-                    data-variant="{{ product.selected_or_first_available_variant.id }}"
-                  {% endif %}
-                  data-piece="{{ product_setting }}" aria-pressed="true" aria-label="{{ product.title | escape }}">
-                  {%- if product.featured_image -%}
-                    {{ product.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: '' }}
-                  {%- endif -%}
-                  <span aria-hidden="true"></span>
-                </button>
-                <a class="shift-layered__product-link" href="{{ product.url }}">
-                  <span class="shift-layered__product-title">
-                    {{ product.title | escape }}
-                    {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
-                    {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
-                  </span>
-                  <span class="shift-layered__product-price">{% if settings.currency_code_enabled %}{{ product.price | money_with_currency }}{% else %}{{ product.price | money }}{% endif %} <span aria-hidden="true">→</span></span>
-                </a>
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-        <div class="shift-desk-summary" hidden>
-          <div role="status" aria-live="polite" aria-atomic="true">
-            <span>Subtotal</span>
-            {%- for mask in (0..7) -%}
-              {%- liquid
-                assign amount = 0
-                assign bit = 1
-                for slot in (1..3)
-                  assign selected = mask | divided_by: bit | modulo: 2
-                  assign setting = 'product_' | append: slot
-                  assign piece = section.settings[setting]
-                  if selected == 1 and piece != blank
-                    assign amount = amount | plus: piece.price
-                  endif
-                  assign bit = bit | times: 2
-                endfor
-              -%}
-              <strong hidden data-total="{{ mask }}">{{ amount | money_with_currency }}</strong>
-            {%- endfor -%}
-          </div>
-          <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
-          <small>Illustrative preview. Sizes and accessories may vary.</small>
-          <p class="shift-desk-message" role="status"></p>
-        </div>
-        </div>
+      <div class="shift-rooms" role="group" aria-label="Choose your space" hidden>
+        <button type="button" data-room-choice="desk" aria-pressed="true">Desk Space</button>
+        <button type="button" data-room-choice="living" aria-pressed="false">Living Space</button>
       </div>
+      {%- assign rooms = 'desk,living' | split: ',' -%}
+      {%- for room in rooms -%}
+        {%- liquid
+          if room == 'living'
+            assign prefix = 'living_'
+            assign surfaces = 'cream,sage,clay' | split: ','
+            assign photos = 'hook,bloom,pocket' | split: ','
+            assign heading = section.settings.living_heading
+            assign surface = 'board'
+          else
+            assign prefix = ''
+            assign surfaces = 'oak,stone,walnut' | split: ','
+            assign photos = 'phone,pen,cable' | split: ','
+            assign heading = section.settings.heading
+            assign surface = 'desk'
+          endif
+        -%}
+        <shift-layered-products
+          data-room="{{ room }}"
+        >
+            {%- if heading != blank -%}
+              <h2 class="shift-layered__heading">{{ heading | escape }}</h2>
+            {%- endif -%}
+
+            <p class="shift-desk-hint" hidden>{% if room == 'living' %}Drag the magnets on the board.{% else %}Drag to arrange.{% endif %} Tap a piece to remove it, or use the checklist.</p>
+            <div class="shift-layered__layout">
+              <div class="shift-desk-stage">
+                <div class="shift-desk-board">
+                  <div class="shift-layered__scene">
+                    {%- for finish in surfaces -%}
+                      {%- assign image = finish | prepend: 'shift-studio-' | append: '.webp' -%}
+                      {%- if room == 'desk' and forloop.first and section.settings.background_image != blank -%}
+                        {{ section.settings.background_image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1800', sizes: '100vw', loading: 'lazy', class: 'shift-layered__background', alt: '' }}
+                      {%- else -%}
+                        <img class="shift-layered__background" {% unless forloop.first %}data-surface="{{ forloop.index0 }}"{% endunless %} src="{{ image | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- for slot in (1..3) -%}
+                      {%- liquid
+                        assign setting = 'product_' | prepend: prefix | append: slot
+                        assign piece = section.settings[setting]
+                        assign cutout = 'cutout_' | prepend: prefix | append: slot
+                        assign photo = photos[forloop.index0] | prepend: 'shift-studio-' | append: '.webp'
+                      -%}
+                      {%- if piece != blank -%}
+                        <button class="shift-layered__object shift-desk-pin" type="button" disabled
+                          data-layered-object="{{ slot }}" data-piece="{{ slot }}" data-handle="{{ piece.handle | escape }}"
+                          aria-label="Move {{ piece.title | escape }}" aria-describedby="DeskHelp-{{ section.id }}-{{ room }}">
+                          {%- if section.settings[cutout] != blank -%}
+                            {{ section.settings[cutout] | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', class: 'shift-desk-custom' }}
+                          {%- else -%}
+                            <img src="{{ photo | asset_url }}" alt="" width="880" height="880" loading="lazy" draggable="false">
+                          {%- endif -%}
+                        </button>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                  <div class="shift-desk-tools" hidden>
+                    <div role="group" aria-label="{{ surface | capitalize }} surfaces and layouts">
+                      {%- for finish in surfaces -%}
+                        <button type="button" data-arrange="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ finish | capitalize }}</button>
+                      {%- endfor -%}
+                    </div>
+                    <button type="button" data-rewind title="Reset positions" aria-label="Reset positions">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+                    </button>
+                    <button type="button" data-expand aria-label="Expand {{ surface }}" title="Expand {{ surface }}">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                    </button>
+                  </div>
+                  <span class="visually-hidden" id="DeskHelp-{{ section.id }}-{{ room }}">Drag or use arrow keys to move. In the main view, press Enter to remove.</span>
+                  <span class="visually-hidden" role="status" data-placement></span>
+                </div>
+                <dialog class="shift-desk-dialog" aria-label="Arrange your {{ surface }}">
+                  <button type="button" data-close-desk>Done ×</button>
+                </dialog>
+              </div>
+              <div class="shift-desk-options">
+              <div class="shift-desk-label" hidden>Choose your pieces <button type="button" data-reset>Clear {{ surface }}</button></div>
+              <ul class="shift-layered__products" role="list">
+                {%- for product_setting in (1..3) -%}
+                  {%- liquid
+                    assign setting = 'product_' | prepend: prefix | append: product_setting
+                    assign product = section.settings[setting]
+                  -%}
+                  {%- if product != blank -%}
+                    <li class="shift-layered__product">
+                      <button hidden type="button" class="shift-desk-switch"
+                        {% if product.available and product.has_only_default_variant and product.requires_selling_plan == false %}
+                          data-variant="{{ product.selected_or_first_available_variant.id }}"
+                        {% endif %}
+                        data-piece="{{ product_setting }}" aria-pressed="true" aria-label="{{ product.title | escape }}">
+                        {%- if product.featured_image -%}
+                          {{ product.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: '' }}
+                        {%- endif -%}
+                        <span aria-hidden="true"></span>
+                      </button>
+                      <a class="shift-layered__product-link" href="{{ product.url }}">
+                        <span class="shift-layered__product-title">
+                          {{ product.title | escape }}
+                          {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
+                          {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
+                        </span>
+                        <span class="shift-layered__product-price">{% if settings.currency_code_enabled %}{{ product.price | money_with_currency }}{% else %}{{ product.price | money }}{% endif %} <span aria-hidden="true">→</span></span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              <div class="shift-desk-summary" hidden>
+                <div role="status" aria-live="polite" aria-atomic="true">
+                  <span>Subtotal</span>
+                  {%- for mask in (0..7) -%}
+                    {%- liquid
+                      assign amount = 0
+                      assign bit = 1
+                      for slot in (1..3)
+                        assign selected = mask | divided_by: bit | modulo: 2
+                        assign setting = 'product_' | prepend: prefix | append: slot
+                        assign piece = section.settings[setting]
+                        if selected == 1 and piece != blank
+                          assign amount = amount | plus: piece.price
+                        endif
+                        assign bit = bit | times: 2
+                      endfor
+                    -%}
+                    <strong hidden data-total="{{ mask }}">{{ amount | money_with_currency }}</strong>
+                  {%- endfor -%}
+                </div>
+                <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
+                <small>{% if room == 'living' %}Illustrative preview. Magnetic board and props not included.{% else %}Illustrative preview. Sizes and accessories may vary.{% endif %}</small>
+                <p class="shift-desk-message" role="status"></p>
+              </div>
+              </div>
+            </div>
+        </shift-layered-products>
+      {%- endfor -%}
     </div>
-  </shift-layered-products>
+  </shift-studio>
 {%- endif -%}
 
 {% schema %}
@@ -148,7 +165,12 @@
     { "type": "product", "id": "product_2", "label": "Product 2" },
     { "type": "image_picker", "id": "cutout_2", "label": "Product 2 transparent cutout" },
     { "type": "product", "id": "product_3", "label": "Product 3" },
-    { "type": "image_picker", "id": "cutout_3", "label": "Product 3 transparent cutout" }
+    { "type": "image_picker", "id": "cutout_3", "label": "Product 3 transparent cutout" },
+    { "type": "header", "content": "Living Space" },
+    { "type": "inline_richtext", "id": "living_heading", "label": "Heading", "default": "A place for the little things" },
+    { "type": "product", "id": "living_product_1", "label": "Key hook" },
+    { "type": "product", "id": "living_product_2", "label": "Note clip" },
+    { "type": "product", "id": "living_product_3", "label": "Pencil pocket" }
   ],
   "presets": [
     { "name": "SHIFT layered products" }

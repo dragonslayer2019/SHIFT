@@ -81,7 +81,10 @@
         "product_2": "the-pebble-pause",
         "cutout_2": "",
         "product_3": "the-cloud-rest",
-        "cutout_3": ""
+        "cutout_3": "",
+        "living_product_1": "the-key-perch",
+        "living_product_2": "the-note-bloom",
+        "living_product_3": "the-pocket-tile"
       }
     }
   },

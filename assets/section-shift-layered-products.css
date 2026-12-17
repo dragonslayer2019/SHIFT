@@ -214,3 +214,37 @@ body:has(.shift-desk-dialog[open]) { overflow: hidden; }
   .shift-desk-dialog .shift-desk-tools { margin: 4.4rem 0 0; justify-content: center; flex-direction: column; }
   .shift-desk-dialog .shift-desk-tools [role=group] { flex-direction: column; gap: 0; margin: 0; }
 }
+
+shift-studio { scroll-margin-top: 7rem; }
+shift-layered-products:not([hidden]) { display: block; }
+.shift-rooms:not([hidden]) {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 2.4rem;
+  gap: 2.6rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), .18);
+}
+.shift-layered .shift-rooms button {
+  min-height: 4.4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--shift-muted);
+}
+.shift-rooms button[aria-pressed=true] {
+  color: var(--shift-accent);
+  box-shadow: 0 2px var(--shift-accent);
+}
+[data-room=living] .shift-layered__object[data-piece="1"] { --x: 27%; --y: 70%; --size: 10%; --ratio: .356; }
+[data-room=living] .shift-layered__object[data-piece="2"] { --x: 48%; --y: 60%; --size: 15%; --ratio: .535; }
+[data-room=living] .shift-layered__object[data-piece="3"] { --x: 71%; --y: 76%; --size: 19%; --ratio: .747; }
+[data-room=living] .shift-layered__object::before { display: none; }
+[data-room=living] .shift-layered__object[data-piece] img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(.15rem .3rem .18rem #44251548) drop-shadow(.45rem .7rem .55rem #45250c30);
+}
+[data-room=living] .shift-desk-tools [data-arrange="0"]::before { background: #ead3b4; }
+[data-room=living] .shift-desk-tools [data-arrange="1"]::before { background: #a1ab89; }
+[data-room=living] .shift-desk-tools [data-arrange="2"]::before { background: #af6047; }
