@@ -174,3 +174,99 @@
     will-change: auto;
   }
 }
+
+.shift-desk-hint {
+  margin: -0.4rem 0 2rem;
+  color: var(--shift-muted);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.shift-desk-options {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.shift-layered__product {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.shift-layered__product-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.shift-layered__object.is-removed {
+  opacity: 0;
+  scale: .94;
+}
+
+.shift-layered button {
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shift-layered [data-piece] {
+  background: radial-gradient(circle, var(--shift-surface) 49%, var(--shift-muted) 50% 52%, transparent 54%);
+  font-size: 1.5rem;
+  font-weight: var(--shift-weight-semibold);
+}
+
+.shift-layered [aria-pressed=true] {
+  color: var(--shift-on-accent);
+  background: radial-gradient(circle, var(--shift-accent) 51%, var(--shift-surface) 52% 56%, transparent 58%);
+}
+
+.shift-desk-pin {
+  position: absolute;
+  z-index: 4;
+  translate: -50% 50%;
+  filter: drop-shadow(0 2px 4px #39241733);
+}
+
+.shift-desk-pin[data-piece="1"] { left: 19%; bottom: 54%; }
+.shift-desk-pin[data-piece="2"] { left: 50%; bottom: 40%; }
+.shift-desk-pin[data-piece="3"] { left: 82%; bottom: 38%; }
+
+.shift-desk-summary {
+  border-top: 1px solid rgba(var(--color-foreground), .2);
+  padding-top: 1.6rem;
+}
+
+.shift-desk-summary [role=status] {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  flex-wrap: wrap;
+  font-size: 1.7rem;
+  letter-spacing: 0;
+}
+
+.shift-desk-summary button {
+  font-size: 1.45rem;
+  text-decoration: underline;
+  text-underline-offset: .4rem;
+}
+
+@media (min-width: 750px) {
+  .shift-layered__layout { grid-template-columns: minmax(0, 1.65fr) minmax(31rem, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shift-layered:not(.is-enhanced) .shift-layered__object {
+    transition: opacity 220ms ease, scale 260ms ease-out;
+  }
+  .shift-layered [data-piece] { transition: scale 160ms ease; }
+  .shift-layered [data-piece]:hover { scale: 1.08; }
+}

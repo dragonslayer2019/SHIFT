@@ -1,0 +1,64 @@
+{% doc %}
+  A two-question guide to the six signature pieces.
+{% enddoc %}
+{{ 'shift-finder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shift-finder.js' | asset_url }}" defer></script>
+<shift-finder hidden>
+  <button class="shift-find-link" type="button" aria-haspopup="dialog" data-open>Find my piece</button>
+  <dialog aria-label="Find my piece" class="shift-find">
+    <button type="button" data-close aria-label="Close guide">{{ 'icon-close.svg' | inline_asset_content }}</button>
+    <div data-page="start">
+      <p>01 / 02</p>
+      <h2 tabindex="-1">Where shall we start?</h2>
+      <button type="button" data-to="desk">{% render 'shift-evening', scene: 'desk-spaces' %}At my desk</button>
+      <button type="button" data-to="living">{% render 'shift-evening', scene: 'living-spaces' %}Around the kitchen</button>
+    </div>
+    {%- liquid
+      assign rooms = 'desk,living' | split: ','
+      assign handles = 'the-little-horizon,the-pebble-pause,the-cloud-rest,the-key-perch,the-note-bloom,the-pocket-tile' | split: ','
+      assign needs = 'Keep my phone in view|Stop my pen rolling away|Keep a cable within reach|Find my keys on the way out|Keep a reminder in sight|Jot down a shopping list' | split: '|'
+      assign reasons = 'Give your phone a place beside your notebook so the page stays clear.|Set your pen in the little groove between thoughts.|Leave the loose end of your charging cable at the edge of your desk, ready for tomorrow.|Hang your key on the fridge when you get home, right where you’ll see it at breakfast.|Pin a small note to the fridge where you’ll see it each time you reach for the milk.|Keep a pencil and a few cards together on the fridge for the moment you run out of something.' | split: '|'
+    -%}
+    {%- for room in rooms -%}
+      {%- assign start = forloop.index0 | times: 3 -%}
+      {%- capture choices -%}
+        {%- for handle in handles offset: start limit: 3 -%}
+          {%- assign item = all_products[handle] -%}
+          {%- assign position = start | plus: forloop.index0 -%}
+          {%- if item != blank -%}
+            <button type="button" data-to="{{ handle }}">{{ needs[position] | escape }} <span aria-hidden="true">→</span></button>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      <div hidden data-page="{{ room }}">
+        <p>02 / 02</p>
+        <h2 tabindex="-1">What would make your day a little easier?</h2>
+        {%- if choices != blank -%}
+          {{ choices }}
+        {%- else -%}
+          <a class="shift-editorial-link" href="{{ routes.all_products_collection_url }}">Browse all pieces</a>
+        {%- endif -%}
+        <button type="button" data-back data-to="start">← Back</button>
+      </div>
+      {%- for handle in handles offset: start limit: 3 -%}
+        {%- assign item = all_products[handle] -%}
+        {%- assign position = start | plus: forloop.index0 -%}
+        {%- if item != blank -%}
+          <div hidden data-page="{{ handle }}">
+            <p>A piece for your {{ room | replace: 'living', 'kitchen' }}</p>
+            <h2 tabindex="-1">{{ item.title | escape }}</h2>
+            {%- if item.featured_image -%}
+              {{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 900', sizes: '(max-width: 540px) 84vw, 440px', alt: '' }}
+            {%- endif -%}
+            <div class="shift-find-reason">{{ reasons[position] | escape }}</div>
+            <a class="button" href="{{ item.url }}">View piece · {% if item.available %}{{ item.price | money_with_currency }}{% else %}Sold out{% endif %}</a>
+            <div class="shift-find-nav">
+              <button type="button" data-back data-to="{{ room }}">← Back</button>
+              <button type="button" data-back data-to="start">Start over</button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </dialog>
+</shift-finder>

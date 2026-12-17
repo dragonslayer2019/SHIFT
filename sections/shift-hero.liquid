@@ -52,6 +52,7 @@
               <span class="svg-wrapper" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
             </a>
           {%- endif -%}
+          {% render 'shift-finder' %}
           {%- if section.settings.secondary_label != blank -%}
             <a
               class="button button--secondary"

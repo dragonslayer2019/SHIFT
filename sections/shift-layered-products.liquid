@@ -11,8 +11,9 @@
         <h2 class="shift-layered__heading">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
 
+      <p class="shift-desk-hint" hidden>Tap a number to try a piece on or off your desk. Your cart stays the same.</p>
       <div class="shift-layered__layout">
-        <div class="shift-layered__scene" aria-hidden="true">
+        <div class="shift-layered__scene">
           {%- if section.settings.background_image != blank -%}
             {{ section.settings.background_image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 750px) 62vw, 100vw', loading: 'lazy', class: 'shift-layered__background', alt: '' }}
           {%- else -%}
@@ -20,7 +21,7 @@
           {%- endif -%}
 
           {%- if section.settings.product_1 != blank -%}
-            <div class="shift-layered__object shift-layered__object--one" data-layered-object>
+            <div class="shift-layered__object shift-layered__object--one" data-layered-object="1">
               {%- if section.settings.cutout_1 != blank -%}
                 {{ section.settings.cutout_1 | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 750px) 20vw, 34vw', loading: 'lazy', alt: '' }}
               {%- else -%}
@@ -29,7 +30,7 @@
             </div>
           {%- endif -%}
           {%- if section.settings.product_2 != blank -%}
-            <div class="shift-layered__object shift-layered__object--two" data-layered-object>
+            <div class="shift-layered__object shift-layered__object--two" data-layered-object="2">
               {%- if section.settings.cutout_2 != blank -%}
                 {{ section.settings.cutout_2 | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 750px) 24vw, 40vw', loading: 'lazy', alt: '' }}
               {%- else -%}
@@ -38,7 +39,7 @@
             </div>
           {%- endif -%}
           {%- if section.settings.product_3 != blank -%}
-            <div class="shift-layered__object shift-layered__object--three" data-layered-object>
+            <div class="shift-layered__object shift-layered__object--three" data-layered-object="3">
               {%- if section.settings.cutout_3 != blank -%}
                 {{ section.settings.cutout_3 | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 750px) 22vw, 38vw', loading: 'lazy', alt: '' }}
               {%- else -%}
@@ -46,8 +47,16 @@
               {%- endif -%}
             </div>
           {%- endif -%}
+          {%- for slot in (1..3) -%}
+            {%- assign setting = 'product_' | append: slot -%}
+            {%- assign piece = section.settings[setting] -%}
+            {%- if piece != blank -%}
+              <button hidden type="button" class="shift-desk-pin" data-piece="{{ slot }}" aria-pressed="true" aria-label="{{ slot }} · {{ piece.title | escape }}">{{ slot }}</button>
+            {%- endif -%}
+          {%- endfor -%}
         </div>
 
+        <div class="shift-desk-options">
         <ul class="shift-layered__products" role="list">
           {%- for product_setting in (1..3) -%}
             {%- liquid
@@ -62,6 +71,7 @@
             -%}
             {%- if product != blank -%}
               <li class="shift-layered__product">
+                <button hidden type="button" class="shift-desk-switch" data-piece="{{ product_setting }}" aria-pressed="true" aria-label="{{ product_setting }} · {{ product.title | escape }}">{{ product_setting }}</button>
                 <a class="shift-layered__product-link" href="{{ product.url }}">
                   <span class="shift-layered__product-title">
                     {{ product.title | escape }}
@@ -74,6 +84,29 @@
             {%- endif -%}
           {%- endfor -%}
         </ul>
+        <div class="shift-desk-summary" hidden>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <span>On your desk</span>
+            {%- for mask in (0..7) -%}
+              {%- liquid
+                assign amount = 0
+                assign bit = 1
+                for slot in (1..3)
+                  assign selected = mask | divided_by: bit | modulo: 2
+                  assign setting = 'product_' | append: slot
+                  assign piece = section.settings[setting]
+                  if selected == 1 and piece != blank
+                    assign amount = amount | plus: piece.price
+                  endif
+                  assign bit = bit | times: 2
+                endfor
+              -%}
+              <strong hidden data-total="{{ mask }}">{{ amount | money_with_currency }}</strong>
+            {%- endfor -%}
+          </div>
+          <button type="button" data-reset>Clear desk</button>
+        </div>
+        </div>
       </div>
     </div>
   </shift-layered-products>

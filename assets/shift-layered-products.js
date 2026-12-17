@@ -7,6 +7,7 @@ if (!customElements.get('shift-layered-products')) {
         this.scene = this.querySelector('.shift-layered__scene');
         if (!this.objects.length) return;
 
+        this.setupDesk();
         this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         this.frame = null;
         this.update = this.update.bind(this);
@@ -18,7 +19,7 @@ if (!customElements.get('shift-layered-products')) {
         }
 
         await this.prepareImages();
-        if (!this.isConnected || this.reduceMotion.matches) {
+        if (!this.isConnected || this.editing || this.reduceMotion.matches) {
           this.showFinalState();
           return;
         }
@@ -35,10 +36,51 @@ if (!customElements.get('shift-layered-products')) {
         window.addEventListener('resize', this.requestUpdate, { passive: true });
       }
 
+      setupDesk() {
+        const controls = [...this.querySelectorAll('[data-piece]')];
+        const reset = this.querySelector('[data-reset]');
+        if (!reset || !controls.length) return;
+        const bit = (slot) => 1 << (Number(slot) - 1);
+        const full = this.objects.reduce((mask, object) => mask | bit(object.dataset.layeredObject), 0);
+        let mask = full;
+        const render = () => {
+          controls.forEach((control) => {
+            control.setAttribute('aria-pressed', String(Boolean(mask & bit(control.dataset.piece))));
+          });
+          this.objects.forEach((object) => {
+            object.classList.toggle('is-removed', !(mask & bit(object.dataset.layeredObject)));
+          });
+          this.querySelectorAll('[data-total]').forEach((total) => {
+            total.hidden = Number(total.dataset.total) !== mask;
+          });
+          reset.textContent = mask ? 'Clear desk' : 'Restore all';
+        };
+        this.listeners = new AbortController();
+        this.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-piece], [data-reset]');
+          if (!button) return;
+          this.editing = true;
+          this.stopMotion();
+          this.showFinalState();
+          mask = button === reset ? (mask ? 0 : full) : mask ^ bit(button.dataset.piece);
+          render();
+        }, { signal: this.listeners.signal });
+        render();
+        this.querySelectorAll('[data-piece], .shift-desk-hint, .shift-desk-summary').forEach((el) => {
+          el.hidden = false;
+        });
+      }
+
       disconnectedCallback() {
+        this.listeners?.abort();
+        this.stopMotion();
+      }
+
+      stopMotion() {
         window.removeEventListener('scroll', this.requestUpdate);
         window.removeEventListener('resize', this.requestUpdate);
         if (this.frame) cancelAnimationFrame(this.frame);
+        this.frame = null;
       }
 
       requestUpdate() {
