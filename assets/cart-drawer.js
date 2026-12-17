@@ -34,7 +34,12 @@ class CartDrawer extends HTMLElement {
     setTimeout(() => {
       this.classList.add('animate', 'active');
       const dialog = this.querySelector('.drawer__inner');
-      trapFocus(dialog, dialog);
+      const emptyPanel = dialog.querySelector('.drawer__inner-empty');
+      if (emptyPanel) {
+        trapFocus(emptyPanel, emptyPanel.querySelector('.drawer__close'));
+      } else {
+        trapFocus(dialog, dialog);
+      }
     });
 
     document.body.classList.add('overflow-hidden');

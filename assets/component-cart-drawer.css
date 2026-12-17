@@ -12,6 +12,8 @@
 }
 
 .drawer.active {
+  /* Allow keyboard focus immediately while the inner panel slides in. */
+  transition: none;
   visibility: visible;
 }
 
