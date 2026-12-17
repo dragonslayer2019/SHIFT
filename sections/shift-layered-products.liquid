@@ -51,7 +51,7 @@
             {%- assign setting = 'product_' | append: slot -%}
             {%- assign piece = section.settings[setting] -%}
             {%- if piece != blank -%}
-              <button hidden type="button" class="shift-desk-pin" data-piece="{{ slot }}" aria-pressed="true" aria-label="{{ slot }} · {{ piece.title | escape }}">{{ slot }}</button>
+              <button hidden type="button" class="shift-desk-pin" data-handle="{{ piece.handle | escape }}" data-piece="{{ slot }}" aria-pressed="true" aria-label="{{ slot }} · {{ piece.title | escape }}">{{ slot }}</button>
             {%- endif -%}
           {%- endfor -%}
         </div>

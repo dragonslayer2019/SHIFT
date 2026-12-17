@@ -56,15 +56,19 @@ if (!customElements.get('shift-layered-products')) {
           reset.textContent = mask ? 'Clear desk' : 'Restore all';
         };
         this.listeners = new AbortController();
-        this.addEventListener('click', (event) => {
+        const select = (event) => {
           const button = event.target.closest('[data-piece], [data-reset]');
           if (!button) return;
           this.editing = true;
           this.stopMotion();
           this.showFinalState();
-          mask = button === reset ? (mask ? 0 : full) : mask ^ bit(button.dataset.piece);
+          if (event.type === 'shift:preview') mask = bit(button.dataset.piece);
+          else if (button === reset) mask = mask ? 0 : full;
+          else mask ^= bit(button.dataset.piece);
           render();
-        }, { signal: this.listeners.signal });
+        };
+        this.addEventListener('click', select, { signal: this.listeners.signal });
+        this.addEventListener('shift:preview', select, { signal: this.listeners.signal });
         render();
         this.querySelectorAll('[data-piece], .shift-desk-hint, .shift-desk-summary').forEach((el) => {
           el.hidden = false;

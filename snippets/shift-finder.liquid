@@ -52,6 +52,9 @@
             {%- endif -%}
             <div class="shift-find-reason">{{ reasons[position] | escape }}</div>
             <a class="button" href="{{ item.url }}">View piece · {% if item.available %}{{ item.price | money_with_currency }}{% else %}Sold out{% endif %}</a>
+            {%- if room == 'desk' -%}
+              <button hidden type="button" data-preview="{{ handle }}">Try it on the desk ↓</button>
+            {%- endif -%}
             <div class="shift-find-nav">
               <button type="button" data-back data-to="{{ room }}">← Back</button>
               <button type="button" data-back data-to="start">Start over</button>

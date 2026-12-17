@@ -53,3 +53,10 @@ body:has(.shift-find[open]) { overflow: hidden; }
   .shift-find [data-page]:not([hidden]) { animation: shift-answer 220ms ease-out; }
   @keyframes shift-answer { from { opacity: .35; transform: translateY(.5rem); } }
 }
+.shift-find [data-preview] {
+  width: 100%;
+  margin-top: .8rem;
+  border: 1px solid rgba(var(--color-foreground), .35);
+  border-radius: var(--shift-control-radius);
+  font-size: 1.5rem;
+}
