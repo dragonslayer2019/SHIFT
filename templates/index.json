@@ -38,6 +38,15 @@
     },
     "top_sellers": {
       "type": "featured-collection",
+      "blocks": {
+        "xi_phone": { "type": "xi", "settings": {"title": "Little Horizon", "piece": "the-little-horizon", "pose": "phone"} },
+        "xi_write": { "type": "xi", "settings": {"title": "Pebble Pause", "piece": "the-pebble-pause", "pose": "write"} },
+        "xi_cable": { "type": "xi", "settings": {"title": "Cloud Rest", "piece": "the-cloud-rest", "pose": "cable"} },
+        "xi_key": { "type": "xi", "settings": {"title": "Key Perch", "piece": "the-key-perch", "pose": "key"} },
+        "xi_note": { "type": "xi", "settings": {"title": "Note Bloom", "piece": "the-note-bloom", "pose": "note"} },
+        "xi_read": { "type": "xi", "settings": {"title": "Pocket Tile", "piece": "the-pocket-tile", "pose": "read"} }
+      },
+      "block_order": ["xi_phone", "xi_write", "xi_cable", "xi_key", "xi_note", "xi_read"],
       "settings": {
         "title": "Everyday <em>favorites</em>",
         "catalog_link": "shopify://collections/catalog",

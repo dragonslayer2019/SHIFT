@@ -781,6 +781,25 @@
   "class": "section",
   "blocks": [
     {
+      "type": "xi",
+      "name": "Xi · product photo",
+      "settings": [
+        {"type": "text", "id": "title", "label": "Editor label", "info": "Optional. Displayed only in the editor sidebar."},
+        {"type": "product", "id": "piece", "label": "Product", "info": "Preview this product to adjust its first photo."},
+        {"type": "select", "id": "pose", "label": "Illustration", "default": "auto", "options": [{"value": "auto", "label": "Product default"}, {"value": "custom", "label": "Upload image"}, {"value": "off", "label": "Hide Xi"}, {"value": "hello", "label": "Wave"}, {"value": "laptop", "label": "Laptop"}, {"value": "phone", "label": "Phone"}, {"value": "write", "label": "Writing"}, {"value": "cable", "label": "Cable"}, {"value": "read", "label": "Reading"}, {"value": "key", "label": "Keys"}, {"value": "note", "label": "Note"}, {"value": "fridge", "label": "Fridge"}, {"value": "kitchen", "label": "Kitchen"}, {"value": "sofa", "label": "Sofa"}, {"value": "tv", "label": "TV"}, {"value": "stretch", "label": "Stretch"}, {"value": "move", "label": "Moving day"}, {"value": "basket", "label": "Basket"}, {"value": "saved", "label": "Saved"}, {"value": "thanks", "label": "Thanks"}]},
+        {"type": "image_picker", "id": "art", "label": "Transparent illustration", "info": "Use a tightly cropped transparent PNG or WebP. Empty uploads hide Xi.", "visible_if": "{{ block.settings.pose == 'custom' }}"},
+        {"type": "checkbox", "id": "motion", "label": "Animate Xi", "default": true, "visible_if": "{{ block.settings.pose != 'off' }}"},
+        {"type": "checkbox", "id": "adjust", "label": "Adjust placement", "info": "Turn off to restore automatic placement.", "default": false, "visible_if": "{{ block.settings.pose != 'off' }}"},
+        {"type": "range", "id": "width", "label": "Width", "min": 8, "max": 70, "step": 1, "unit": "%", "default": 29, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "x", "label": "Horizontal center", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 15, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "y", "label": "Distance from bottom", "min": 0, "max": 90, "step": 1, "unit": "%", "default": 3, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "checkbox", "id": "mobile", "label": "Separate phone placement", "default": false, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "mobile_width", "label": "Phone · Width", "min": 8, "max": 70, "step": 1, "unit": "%", "default": 29, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"},
+        {"type": "range", "id": "mobile_x", "label": "Phone · Horizontal center", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 15, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"},
+        {"type": "range", "id": "mobile_y", "label": "Phone · Distance from bottom", "min": 0, "max": 90, "step": 1, "unit": "%", "default": 3, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"}
+      ]
+    },
+    {
       "type": "@app"
     },
     {

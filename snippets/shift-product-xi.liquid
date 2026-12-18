@@ -1,23 +1,26 @@
 {% doc %}
-  Paper illustration paired with a catalog item.
-  @param {product} item - Product shown in the main photograph.
+  Illustration scoped to a product and the current photo.
+  @param {product} item - Product in this photo.
+  @param {object} [placement] - Settings of its matching Xi block.
+  @param {block} [editor_block] - Detail page block for theme editor selection.
 {% enddoc %}
 {%- liquid
-  case item.handle
-    when 'the-little-horizon'
-      assign pose = 'phone'
-    when 'the-pebble-pause'
-      assign pose = 'write'
-    when 'the-cloud-rest'
-      assign pose = 'cable'
-    when 'the-key-perch'
-      assign pose = 'key'
-    when 'the-note-bloom'
-      assign pose = 'note'
-    when 'the-pocket-tile'
-      assign pose = 'read'
+  assign pose = placement.pose | default: 'auto'
+  if pose == 'custom'
+    assign art = placement.art
+  elsif pose == 'auto'
+    assign art = item.metafields.custom.xi_image.value
+    if art.media_type == 'image'
+      assign pose = 'custom'
     else
-      assign pose = 'hello'
-  endcase
-  render 'shift-xi', pose: pose
+      assign art = nil
+      assign pose = 'off'
+    endif
+  endif
+  if pose == 'custom' and art == blank
+    assign pose = 'off'
+  endif
 -%}
+{%- unless pose == 'off' -%}
+  {% render 'shift-xi', pose: pose, art: art, placement: placement, editor_block: editor_block %}
+{%- endunless -%}

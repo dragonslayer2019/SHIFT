@@ -3,6 +3,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "xi_phone": { "type": "xi", "settings": {"title": "Little Horizon", "piece": "the-little-horizon", "pose": "phone"} },
+        "xi_write": { "type": "xi", "settings": {"title": "Pebble Pause", "piece": "the-pebble-pause", "pose": "write"} },
+        "xi_cable": { "type": "xi", "settings": {"title": "Cloud Rest", "piece": "the-cloud-rest", "pose": "cable"} },
+        "xi_key": { "type": "xi", "settings": {"title": "Key Perch", "piece": "the-key-perch", "pose": "key"} },
+        "xi_note": { "type": "xi", "settings": {"title": "Note Bloom", "piece": "the-note-bloom", "pose": "note"} },
+        "xi_read": { "type": "xi", "settings": {"title": "Pocket Tile", "piece": "the-pocket-tile", "pose": "read"} },
         "title": { "type": "title" },
         "price": { "type": "price" },
         "description": { "type": "description" },
@@ -11,7 +17,7 @@
         "quantity_selector": { "type": "quantity_selector" },
         "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true, "show_gift_card_recipient": true } }
       },
-      "block_order": ["title", "price", "description", "inventory", "variant_picker", "quantity_selector", "buy_buttons"],
+      "block_order": ["title", "price", "description", "inventory", "variant_picker", "quantity_selector", "buy_buttons", "xi_phone", "xi_write", "xi_cable", "xi_key", "xi_note", "xi_read"],
       "settings": { "enable_sticky_info": true, "color_scheme": "scheme-1", "media_position": "left", "gallery_layout": "thumbnail", "media_size": "medium", "constrain_to_viewport": true, "media_fit": "contain", "image_zoom": "lightbox", "mobile_thumbnails": "show", "hide_variants": true, "enable_video_looping": false, "padding_top": 36, "padding_bottom": 24 }
     },
     "space_details": {

@@ -107,3 +107,39 @@ shift-room > shift-xi > svg { display: none; }
     100% { opacity: 0; translate: 12% -38%; }
   }
 }
+
+/* Place the illustration inside the photograph, independent of the product order. */
+shift-xi[data-pose=custom] { aspect-ratio: auto; }
+shift-xi[data-still] > img,
+shift-xi[data-still]::before { animation: none; }
+shift-xi[data-still] > svg { display: none; }
+shift-xi[data-still] > img { transform: none; }
+shift-xi[data-pose=custom]:not([data-placed]) { height: 82%; }
+.paper-deck .card__inner shift-xi[data-placed],
+.product-media-container > shift-xi[data-placed] {
+  --w: var(--xi-w);
+  --x: var(--xi-x);
+  --y: var(--xi-y);
+  width: var(--w);
+  left: clamp(calc(var(--w) / 2), var(--x), calc(100% - var(--w) / 2));
+  translate: -50% 0;
+  bottom: var(--y);
+  aspect-ratio: auto;
+  height: calc(100% - var(--y));
+}
+shift-xi[data-pose=custom] > img,
+shift-xi[data-placed] > img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+shift-xi[data-placed] > svg { display: none; }
+shift-xi[data-placed]::before { top: auto; height: 4%; }
+@media (max-width: 749px) {
+  .paper-deck .card__inner shift-xi[data-placed],
+  .product-media-container > shift-xi[data-placed] {
+    --w: var(--xi-mw, var(--xi-w));
+    --x: var(--xi-mx, var(--xi-x));
+    --y: var(--xi-my, var(--xi-y));
+  }
+}

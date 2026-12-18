@@ -3,7 +3,12 @@ if (!customElements.get('shift-favorites')) {
     connectedCallback() {
       const deck = this.querySelector('.paper-deck');
       const slides = [...deck.children];
-      if (slides.length < 2) return;
+      if (slides.length === 1) {
+        this.setAttribute('data-ready', '');
+        slides[0].dataset.side = '0';
+        return;
+      }
+      if (!slides.length) return;
       const controls = this.querySelector('.paper-controls');
       const play = controls.querySelector('[data-play]');
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,7 +16,8 @@ if (!customElements.get('shift-favorites')) {
       const abort = new AbortController();
       const on = (node, event, fn) => node.addEventListener(event, fn, { signal: abort.signal });
       let index = 0;
-      let playing = !motion.matches;
+      const editing = window.Shopify?.designMode;
+      let playing = !motion.matches && !editing;
       let visible = false;
       // The ring itself is the clock. Pausing it also suspends the next slide.
       const clock = play.querySelector('[data-remaining]').animate(
@@ -50,6 +56,22 @@ if (!customElements.get('shift-favorites')) {
         if (!playing) this.querySelector('[role=status]').textContent = slides[index].dataset.title;
         schedule();
       };
+      if (editing) {
+        // Keep the same product centered when Shopify replaces the section on a slider edit.
+        const section = this.closest('.shopify-section');
+        const focusBlock = (id) => {
+          const target = slides.findIndex((slide) => slide.dataset.xiBlock === id);
+          if (target < 0) return;
+          section.dataset.xiSelection = id;
+          setPlay(false);
+          show(target - index);
+        };
+        if (section) {
+          if (section.dataset.xiSelection) focusBlock(section.dataset.xiSelection);
+          on(section, 'shopify:block:select', (event) => focusBlock(event.detail.blockId));
+          on(section, 'shopify:block:deselect', () => delete section.dataset.xiSelection);
+        }
+      }
       clock.onfinish = () => show(1);
       const step = (direction) => {
         if (deck.contains(document.activeElement)) controls.querySelector('[data-step="' + direction + '"]').focus({preventScroll:true});

@@ -29,9 +29,24 @@
         when 'price_descending'
           assign pieces = pieces | sort: 'price' | reverse
       endcase
+      assign count = section.settings.products_to_show
+      if section.settings.favorites.size > 0
+        assign pieces = section.settings.favorites
+        assign count = pieces.size
+      endif
+      assign overrides = section.blocks | where: 'type', 'xi'
     -%}
-    {% for piece in pieces limit: section.settings.products_to_show %}
-      <li class="grid__item" data-title="{{ piece.title | escape }}">
+    {% for piece in pieces limit: count %}
+      {%- liquid
+        assign placement = nil
+        for candidate in overrides
+          if candidate.settings.piece.id == piece.id
+            assign placement = candidate
+            break
+          endif
+        endfor
+      -%}
+      <li class="grid__item" data-product="{{ piece.id }}" {% if placement %}data-xi-block="{{ placement.id }}" {{ placement.shopify_attributes }}{% endif %} data-title="{{ piece.title | escape }}">
         {% render 'card-product',
           card_product: piece,
           media_aspect_ratio: section.settings.image_ratio,
@@ -43,6 +58,7 @@
           section_id: section.id,
           quick_add: section.settings.quick_add,
           paper_feature: true,
+          xi_settings: placement.settings,
           product_view_context: 'collection'
         %}
       </li>
