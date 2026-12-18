@@ -1,0 +1,140 @@
+shift-room {
+  display: block;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  background: #514638;
+}
+.room-frame {
+  position: absolute;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.room-photo, .room-air, .room-frame::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.room-photo[data-photo], .room-bulb, .room-frame::after { opacity: 0; }
+shift-room[data-time=morning] [data-photo=morning],
+shift-room[data-time=afternoon] [data-photo=afternoon],
+shift-room[data-time=evening][data-lit=false] [data-photo=evening] { opacity: 1; }
+.room-frame::after {
+  content: '';
+  background: radial-gradient(ellipse 28% 46% at 72% 58%, #ffb54361, transparent),
+              radial-gradient(ellipse 22% 9% at 74% 76%, #ffd68a9c, transparent);
+  mix-blend-mode: screen;
+}
+.room-bulb {
+  position: absolute;
+  left: 71.9%;
+  top: 29.8%;
+  width: 10.4%;
+  height: 3.9%;
+  border-radius: 50%;
+  rotate: 14deg;
+  background: #aa7a4c;
+}
+shift-room[data-time=morning][data-lit=true] .room-bulb {
+  opacity: 1;
+  background: #fff6ce;
+  box-shadow: 0 0 2rem #ffce70;
+}
+shift-room[data-time=morning][data-lit=true] .room-frame::after,
+shift-room[data-time=afternoon][data-lit=false] .room-bulb { opacity: 1; }
+.room-sprig { transform-origin: 302px 0; }
+.room-curtain { transform-origin: 54px 0; }
+shift-room[data-time=evening] .room-air { opacity: .48; }
+.is-breezy .room-curtain { animation: shift-draft 7s ease-in-out infinite alternate; }
+.is-breezy .room-sprig { animation: shift-draft 4.2s ease-in-out infinite alternate-reverse; }
+@keyframes shift-draft { from { transform: rotate(-2deg); } to { transform: rotate(4deg); } }
+shift-room button {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+}
+shift-room button svg { width: 1.8rem; vertical-align: middle; }
+shift-room .room-pin {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  color: white;
+  font-size: 2.2rem;
+  background: radial-gradient(circle, #233129b8 43%, #fff 45% 47%, transparent 49%);
+}
+.room-pin:focus-visible, .room-pin:hover { outline: 2px solid white; outline-offset: -4px; }
+.room-switch { left: 78%; top: 24%; }
+.room-switch[aria-pressed=true] { background: radial-gradient(circle, #fff4da 47%, transparent 50%); color: #863a20; }
+.room-phone { left: 48%; top: 61%; }
+.room-book { left: 74%; top: 75%; }
+.room-tools:not([hidden]) {
+  display: flex;
+  position: absolute;
+  bottom: clamp(1rem, 3cqw, 2.4rem);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 .4rem;
+  align-items: center;
+  background: #fbf8eef2;
+  color: #263b30;
+  border-radius: 3rem;
+  box-shadow: 0 2px 14px #25150424;
+}
+.room-tools [data-hour] {
+  font-size: clamp(1.25rem, 3.6cqw, 1.5rem);
+  padding: 0 clamp(.7rem, 2.4cqw, 1.6rem);
+  border-radius: 2.4rem;
+}
+.room-tools [aria-pressed=true][data-hour] {
+  background: #344637;
+  box-shadow: inset 0 0 0 4px #fbf8ee;
+  color: white;
+}
+.room-wind[aria-pressed=true] { color: #aa4628; }
+.room-note {
+  width: min(44rem, 92vw);
+  padding: 3rem;
+  background: #faf7ef;
+  color: #2e3d32;
+  border: 0;
+  border-radius: 1.6rem;
+  letter-spacing: 0;
+}
+.room-note h2 { font-size: 3.2rem; line-height: 1.05; margin: 1.6rem 0; }
+.room-note::backdrop { background: #1a241d88; }
+.room-note form { position: absolute; right: 1rem; top: 1rem; }
+body:has(.room-note[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .room-photo, .room-bulb, .room-frame::after { transition: opacity 520ms ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-wind, .room-air { display: none; }
+}
+@media (min-width: 750px) and (max-width: 989px) {
+  .shift-hero__grid:has(shift-room) { grid-template-columns: 1fr; }
+  .shift-hero__grid:has(shift-room) .shift-hero__merchandise { grid-area: auto; aspect-ratio: 3/2; }
+  .shift-hero__grid:has(shift-room) .shift-hero__copy { grid-area: auto; padding: 3rem 5rem; }
+}
+@container (max-width: 460px) {
+  .room-book { left: 76%; top: 67%; }
+  .room-phone { top: 58%; }
+}
+
+/* Reserve separate 44px touch targets for the book and the time controls. */
+@media (max-width: 389px) {
+  .shift-hero__merchandise:has(shift-room) { aspect-ratio: 5 / 4; }
+}
+@container (min-width: 461px) and (max-width: 555px) {
+  .room-book { top: 70%; }
+}

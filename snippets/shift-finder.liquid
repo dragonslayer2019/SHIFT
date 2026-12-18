@@ -1,0 +1,53 @@
+{% doc %}
+  A space guide with optional mood choices.
+{% enddoc %}
+{{ 'shift-finder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shift-finder.js' | asset_url }}" defer></script>
+<shift-finder hidden>
+  <button class="shift-find-link" type="button" aria-haspopup="dialog" data-open>Find my piece</button>
+  <dialog aria-label="Find my piece" class="shift-find">
+    <button type="button" data-close aria-label="Close guide">{{ 'icon-close.svg' | inline_asset_content }}</button>
+    <div data-page="start">
+      <p>01 / 02</p>
+      <h2 tabindex="-1">Where shall we start?</h2>
+      <button type="button" data-to="desk">{% render 'shift-evening', scene: 'desk-spaces' %}Desk Space</button>
+      <button type="button" data-to="living">{% render 'shift-evening', scene: 'living-spaces' %}Living Space</button>
+    </div>
+    {%- assign rooms = 'desk,living' | split: ',' -%}
+    {%- for room in rooms -%}
+      {%- liquid
+        if room == 'living'
+          assign surfaces = 'fridge,kitchen,sofa,tv' | split: ','
+          assign moods = 'Fridge door|Kitchen counter|Sofa corner|TV area' | split: '|'
+          assign space = 'living space'
+        else
+          assign surfaces = 'oak,stone,walnut' | split: ','
+          assign moods = 'Warm and familiar|Light and airy|Quiet and cosy' | split: '|'
+          assign space = 'desk'
+        endif
+        assign collection_key = room | append: '-spaces'
+      -%}
+      <div hidden data-page="{{ room }}">
+        <p>02 / 02 · Optional</p>
+        <h2 tabindex="-1">{% if room == 'living' %}Which corner of home?{% else %}How should your desk feel?{% endif %}</h2>
+        {%- for surface in surfaces -%}
+          {%- assign photo = 'shift-studio-' | append: surface | append: '-small.webp' -%}
+          <button type="button" data-style-choice="{{ forloop.index0 }}">
+            <img src="{{ photo | asset_url }}" alt="" width="240" height="160" loading="eager" fetchpriority="low">
+            <span>{{ moods[forloop.index0] }}{% if room == 'desk' %}<small>{{ surface | capitalize }}</small>{% endif %}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        {%- endfor -%}
+        <div class="shift-find-nav">
+          <button type="button" data-back data-to="start">← Back</button>
+          <button type="button" data-skip data-style-choice="0">Skip · Try our layout →</button>
+        </div>
+      </div>
+      <div hidden data-page="{{ room }}-fallback">
+        <h2 tabindex="-1">{{ space | capitalize }} pieces</h2>
+        <a class="button" href="{{ collections[collection_key].url | default: routes.all_products_collection_url }}">Explore the collection</a>
+        <button type="button" data-back data-to="{{ room }}">← Back</button>
+      </div>
+    {%- endfor -%}
+  </dialog>
+</shift-finder>

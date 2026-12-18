@@ -1,65 +1,78 @@
 {{ 'section-shift-about.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shift-story.js' | asset_url }}" defer></script>
 
-<section class="shift-about color-{{ section.settings.color_scheme }} gradient">
-  <div class="shift-about__inner page-width">
-    <div class="shift-about__media">
-      {%- if section.settings.image != blank -%}
-        {{
-          section.settings.image
-          | image_url: width: 1800
-          | image_tag:
-            widths: '550, 750, 1100, 1500, 1800',
-            sizes: '(min-width: 750px) 55vw, 100vw',
-            loading: 'eager',
-            fetchpriority: 'high',
-            alt: section.settings.image_alt
-        }}
-      {%- else -%}
-        <img
-          src="{{ 'shift-demo-ugc-living-corner.jpg' | asset_url }}"
-          alt="{{ section.settings.image_alt | escape }}"
-          width="1280"
-          height="1600"
-          loading="eager"
-          fetchpriority="high"
-        >
-      {%- endif -%}
-    </div>
-
-    <div class="shift-about__content">
-      <h1 class="shift-about__title">{{ page.title | default: section.settings.heading | escape }}</h1>
-      {%- if section.settings.text != blank -%}
-        <div class="shift-about__text rte">{{ section.settings.text }}</div>
-      {%- endif -%}
-      <div class="shift-about__actions">
-        {%- if section.settings.living_label != blank and section.settings.living_link != blank -%}
-          <a class="button" href="{{ section.settings.living_link }}">{{ section.settings.living_label | escape }}</a>
-        {%- endif -%}
-        {%- if section.settings.desk_label != blank and section.settings.desk_link != blank -%}
-          <a class="button button--secondary" href="{{ section.settings.desk_link }}">{{ section.settings.desk_label | escape }}</a>
-        {%- endif -%}
-      </div>
-    </div>
+<shift-story class="shift-story" data-scene="1" aria-labelledby="StoryTitle-{{ section.id }}">
+  <h1 id="StoryTitle-{{ section.id }}" class="visually-hidden">{{ section.settings.heading | escape }}</h1>
+  <div class="shift-story__screen" aria-hidden="true"></div>
+  <div class="shift-story__pages">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign number = forloop.index
+        assign scene = block.settings.scene
+        assign art = 'shift-chapter-' | append: scene | append: '.webp'
+        assign previous = number | minus: 1
+        assign following = number | plus: 1
+      -%}
+      <article class="shift-story__page" id="chapter-{{ number }}" data-scene="{{ scene }}" tabindex="-1" aria-labelledby="StoryHeading-{{ block.id }}" {{ block.shopify_attributes }}>
+        <div class="shift-story__frame">
+          <img src="{{ art | asset_url }}" width="1086" height="720" alt="{{ block.settings.alt | escape }}"
+            {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        </div>
+        <div class="shift-story__copy">
+          <p class="shift-story__index">{{ section.settings.heading | escape }} <span></span> 0{{ number }} / 0{{ forloop.length }}</p>
+          <h2 id="StoryHeading-{{ block.id }}">{{ block.settings.title }}</h2>
+          <div class="shift-story__prose">{{ block.settings.body }}</div>
+          {%- if forloop.last -%}
+            <div class="shift-story__sign">
+              <img src="{{ 'shift-mark.svg' | asset_url }}" width="40" height="40" loading="lazy" alt="">
+              <span>{{ section.settings.signature | escape }}</span>
+            </div>
+          {%- endif -%}
+          <nav class="shift-story__turn" aria-label="Chapter {{ number }}">
+            {%- unless forloop.first -%}
+              <a class="shift-story__previous" href="#chapter-{{ previous }}" aria-label="Previous chapter">↑</a>
+            {%- endunless -%}
+            {%- if forloop.last -%}
+              <a href="#chapter-1">Read again</a>
+              <a href="{{ collections.catalog.url | default: routes.all_products_collection_url }}">Shop SHIFT <span aria-hidden="true">→</span></a>
+            {%- else -%}
+              <a class="shift-story__next" href="#chapter-{{ following }}">
+                {% if forloop.first %}Turn the page{% else %}Next chapter{% endif %} <span aria-hidden="true">↓</span>
+              </a>
+            {%- endif -%}
+          </nav>
+        </div>
+      </article>
+    {%- endfor -%}
   </div>
-</section>
+</shift-story>
 
 {% schema %}
 {
-  "name": "About SHIFT",
+  "name": "SHIFT illustrated story",
   "tag": "section",
   "class": "section",
   "enabled_on": { "templates": ["page"] },
+  "max_blocks": 6,
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Small-space image" },
-    { "type": "text", "id": "image_alt", "label": "Image alternative text", "default": "A warm compact apartment arranged for living and working" },
-    { "type": "text", "id": "heading", "label": "Fallback heading", "default": "About SHIFT" },
-    { "type": "richtext", "id": "text", "label": "Story", "default": "<p>SHIFT began with the experience of moving from China to Japan and rebuilding the rhythms of everyday life in a smaller home.</p><p>When one room has to hold living, working, and unwinding, every object needs a clear reason to be there. The useful things can still bring color, character, and a little joy.</p><p>We look for pieces that earn their place: practical for limited space, easy to live with, and good to see every day.</p>" },
-    { "type": "text", "id": "living_label", "label": "Living button label", "default": "Shop living spaces" },
-    { "type": "url", "id": "living_link", "label": "Living button link" },
-    { "type": "text", "id": "desk_label", "label": "Desk button label", "default": "Shop desk spaces" },
-    { "type": "url", "id": "desk_link", "label": "Desk button link" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    { "type": "text", "id": "heading", "label": "Story label", "default": "Our story" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "Alan, founder of SHIFT" }
   ],
-  "presets": [{ "name": "About SHIFT" }]
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "settings": [
+        { "type": "select", "id": "scene", "label": "Illustration", "default": "1", "options": [
+          { "value": "1", "label": "Office" }, { "value": "2", "label": "Train" },
+          { "value": "3", "label": "Moving day" }, { "value": "4", "label": "Desk" },
+          { "value": "5", "label": "Evening" }, { "value": "6", "label": "Open window" }
+        ] },
+        { "type": "text", "id": "alt", "label": "Illustration description" },
+        { "type": "inline_richtext", "id": "title", "label": "Chapter title" },
+        { "type": "richtext", "id": "body", "label": "Story" }
+      ]
+    }
+  ]
 }
 {% endschema %}

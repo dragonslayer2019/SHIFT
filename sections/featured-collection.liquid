@@ -44,6 +44,10 @@
 {%- endstyle -%}
 
 {%- liquid
+  assign show_favorites = false
+  if section.settings.favorites.size > 0 or section.settings.collection.products.size > 0
+    assign show_favorites = section.settings.paper_carousel
+  endif
   assign products_to_display = section.settings.collection.all_products_count
 
   if section.settings.collection.all_products_count > section.settings.products_to_show
@@ -70,7 +74,7 @@
 -%}
 
 <div
-  class="shift-commerce{% if section.settings.enable_shift_home_motion %} shift-commerce--motion{% endif %} color-{{ section.settings.color_scheme }} isolate gradient"
+  class="shift-commerce{% if section.settings.catalog_link != blank %} shift-favorites{% endif %}{% if section.settings.enable_shift_home_motion %} shift-commerce--motion{% endif %} color-{{ section.settings.color_scheme }} isolate gradient"
 >
   <div
     class="collection{% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %} section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}"
@@ -82,6 +86,11 @@
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           {{ section.settings.title }}
         </h2>
+      {%- endif -%}
+      {%- if section.settings.catalog_link != blank -%}
+        <a class="shift-editorial-link" href="{{ section.settings.catalog_link }}">
+          Shop all <span aria-hidden="true">→</span>
+        </a>
       {%- endif -%}
       {%- if section.settings.show_description -%}
         {%- if section.settings.description != blank -%}
@@ -97,13 +106,17 @@
       {%- endif -%}
     </div>
 
-    {%- if section.settings.collection == blank and section.settings.show_shift_empty_state -%}
+    {%- if show_favorites -%}
+      {{ 'shift-favorites.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'shift-favorites.js' | asset_url }}" defer></script>
+      {% render 'shift-favorites', section: section %}
+    {%- elsif section.settings.paper_carousel or section.settings.collection == blank and section.settings.show_shift_empty_state -%}
       <div class="shift-featured-empty page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <p class="shift-featured-empty__label">Collection not selected</p>
+        {%- if request.design_mode -%}<p class="shift-featured-empty__label">No products to display</p>{%- endif -%}
         <p class="shift-featured-empty__heading h2">{{ section.settings.empty_state_heading | escape }}</p>
         <div class="shift-featured-empty__text rte">{{ section.settings.empty_state_text }}</div>
         {%- if request.design_mode -%}
-          <p class="shift-featured-empty__editor-note">Theme editor: select a dedicated SHIFT collection in this section. Catalog products are intentionally excluded.</p>
+          <p class="shift-featured-empty__editor-note">Theme editor: choose available products or a populated collection.</p>
         {%- endif -%}
       </div>
     {%- else -%}
@@ -255,7 +268,31 @@
   "disabled_on": {
     "groups": ["header", "footer"]
   },
+  "blocks": [
+    {
+      "type": "xi",
+      "name": "Xi · favorite",
+      "settings": [
+        {"type": "text", "id": "title", "label": "Editor label", "info": "Optional. Displayed only in the editor sidebar."},
+        {"type": "product", "id": "piece", "label": "Product", "info": "Select a product in the carousel. Use one Xi block per product."},
+        {"type": "select", "id": "pose", "label": "Illustration", "default": "auto", "options": [{"value": "auto", "label": "Product default"}, {"value": "custom", "label": "Upload image"}, {"value": "off", "label": "Hide Xi"}, {"value": "hello", "label": "Wave"}, {"value": "laptop", "label": "Laptop"}, {"value": "phone", "label": "Phone"}, {"value": "write", "label": "Writing"}, {"value": "cable", "label": "Cable"}, {"value": "read", "label": "Reading"}, {"value": "key", "label": "Keys"}, {"value": "note", "label": "Note"}, {"value": "fridge", "label": "Fridge"}, {"value": "kitchen", "label": "Kitchen"}, {"value": "sofa", "label": "Sofa"}, {"value": "tv", "label": "TV"}, {"value": "stretch", "label": "Stretch"}, {"value": "move", "label": "Moving day"}, {"value": "basket", "label": "Basket"}, {"value": "saved", "label": "Saved"}, {"value": "thanks", "label": "Thanks"}]},
+        {"type": "image_picker", "id": "art", "label": "Transparent illustration", "info": "Use a tightly cropped transparent PNG or WebP. Empty uploads hide Xi.", "visible_if": "{{ block.settings.pose == 'custom' }}"},
+        {"type": "checkbox", "id": "motion", "label": "Animate Xi", "default": true, "visible_if": "{{ block.settings.pose != 'off' }}"},
+        {"type": "checkbox", "id": "adjust", "label": "Adjust placement", "info": "Turn off to restore automatic placement.", "default": false, "visible_if": "{{ block.settings.pose != 'off' }}"},
+        {"type": "range", "id": "width", "label": "Width", "min": 8, "max": 70, "step": 1, "unit": "%", "default": 36, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "x", "label": "Horizontal center", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 18, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "y", "label": "Distance from bottom", "min": 0, "max": 90, "step": 1, "unit": "%", "default": 4, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "checkbox", "id": "mobile", "label": "Separate phone placement", "default": false, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust }}"},
+        {"type": "range", "id": "mobile_width", "label": "Phone · Width", "min": 8, "max": 70, "step": 1, "unit": "%", "default": 36, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"},
+        {"type": "range", "id": "mobile_x", "label": "Phone · Horizontal center", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 18, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"},
+        {"type": "range", "id": "mobile_y", "label": "Phone · Distance from bottom", "min": 0, "max": 90, "step": 1, "unit": "%", "default": 4, "visible_if": "{{ block.settings.pose != 'off' and block.settings.adjust and block.settings.mobile }}"}
+      ]
+    }
+  ],
   "settings": [
+    { "type": "product_list", "id": "favorites", "label": "Handpicked favorites", "limit": 25, "info": "Illustrated carousel only. Drag to reorder. Clear this list to use the collection and its display limit. Add a Xi block for each illustration." },
+    { "type": "checkbox", "id": "paper_carousel", "label": "Show illustrated carousel", "default": false },
+    { "type": "url", "id": "catalog_link", "label": "Shop all link beside heading" },
     {
       "type": "collection",
       "id": "collection",

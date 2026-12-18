@@ -61,6 +61,9 @@
           style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
         >
           {%- if card_product.featured_media -%}
+            {%- if paper_feature -%}
+              {% render 'shift-product-xi', item: card_product, placement: xi_settings %}
+            {%- endif -%}
             <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
               <div class="media media--transparent media--hover-effect">
                 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
@@ -105,6 +108,8 @@
                     width="{{ card_product.media[1].width }}"
                     height="{{ card_product.media[1].height }}"
                   >
+                {%- elsif show_secondary_image -%}
+                  {% render 'shift-scene', item: card_product, decorative: true %}
                 {%- endif -%}
               </div>
             </div>
@@ -171,8 +176,9 @@
 
               <span class="caption-large light">{{ block.settings.description | escape }}</span>
 
-              {%- if card_product.metafields.custom.space_fit != blank -%}
-                <span class="shift-card-note">{{ card_product.metafields.custom.space_fit | escape }}</span>
+              {%- capture shift_use -%}{% render 'shift-product-use', item: card_product %}{%- endcapture -%}
+              {%- if shift_use != blank -%}
+                <span class="shift-card-note">{{ shift_use }}</span>
               {%- endif -%}
 
               {%- if show_rating and card_product.metafields.reviews.rating.value != blank -%}
@@ -384,6 +390,9 @@
                       <span class="sold-out-message hidden">
                         {{ 'products.product.sold_out' | t }}
                       </span>
+                      {%- if card_product.available and horizontal_quick_add != true -%}
+                        <span aria-hidden="true" class="shift-add-icon svg-wrapper">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+                      {%- endif -%}
                       {%- if horizontal_quick_add -%}
                         <span class="icon-wrap">
                           {{- 'icon-plus.svg' | inline_asset_content -}}

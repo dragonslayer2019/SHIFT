@@ -1,6 +1,6 @@
 {{ 'component-shift-floating-cart.css' | asset_url | stylesheet_tag }}
 
-<shift-floating-cart class="shift-floating-cart color-{{ settings.cart_color_scheme }}">
+<shift-floating-cart {% if cart.item_count == 0 %}hidden{% endif %} class="shift-floating-cart color-{{ settings.cart_color_scheme }}">
   <button
     class="shift-floating-cart__button"
     type="button"

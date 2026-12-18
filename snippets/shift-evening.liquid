@@ -1,0 +1,33 @@
+{% doc %}
+  Decorative vignettes drawn on the same horizon.
+  @param {string} scene - living-spaces, desk-spaces or catalog
+{% enddoc %}
+<svg class="shift-evening" viewBox="0 0 164 72" width="164" height="72" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M6 61.5Q79 61 158 61.5M30 67h22m43 0h41"/>
+  {%- case scene -%}
+    {%- when 'desk-spaces' -%}
+      <path class="shift-evening__light" d="M69 29 47 60h53L89 24Z" stroke="none"/>
+      <path d="M31 60q1-6 9-6h12q7 0 8 6M44 53 29 27l32-15 8 7M49 54 34 29l26-13 6 6"/>
+      <circle cx="31" cy="28" r="4" class="shift-evening__paper"/>
+      <path class="shift-evening__clay" d="M59 35q-1-15 10-18 11-3 19 8Z"/>
+      <path d="M71 32c3 8 12 5 10-4M47 32v8M95 17l7-3M94 24l6 1"/>
+      <path class="shift-evening__paper" d="M92 53h43q-3 4 0 8H92a4 4 0 0 1 0-8Z"/>
+      <path class="shift-evening__sage" d="M83 45h41a4 4 0 0 1 0 8H83q3-4 0-8Z"/>
+      <path d="M100 57h23m-9-8h7M67 57l12-4"/>
+    {%- when 'living-spaces' -%}
+      <path d="M63 55h66q-5 6-15 6H77q-9 0-14-6ZM111 35q16-6 14 3-1 7-16 9"/>
+      <path class="shift-evening__paper" d="M73 31q1 21 14 24h13q12-5 13-24Z"/>
+      <path class="shift-evening__clay" d="M86 48a8 8 0 0 1 16 0Z" stroke="none"/>
+      <path d="M85 48h18M88 24c-9-7 6-9 0-17m11 17c-6-5 5-7 2-12"/>
+      <path d="M42 39q2-14-6-22m7 18 13-10M42 34l-13-7"/>
+      <path class="shift-evening__sage" d="M37 21Q26 17 30 7q11 6 7 14ZM48 31q3-13 15-12-2 10-15 12ZM34 30q-4-9-15-7 3 9 15 7Z"/>
+      <path class="shift-evening__clay" d="M37 39h11c-3 9 10 9 4 21H33c-6-12 7-12 4-21Z"/>
+    {%- else -%}
+      <circle cx="86" cy="41" r="22" class="shift-evening__clay" stroke="none"/>
+      <path class="shift-evening__rays" d="M86 12V5M71 16l-4-7M58 25l-6-4m48-5 4-7m8 16 7-4"/>
+      <path class="shift-evening__paper" d="M15 61V44h16v-9l14-11 14 11v11h14v8h18V43h16v-8h19v13h19v13"/>
+      <path d="m26 38 19-15 18 15M36 60V43h8v17m6-25h3m-2 7v5m46 3h4m12-9h7m-7 6h7m-7 6h7m12 1h5M18 36V13m-6 5h13m-14 5h14m-7-3q12 7 26 4M130 33V18m-5 4h10m-5 1q12 6 27 1"/>
+      <path class="shift-evening__sage" d="M66 61c-8-11 2-19 7-12 5-14 15 1 11 12Z"/>
+      <path d="M135 11q4-1 6 3 2-5 7-5"/>
+  {%- endcase -%}
+</svg>

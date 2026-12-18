@@ -4,65 +4,73 @@
       "type": "shift-hero",
       "settings": {
         "eyebrow": "",
-        "heading": "Small-space goods that earn their place.",
-        "text": "<p>Useful pieces for rental living rooms and hardworking desks.</p>",
-        "primary_label": "Shop the catalog",
+        "heading": "Come home to <em>your own pace.</em>",
+        "text": "<p>Small things for small homes. A place to set down your keys, put away work and start your evening.</p>",
+        "primary_label": "Shop the collection",
         "primary_link": "shopify://collections/catalog",
         "secondary_label": "",
         "secondary_link": "",
         "color_scheme": "scheme-1",
-        "image": "shopify://shop_images/shift-home-hero.jpg",
-        "image_alt": "Warm compact apartment arranged for everyday living"
+        "image_alt": "Evening light on a yellow phone stand, an open book and a reading lamp in a Japanese apartment"
       }
     },
     "space_paths": {
       "type": "shift-space-paths",
       "blocks": {
-        "living": { "type": "space", "settings": { "heading": "Living spaces", "text": "Shop the smaller goods; the room image is inspiration, not furniture for sale.", "context_label": "", "link_label": "Shop living spaces", "link": "shopify://collections/living-spaces", "image": "shopify://shop_images/shift-living-spaces.jpg" } },
-        "desk": { "type": "space", "settings": { "heading": "Desk spaces", "text": "Find useful companions for work, study, and whatever comes after.", "context_label": "", "link_label": "Shop desk spaces", "link": "shopify://collections/desk-spaces", "image": "shopify://shop_images/shift-desk-spaces.jpg" } }
+        "living": { "type": "space", "settings": { "heading": "Living spaces", "text": "A place for your keys, the grocery list and that note you meant to keep.", "context_label": "", "link_label": "Shop living spaces", "link": "shopify://collections/living-spaces", "image": "shopify://shop_images/shift-living-spaces.jpg" } },
+        "desk": { "type": "space", "settings": { "heading": "Desk spaces", "text": "A pen by your notebook, a cable where you left it, and room to close the laptop.", "context_label": "", "link_label": "Shop desk spaces", "link": "shopify://collections/desk-spaces", "image": "shopify://shop_images/shift-desk-spaces.jpg" } }
       },
       "block_order": ["living", "desk"],
-      "settings": { "eyebrow": "", "heading": "Shop by space", "text": "", "color_scheme": "scheme-2" }
+      "settings": { "eyebrow": "", "heading": "Find your corner", "text": "", "color_scheme": "scheme-1" }
     },
-    "moving_objects": {
-      "type": "shift-motion-strip",
-      "settings": { "color_scheme": "scheme-2" }
-    },
-    "community_notes": {
-      "type": "shift-ugc",
-      "blocks": {
-        "demo_living": { "type": "story", "settings": { "demo_image": "living", "alt_text": "Demo compact studio living corner with a sofa, lamp, and narrow storage", "display_name": "Maya R. · Brooklyn rental", "note": "<p>The sofa finally feels like a room of its own—even when the bed is only a few steps away.</p>", "product": "" } },
-        "demo_desk": { "type": "story", "settings": { "demo_image": "desk", "alt_text": "Demo shared desk arranged for work and evening downtime", "display_name": "Jordan K. · Chicago studio", "note": "<p>Everything for work has a landing spot, so the desk can switch back to music and games after six.</p>", "product": "" } },
-        "demo_entry": { "type": "story", "settings": { "demo_image": "entry", "alt_text": "Demo narrow rental entry with a shelf, hooks, and a tucked-away stool", "display_name": "Lena P. · Portland apartment", "note": "<p>A six-inch-deep drop zone keeps keys, mail, and the daily tote from reaching the kitchen table.</p>", "product": "" } }
-      },
-      "block_order": ["demo_living", "demo_desk", "demo_entry"],
-      "settings": { "eyebrow": "", "heading": "Community notes", "intro": "", "demo_mode": true, "color_scheme": "scheme-2" }
+    "founder_letter": {
+      "type": "shift-founder",
+      "settings": {
+        "label": "A note from the founder",
+        "heading": "40 m² and <em>a fresh start.</em>",
+        "text": "<p>After years in tech in China, I moved to Japan to slow down. My new apartment was 40 m², without a single piece of furniture. I had no idea where to start, and I couldn’t wait to begin.</p><p>I wanted to feel a shift the moment I walked through the door after work. Whatever the day had asked of me, the evening was mine.</p><p>That’s why I started SHIFT. I look for small things that help make that feeling possible.</p>",
+        "signature": "— Alan",
+        "story_page": "about-shift",
+        "link_label": "Our story",
+        "image_alt": "Moving boxes and a small tree by the balcony of an unfurnished apartment in Japan",
+        "color_scheme": "scheme-2"
+      }
     },
     "top_sellers": {
       "type": "featured-collection",
+      "blocks": {
+        "xi_phone": { "type": "xi", "settings": {"title": "Little Horizon", "piece": "the-little-horizon", "pose": "phone"} },
+        "xi_write": { "type": "xi", "settings": {"title": "Pebble Pause", "piece": "the-pebble-pause", "pose": "write"} },
+        "xi_cable": { "type": "xi", "settings": {"title": "Cloud Rest", "piece": "the-cloud-rest", "pose": "cable"} },
+        "xi_key": { "type": "xi", "settings": {"title": "Key Perch", "piece": "the-key-perch", "pose": "key"} },
+        "xi_note": { "type": "xi", "settings": {"title": "Note Bloom", "piece": "the-note-bloom", "pose": "note"} },
+        "xi_read": { "type": "xi", "settings": {"title": "Pocket Tile", "piece": "the-pocket-tile", "pose": "read"} }
+      },
+      "block_order": ["xi_phone", "xi_write", "xi_cable", "xi_key", "xi_note", "xi_read"],
       "settings": {
-        "title": "Top sellers",
+        "title": "Everyday <em>favorites</em>",
+        "catalog_link": "shopify://collections/catalog",
         "heading_size": "h1",
-        "description": "<p>Three desk-space picks from the current dev catalog.</p>",
         "show_description": false,
         "description_style": "body",
-        "collection": "desk-spaces",
+        "collection": "catalog",
+        "paper_carousel": true,
         "show_shift_empty_state": true,
-        "empty_state_heading": "Choose a Top sellers collection.",
-        "empty_state_text": "<p>Select a collection in the theme editor to populate this section.</p>",
-        "products_to_show": 3,
+        "empty_state_heading": "More favorites are on the way.",
+        "empty_state_text": "<p>Explore our full collection in the meantime.</p>",
+        "products_to_show": 6,
         "product_order": "collection",
         "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "swipe_on_mobile": true,
         "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
-        "enable_shift_home_motion": true,
+        "enable_shift_home_motion": false,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "standard",
@@ -75,7 +83,7 @@
       "type": "shift-layered-products",
       "settings": {
         "enable_section": true,
-        "heading": "A little better, together.",
+        "heading": "Make the desk yours",
         "color_scheme": "scheme-1",
         "background_image": "",
         "product_1": "the-little-horizon",
@@ -83,9 +91,12 @@
         "product_2": "the-pebble-pause",
         "cutout_2": "",
         "product_3": "the-cloud-rest",
-        "cutout_3": ""
+        "cutout_3": "",
+        "living_product_1": "the-key-perch",
+        "living_product_2": "the-note-bloom",
+        "living_product_3": "the-pocket-tile"
       }
     }
   },
-  "order": ["shift_hero", "space_paths", "moving_objects", "top_sellers", "layered_products", "community_notes"]
+  "order": ["shift_hero", "top_sellers", "founder_letter", "space_paths", "layered_products"]
 }

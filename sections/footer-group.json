@@ -20,9 +20,9 @@
       },
       "block_order": ["shop", "about", "help"],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "newsletter_enable": true,
-        "newsletter_heading": "Small-space ideas, thoughtfully edited",
+        "newsletter_heading": "Letters from SHIFT",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": false,

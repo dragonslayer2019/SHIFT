@@ -1,0 +1,145 @@
+.shift-founder__figure, .shift-path__media { position: relative; }
+shift-xi {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  width: 22%;
+  aspect-ratio: 1;
+  left: 3%;
+  bottom: 5%;
+  pointer-events: none;
+  user-select: none;
+  perspective: 56rem;
+}
+shift-xi::before {
+  content: '';
+  position: absolute;
+  inset: 92% 23% 0;
+  background: radial-gradient(ellipse, #40231062, transparent 70%);
+}
+shift-xi > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  transform-origin: 50% 95%;
+  transform: rotateY(-7deg) rotateZ(-1deg) translateY(-3%);
+  filter: drop-shadow(2px 5px 3px #30231338);
+}
+.product-media-container:has(> shift-xi) { position: relative; }
+.product-media-container > shift-xi { width: 29%; left: 0; bottom: 3%; z-index: 2; }
+:is(.cart__warnings, .cart-drawer__empty-content) > shift-xi {
+  position: relative;
+  width: min(16rem, 19svh);
+  margin: 0 auto 1.6rem;
+  left: auto;
+  bottom: auto;
+}
+.cart-drawer__empty-content > shift-xi { width: min(12rem, 15svh); }
+shift-xi > svg {
+  width: 28%;
+  position: absolute;
+  right: -5%;
+  top: 8%;
+  opacity: 0;
+  filter: drop-shadow(0 1px 1px #503a2466);
+}
+shift-xi.is-missing { display: none; }
+/* Anchor the figure by its centre because the square artwork has transparent sides. */
+shift-room > shift-xi {
+  width: min(23cqw, 27cqh);
+  left: 7.5%;
+  translate: -50% 0;
+  bottom: max(8%, 6.4rem);
+}
+shift-room > shift-xi > svg { display: none; }
+@container (max-width: 560px) {
+  shift-room > shift-xi {
+    left: 9%;
+    bottom: max(21%, 6.4rem);
+    width: min(25cqw, 31cqh);
+  }
+}
+.shift-founder__figure shift-xi { left: 51%; bottom: 14%; width: 31%; }
+.shift-path__media shift-xi { width: 24%; left: auto; right: 6%; }
+.shift-path__media [data-pose=read] { left: 12%; }
+[data-room=desk] shift-xi { width: 20%; aspect-ratio: 490 / 379; left: 56%; bottom: 65%; }
+[data-room=desk] [data-style="1"] shift-xi { left: 34%; bottom: 65%; }
+[data-room=desk] [data-style="2"] shift-xi { left: 63%; bottom: 64%; }
+[data-pose=laptop] > svg { display: none; }
+[data-room=living] shift-xi { display: none; width: 19%; left: 0; bottom: 1%; }
+[data-style="0"] [data-pose=fridge],
+[data-style="1"] [data-pose=kitchen],
+[data-style="2"] [data-pose=sofa],
+[data-style="3"] [data-pose=tv] { display: block; }
+[data-room=living] [data-pose=fridge] { left: 81%; bottom: 3%; }
+[data-room=living] [data-pose=sofa] { left: 6%; bottom: 2%; width: 23%; }
+[data-room=living] [data-pose=tv] { left: 81%; bottom: 5%; }
+@media (prefers-reduced-motion: no-preference) {
+  shift-xi:defined:not(.has-arrived) { opacity: 0; }
+  shift-xi.has-arrived > img {
+    animation: xi-unfold .88s cubic-bezier(.19,.78,.25,1) both, xi-float 3.3s .88s ease-in-out;
+  }
+  shift-xi.has-arrived::before { animation: xi-shadow 4.18s ease-in-out both; }
+  shift-xi.has-arrived svg { animation: xi-marks 1.5s .56s ease-out both; }
+  shift-xi[data-pose=sofa].has-arrived svg { animation: xi-sleep 2s .4s ease-out 2 both; }
+  @keyframes xi-unfold {
+    from { opacity: 0; transform: translate3d(0,15%,-6rem) rotateY(70deg) rotateZ(5deg); }
+    68% { opacity: 1; transform: translate3d(0,-6%,1rem) rotateY(-14deg) rotateZ(-2deg); }
+    to { opacity: 1; transform: rotateY(-7deg) rotateZ(-1deg) translateY(-3%); }
+  }
+  @keyframes xi-float {
+    50% { transform: translate3d(0,-8%,.7rem) rotateY(6deg) rotateZ(1deg); }
+  }
+  @keyframes xi-shadow {
+    from { opacity: 0; }
+    20%, to { opacity: 1; transform: scaleX(1); }
+    60% { opacity: .46; transform: scaleX(.74); }
+  }
+  @keyframes xi-marks {
+    from { opacity: 0; translate: -14% 16%; }
+    18%, 60% { opacity: 1; translate: 0 0; }
+    to { opacity: 0; translate: 6% -10%; }
+  }
+  @keyframes xi-sleep {
+    0% { opacity: 0; translate: -15% 65%; }
+    35%, 70% { opacity: 1; }
+    100% { opacity: 0; translate: 12% -38%; }
+  }
+}
+
+/* Place the illustration inside the photograph, independent of the product order. */
+shift-xi[data-pose=custom] { aspect-ratio: auto; }
+shift-xi[data-still] > img,
+shift-xi[data-still]::before { animation: none; }
+shift-xi[data-still] > svg { display: none; }
+shift-xi[data-still] > img { transform: none; }
+shift-xi[data-pose=custom]:not([data-placed]) { height: 82%; }
+.paper-deck .card__inner shift-xi[data-placed],
+.product-media-container > shift-xi[data-placed] {
+  --w: var(--xi-w);
+  --x: var(--xi-x);
+  --y: var(--xi-y);
+  width: var(--w);
+  left: clamp(calc(var(--w) / 2), var(--x), calc(100% - var(--w) / 2));
+  translate: -50% 0;
+  bottom: var(--y);
+  aspect-ratio: auto;
+  height: calc(100% - var(--y));
+}
+shift-xi[data-pose=custom] > img,
+shift-xi[data-placed] > img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+shift-xi[data-placed] > svg { display: none; }
+shift-xi[data-placed]::before { top: auto; height: 4%; }
+@media (max-width: 749px) {
+  .paper-deck .card__inner shift-xi[data-placed],
+  .product-media-container > shift-xi[data-placed] {
+    --w: var(--xi-mw, var(--xi-w));
+    --x: var(--xi-mx, var(--xi-x));
+    --y: var(--xi-my, var(--xi-y));
+  }
+}

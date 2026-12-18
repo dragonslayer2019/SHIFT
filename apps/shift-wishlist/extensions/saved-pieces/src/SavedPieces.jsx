@@ -6,6 +6,8 @@ import {HANDLE_PATTERN, MAX_ITEMS, normalizeItems} from './wishlist-data.js';
 /* global navigation */
 /* eslint-disable react/prop-types -- checkJs validates extension component props. */
 
+// Public CDN asset shared with the SHIFT storefront illustration set.
+const SAVED_ART = 'https://cdn.shopify.com/s/files/1/0769/0600/4516/t/23/assets/shift-xi-saved.webp';
 const API_VERSION = '2026-10';
 const CUSTOMER_API_URL = `shopify://customer-account/api/${API_VERSION}/graphql.json`;
 
@@ -263,7 +265,7 @@ function SavedPieces() {
             });
             current = {...current, ...saved};
             setWishlist(current);
-            setNotice({tone: 'success', message: translate('saved')});
+            setNotice({tone: 'success', message: translate('saved'), showArt: true});
             clearSaveIntent(intent.currentUrl);
           }
         }
@@ -302,7 +304,12 @@ function SavedPieces() {
   return (
     <s-page heading={String(translate('title'))} subheading={subheading} inlineSize="large">
       <s-stack gap="base">
-        {notice && <s-banner tone={notice.tone}>{notice.message}</s-banner>}
+        {notice?.showArt ? (
+          <s-grid gridTemplateColumns="80px 1fr" alignItems="center" gap="base">
+            <s-image src={SAVED_ART} alt="" aspectRatio="1" />
+            <s-banner tone={notice.tone}>{notice.message}</s-banner>
+          </s-grid>
+        ) : notice && <s-banner tone={notice.tone}>{notice.message}</s-banner>}
 
         {loading ? (
           <s-stack gap="small" alignItems="center">

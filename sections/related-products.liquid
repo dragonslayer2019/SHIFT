@@ -21,6 +21,43 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
+  {%- liquid
+    if section.settings.match_space
+      for space in product.collections
+        if space.handle == 'desk-spaces' or space.handle == 'living-spaces'
+          assign companions = space.products | reject: 'id', product.id
+          assign matching_space = space
+          break
+        endif
+      endfor
+    endif
+  -%}
+  {%- if companions.size > 0 -%}
+    <section class="related-products page-width section-{{ section.id }}-padding">
+      <h2 class="related-products__heading {{ section.settings.heading_size }}">
+        {% if matching_space.handle == 'desk-spaces' %}More for your desk{% else %}More for your living space{% endif %}
+      </h2>
+      <ul class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down" role="list">
+        {%- assign skip_styles = false -%}
+        {%- for companion in companions limit: section.settings.products_to_show -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: companion,
+              media_aspect_ratio: section.settings.image_ratio,
+              image_shape: section.settings.image_shape,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_vendor: section.settings.show_vendor,
+              show_rating: section.settings.show_rating,
+              skip_styles: skip_styles,
+              section_id: section.id,
+              product_view_context: 'recommendation'
+            %}
+          </li>
+          {%- assign skip_styles = true -%}
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- else -%}
   <product-recommendations
     class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
@@ -54,6 +91,7 @@
       </ul>
     {% endif %}
   </product-recommendations>
+  {%- endif -%}
   {% if section.settings.image_shape == 'arch' %}
     {{ 'mask-arch.svg' | inline_asset_content }}
   {%- endif -%}
@@ -65,6 +103,7 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    { "type": "checkbox", "id": "match_space", "label": "Prefer other products from the same space", "default": false },
     {
       "type": "paragraph",
       "content": "t:sections.related-products.settings.paragraph__1.content"

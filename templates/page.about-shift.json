@@ -2,16 +2,64 @@
   "sections": {
     "main": {
       "type": "shift-about",
-      "settings": {
-        "image_alt": "A warm compact apartment arranged for living and working",
-        "heading": "About SHIFT",
-        "text": "<p>SHIFT began with the experience of moving from China to Japan and rebuilding the rhythms of everyday life in a smaller home.</p><p>When one room has to hold living, working, and unwinding, every object needs a clear reason to be there. The useful things can still bring color, character, and a little joy.</p><p>We look for pieces that earn their place: practical for limited space, easy to live with, and good to see every day.</p>",
-        "living_label": "Shop living spaces",
-        "living_link": "/collections/living-spaces",
-        "desk_label": "Shop desk spaces",
-        "desk_link": "/collections/desk-spaces",
-        "color_scheme": "scheme-1"
-      }
+      "settings": { "heading": "Our story", "signature": "Alan, founder of SHIFT" },
+      "blocks": {
+        "office": {
+          "type": "chapter",
+          "settings": {
+            "scene": "1",
+            "alt": "An illustrator’s view of a solitary desk facing a city of lit office windows at night.",
+            "title": "Before <em>the shift.</em>",
+            "body": "<p>For years, I worked in tech in China. I got very good at keeping up.</p><p>What I couldn’t figure out was how to finish a day with enough energy left for the things I wanted to do.</p>"
+          }
+        },
+        "train": {
+          "type": "chapter",
+          "settings": {
+            "scene": "2",
+            "alt": "An orange bag on a train seat beside a sunlit view of tiled roofs and distant hills in Japan.",
+            "title": "A different <em>pace.</em>",
+            "body": "<p>I moved to Japan because I wanted to slow down.</p><p>I still wanted to do good work. I just wanted to have a life waiting for me at the end of it.</p>"
+          }
+        },
+        "moving": {
+          "type": "chapter",
+          "settings": {
+            "scene": "3",
+            "alt": "The same orange bag beside moving boxes on the bare wooden floor of a bright apartment.",
+            "title": "Forty square metres. <em>All mine.</em>",
+            "body": "<p>My first apartment in Japan was 40 m². It came without a single piece of furniture.</p><p>I had no idea where to start. And I couldn’t wait to begin.</p>"
+          }
+        },
+        "details": {
+          "type": "chapter",
+          "settings": {
+            "scene": "4",
+            "alt": "A slim vacuum beside a wooden desk, with a monitor light shining onto the pages of a book.",
+            "title": "A vacuum. <em>A little light.</em>",
+            "body": "<p>Two things made a surprising difference. A vacuum I could reach for without thinking. A light bar that clipped onto my monitor and lit the desk below.</p><p>The floor was easier to keep clean. The desk felt good to sit at, even with the screen off.</p>"
+          }
+        },
+        "home": {
+          "type": "chapter",
+          "settings": {
+            "scene": "5",
+            "alt": "The once-empty room at blue hour, now furnished with a green sofa, warm lamps and a reader by the window.",
+            "title": "Coming <em>home.</em>",
+            "body": "<p>Little by little, I worked out what I wanted to feel when I opened the door.</p><p>That quiet moment when my shoulders drop, the workday ends, and I get to decide what happens next.</p>"
+          }
+        },
+        "letter": {
+          "type": "chapter",
+          "settings": {
+            "scene": "6",
+            "alt": "An open green window frames the setting sun. A cup of tea and a letter rest on the sill.",
+            "title": "Why <em>SHIFT.</em>",
+            "body": "<p>Life is long. There’s so much I want to do with it, and only some of it is work.</p><p>I started SHIFT to share the small things that make it easier to live at your own pace, even in a small space.</p><p>Wherever you live, I hope you get a little more of your evening to yourself.</p>"
+          }
+        }
+      },
+      "block_order": ["office", "train", "moving", "details", "home", "letter"]
     }
   },
   "order": ["main"]

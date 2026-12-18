@@ -5,3 +5,21 @@
 .related-products__heading {
   margin: 0 0 3rem;
 }
+
+section.related-products .product-grid {
+  justify-content: center;
+}
+
+section.related-products .related-products__heading {
+  text-align: center;
+  font-size: var(--shift-type-section);
+}
+
+@media screen and (min-width: 990px) {
+  section.related-products .grid__item:only-child,
+  section.related-products .grid__item:first-child:nth-last-child(2),
+  section.related-products .grid__item:first-child:nth-last-child(2) + li {
+    width: 35%;
+    max-width: 38rem;
+  }
+}

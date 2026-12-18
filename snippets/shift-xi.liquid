@@ -1,0 +1,35 @@
+{% doc %}
+  Decorative illustrated resident of the SHIFT apartment.
+  @param {string} pose - Name of the illustration.
+  @param {image} [art] - Transparent custom artwork.
+  @param {object} [placement] - Optional photo layout.
+  @param {block} [editor_block] - Editor selection target.
+{% enddoc %}
+{%- assign character = pose | prepend: 'shift-xi-' | append: '.webp' -%}
+<shift-xi aria-hidden="true" data-pose="{{ pose }}"
+  {{ editor_block.shopify_attributes }}
+  {% if placement.motion == false or request.design_mode %}data-still{% endif %}
+  {% if placement.adjust %}
+    data-placed
+    style="--xi-w:{{ placement.width }}%;--xi-x:{{ placement.x }}%;--xi-y:{{ placement.y }}%;
+      {% if placement.mobile %}--xi-mw:{{ placement.mobile_width }}%;--xi-mx:{{ placement.mobile_x }}%;--xi-my:{{ placement.mobile_y }}%;{% endif %}"
+  {% endif %}
+>
+  {%- if art != blank -%}
+    {{ art | image_url: width: 900 | image_tag: widths: '160, 320, 480, 640, 900', sizes: '(max-width: 749px) 55vw, 350px', loading: 'lazy', alt: '', draggable: false }}
+  {%- else -%}
+  <img src="{{ character | asset_url }}" width="350" height="{% if pose == 'laptop' %}271{% else %}350{% endif %}" alt="" loading="lazy" draggable="false">
+  <svg viewBox="0 0 40 40" fill="none" stroke="#fff6d9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    {%- case pose -%}
+      {%- when 'sofa' -%}
+        <path d="M3 24h10l-9 10h10M17 6h16L18 21h16"/>
+      {%- when 'move', 'write', 'read' -%}
+        <path d="M17 6Q17 20 6 21Q17 21 17 34Q18 21 29 21Q17 20 17 6ZM32 3v9m-4-5h8"/>
+      {%- when 'kitchen' -%}
+        <path d="M8 34C-1 22 22 19 12 6M23 30C14 19 36 17 26 3"/>
+      {%- else -%}
+        <path d="M5 19L9 5M15 24L27 10M21 33L36 29"/>
+    {%- endcase -%}
+  </svg>
+  {%- endif -%}
+</shift-xi>
