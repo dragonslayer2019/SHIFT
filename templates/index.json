@@ -2,7 +2,13 @@
   "sections": {
     "shift_hero": {
       "type": "shift-hero",
+      "blocks": {
+        "desk_piece": { "type": "product", "settings": { "piece": "the-little-horizon", "x": 48, "y": 61 } },
+        "reading": { "type": "note", "settings": { "title": "One page after work", "text": "Close the laptop. Read a page before you decide what to do with the evening. Even in a 40 m² apartment, the same desk can feel like a different place.", "link": "shopify://collections/desk-spaces", "label": "Explore desk pieces", "x": 74, "y": 75 } }
+      },
+      "block_order": ["desk_piece", "reading"],
       "settings": {
+        "mode": "interactive",
         "eyebrow": "",
         "heading": "Come home to <em>your own pace.</em>",
         "text": "<p>Small things for small homes. A place to set down your keys, put away work and start your evening.</p>",

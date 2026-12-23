@@ -2,23 +2,4 @@
   Short product description for the SHIFT catalog. Prefer merchant-entered copy.
   @param {product} item - Product being displayed.
 {% enddoc %}
-{%- liquid
-  assign purpose = item.metafields.custom.space_fit.value | default: item.type
-  if purpose == blank
-    case item.handle
-      when 'the-little-horizon'
-        assign purpose = 'Arch phone stand'
-      when 'the-pebble-pause'
-        assign purpose = 'Pebble pen rest'
-      when 'the-cloud-rest'
-        assign purpose = 'Cloud cable holder'
-      when 'the-pocket-tile'
-        assign purpose = 'Magnetic pencil pocket'
-      when 'the-note-bloom'
-        assign purpose = 'Magnetic note clip'
-      when 'the-key-perch'
-        assign purpose = 'Magnetic key hook'
-    endcase
-  endif
-  echo purpose | escape
--%}
+{{- item.metafields.custom.space_fit.value | default: item.type | escape -}}

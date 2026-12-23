@@ -4,15 +4,9 @@ if (!customElements.get('shift-room')) {
       if (this.events) return;
       this.events = new AbortController();
       const options = { signal: this.events.signal };
-      const lamp = this.querySelector('.room-switch');
       const breeze = this.querySelector('.room-wind');
       const dialog = this.querySelector('dialog');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const setLamp = (on) => {
-        this.dataset.lit = String(on);
-        lamp.setAttribute('aria-pressed', String(on));
-        lamp.title = on ? 'Switch the lamp off' : 'Switch the lamp on';
-      };
       const setAir = (on) => {
         this.classList.toggle('is-breezy', on);
         breeze.setAttribute('aria-pressed', String(on));
@@ -23,7 +17,6 @@ if (!customElements.get('shift-room')) {
       this.addEventListener('click', (event) => {
         const control = event.target.closest('button');
         if (!control) return;
-        if (control === lamp) setLamp(this.dataset.lit !== 'true');
         if (control === breeze) setAir(!this.classList.contains('is-breezy'));
         if (control.dataset.hour) {
           this.dataset.time = control.dataset.hour;
@@ -34,6 +27,7 @@ if (!customElements.get('shift-room')) {
         if (control.dataset.story) {
           this.querySelectorAll('[data-note]').forEach((note) => {
             note.hidden = note.dataset.note !== control.dataset.story;
+            if (!note.hidden) dialog.setAttribute('aria-labelledby', note.querySelector('h2').id);
           });
           dialog.showModal();
         }

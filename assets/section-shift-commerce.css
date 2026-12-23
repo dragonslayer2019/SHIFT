@@ -151,8 +151,25 @@
   line-height: var(--shift-leading-section);
 }
 
-.shift-product-story__copy p {
-  max-width: 36ch;
+.shift-product-story__copy:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 62rem);
+  justify-self: center;
+}
+
+.shift-story-reason {
+  border-inline-start: 2px solid var(--shift-accent);
+  padding-inline-start: 1.6rem;
+}
+
+.shift-story-reason h3 {
+  margin: 0 0 .6rem;
+  font-size: 2.2rem;
+}
+
+.shift-product-story__copy { overflow-wrap: anywhere; }
+.shift-product-story__copy .shift-story-text {
+  max-width: 52ch;
   margin: 0;
   color: var(--shift-muted);
   font-size: var(--shift-type-body);
