@@ -64,6 +64,11 @@ if (!customElements.get('shift-companion')) {
           const gap = Math.max(rect.top - mid, mid - rect.bottom, 0) - (area === active ? 22 : 0);
           if (gap < distance) { next = area; distance = gap; }
         }
+        // A short footer may never reach the viewport midpoint.
+        if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+          const footer = document.querySelector('footer.footer');
+          if (footer?.getBoundingClientRect().height) next = footer;
+        }
         active = next;
         let pose = this.dataset.default;
         if (next?.matches('footer')) pose = 'thanks';
@@ -78,11 +83,17 @@ if (!customElements.get('shift-companion')) {
         // Yield to controls at the fixed anchor, especially on narrow screens.
         const box = this.getBoundingClientRect();
         if (box.width) {
+          // Sample the figure from head to feet. Disabled buttons can be
+          // transparent to hit testing, so check their bounds separately.
           const x = box.left + box.width / 2;
-          const overControl = [0.25, 0.75].some((part) =>
-            document.elementFromPoint(x, box.top + box.height * part)?.closest('button, input, select, textarea, .button, [role="button"], .shift-desk-board')
-          );
-          this.toggleAttribute('data-yield', overControl);
+          const protectedArea = 'button, input, select, textarea, .button, [role="button"], .shift-desk-board, h1, h2, h3, p, .price, a:not(.shift-path__link)';
+          const overlaps = [0.06, 0.27, 0.5, 0.73, 0.96].some((part) =>
+            document.elementFromPoint(x, box.top + box.height * part)?.closest(protectedArea)
+          ) || Array.from(document.querySelectorAll('[data-add-desk], .product-form__submit')).some((button) => {
+            const rect = button.getBoundingClientRect();
+            return rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top;
+          });
+          this.toggleAttribute('data-yield', overlaps);
         }
         if (pose === requested) return;
         requested = pose;
