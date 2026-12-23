@@ -4,7 +4,37 @@ if (window.HTMLDialogElement && !customElements.get('shift-finder')) {
       const dialog = this.querySelector('dialog');
       if (!dialog?.showModal || !this.hidden) return;
       const pages = [...dialog.querySelectorAll('[data-page]')];
+      const scenes = (room) => [...document.querySelectorAll('shift-studio:not([hidden]) shift-layered-products')]
+        .filter((panel) => panel.dataset.room === room && panel.querySelector('.shift-desk-pin:enabled'));
       const show = (key) => {
+        if (key === 'desk' || key === 'living') {
+          const panels = scenes(key);
+          const list = dialog.querySelector('[data-page="' + key + '"] [data-scenes]');
+          list.replaceChildren();
+          for (const panel of panels) {
+            const { block, label, mood, thumb, index } = panel.dataset;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.styleChoice = index;
+            button.dataset.block = block;
+            const image = new Image(240, 160);
+            image.alt = '';
+            image.src = thumb;
+            const title = document.createElement('span');
+            title.textContent = mood || label;
+            if (mood) {
+              const name = document.createElement('small');
+              name.textContent = label;
+              title.append(name);
+            }
+            const arrow = document.createElement('span');
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+            button.append(image, title, arrow);
+            list.append(button);
+          }
+          if (!panels.length) key += '-fallback';
+        }
         const next = pages.find((page) => page.dataset.page === key);
         if (!next) return;
         pages.forEach((page) => { page.hidden = page !== next; });
@@ -21,10 +51,11 @@ if (window.HTMLDialogElement && !customElements.get('shift-finder')) {
         if (target?.dataset.to) show(target.dataset.to);
         if (target?.hasAttribute('data-style-choice')) {
           const room = target.closest('[data-page]').dataset.page;
-          const index = target.hasAttribute('data-skip') ? '' : '[data-index="' + target.dataset.styleChoice + '"]';
-          const desk = document.querySelector('shift-layered-products[data-room="' + room + '"]' + index);
+          const panels = scenes(room);
+          const desk = target.hasAttribute('data-skip') ? panels[0]
+            : panels.find((panel) => panel.dataset.block === target.dataset.block);
           const surface = desk?.querySelector('[data-arrange][aria-pressed=true]');
-          if (!surface || !desk.querySelector('.shift-desk-pin:enabled')) {
+          if (!surface) {
             show(room + '-fallback');
             return;
           }

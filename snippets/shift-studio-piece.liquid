@@ -1,0 +1,59 @@
+{% doc %}
+  One checklist row. Only offer variants that can be bought once in a quantity of one.
+  @param {product} product - Scene product
+  @param {number} slot - Position in the scene
+{% enddoc %}
+{%- assign direct = nil -%}
+{%- assign eligible = false -%}
+{%- capture choices -%}
+  {%- if product.available and product.requires_selling_plan != true and product.variants.size <= 50 -%}
+    {%- for variant in product.variants -%}
+      {%- liquid
+        assign allowed = false
+        if variant.available and variant.requires_selling_plan != true and variant.quantity_rule.min <= 1 and variant.quantity_rule.increment <= 1
+          assign allowed = true
+          assign eligible = true
+          if product.has_only_default_variant
+            assign direct = variant
+            break
+          endif
+        endif
+        assign image = variant.featured_image | default: product.featured_image
+      -%}
+      <option value="{{ variant.id }}" data-price="{{ variant.price }}"
+        data-print="{% if settings.currency_code_enabled %}{{ variant.price | money_with_currency | escape }}{% else %}{{ variant.price | money | escape }}{% endif %}"
+        {% if image %}data-image="{{ image | image_url: width: 150 | escape }}"{% endif %}
+        {% unless allowed %}disabled{% endunless %}>
+        {{ variant.title | escape }} · {% if allowed %}{{ variant.price | money_with_currency }}{% elsif variant.available %}See product page{% else %}Sold out{% endif %}
+      </option>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+<li class="shift-layered__product">
+  <button hidden type="button" class="shift-desk-switch"
+    {% if direct %}data-variant="{{ direct.id }}" data-price="{{ direct.price }}"{% endif %}
+    data-piece="{{ slot }}" aria-pressed="true" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <span aria-hidden="true"></span>
+  </button>
+  <div class="shift-desk-buy">
+    <a class="shift-layered__product-link" href="{{ product.url }}">
+      <span class="shift-layered__product-title">
+        {{ product.title | escape }}
+        {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
+        {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
+      </span>
+      <span class="shift-layered__product-price"><span data-unit-price>{% if product.price_varies %}From {% endif %}{% if settings.currency_code_enabled %}{{ product.price | money_with_currency }}{% else %}{{ product.price | money }}{% endif %}</span> <span aria-hidden="true">→</span></span>
+    </a>
+    {% if eligible and direct == nil %}
+      <select hidden data-variant-picker aria-label="Choose options for {{ product.title | escape }}">
+        <option value="" disabled selected>Choose options</option>
+        {{ choices }}
+      </select>
+    {% elsif direct == nil %}
+      <small>{% unless product.available %}Unavailable here. {% endunless %}<a href="{{ product.url }}">Check options on the product page →</a></small>
+    {% endif %}
+  </div>
+</li>

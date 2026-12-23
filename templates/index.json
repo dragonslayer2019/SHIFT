@@ -82,9 +82,9 @@
     "layered_products": {
       "type": "shift-layered-products",
       "blocks": {
-        "oak": { "type": "scene", "settings": {"surface": "oak", "title": "Oak", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
-        "stone": { "type": "scene", "settings": {"surface": "stone", "title": "Stone", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
-        "walnut": { "type": "scene", "settings": {"surface": "walnut", "title": "Walnut", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "oak": { "type": "scene", "settings": {"surface": "oak", "title": "Oak", "mood": "Warm and familiar", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "stone": { "type": "scene", "settings": {"surface": "stone", "title": "Stone", "mood": "Light and airy", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "walnut": { "type": "scene", "settings": {"surface": "walnut", "title": "Walnut", "mood": "Quiet and cosy", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
         "fridge": { "type": "scene", "settings": {"surface": "fridge", "title": "Fridge", "pieces": ["the-key-perch", "the-note-bloom", "the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },
         "kitchen": { "type": "scene", "settings": {"surface": "kitchen", "title": "Kitchen", "pieces": ["the-note-bloom", "the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },
         "sofa": { "type": "scene", "settings": {"surface": "sofa", "title": "Sofa", "pieces": ["the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },

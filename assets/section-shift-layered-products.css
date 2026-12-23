@@ -135,7 +135,22 @@
 .shift-desk-switch[aria-pressed=false] img { opacity: .58; }
 .shift-desk-switch[aria-pressed=false] span { background: var(--shift-surface); color: var(--shift-accent); box-shadow: 0 0 0 1px; }
 .shift-desk-switch[aria-pressed=false] span::after { content: '+'; inset: 0; width: 100%; border: none; transform: none; font: 1.8rem/1.8rem sans-serif; }
+.shift-desk-buy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.shift-desk-buy select {
+  width: 100%;
+  min-height: 44px;
+  margin-top: .8rem;
+  padding: .6rem 1rem;
+  background: rgb(var(--color-background));
+  color: inherit;
+  font: inherit;
+  font-size: max(16px, 1.5rem);
+  border: 1px solid rgba(var(--color-foreground), .35);
+  border-radius: var(--shift-radius-sm);
+}
+.shift-desk-buy small a { color: inherit; text-underline-offset: .25rem; }
 .shift-layered__product-link {
+  flex-wrap: wrap;
   display: flex;
   justify-content: space-between;
   align-items: baseline;

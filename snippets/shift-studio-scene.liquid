@@ -84,30 +84,13 @@
   {%- endcapture -%}
   {%- capture rows -%}
     {{ rows }}
-    <li class="shift-layered__product">
-      <button hidden type="button" class="shift-desk-switch"
-        {% if product.available and product.has_only_default_variant and product.requires_selling_plan == false %}
-          data-variant="{{ product.selected_or_first_available_variant.id }}"
-        {% endif %}
-        data-piece="{{ slot }}" aria-pressed="true" aria-label="{{ product.title | escape }}">
-        {%- if product.featured_image -%}
-          {{ product.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: '' }}
-        {%- endif -%}
-        <span aria-hidden="true"></span>
-      </button>
-      <a class="shift-layered__product-link" href="{{ product.url }}">
-        <span class="shift-layered__product-title">
-          {{ product.title | escape }}
-          {%- capture purpose -%}{% render 'shift-product-use', item: product %}{%- endcapture -%}
-          {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
-        </span>
-        <span class="shift-layered__product-price">{% if settings.currency_code_enabled %}{{ product.price | money_with_currency }}{% else %}{{ product.price | money }}{% endif %} <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
+    {% render 'shift-studio-piece', product: product, slot: slot %}
   {%- endcapture -%}
 {%- endfor -%}
 {%- if slots != blank -%}
   <shift-layered-products data-room="{{ room }}" data-index="{{ index }}" data-preset="{{ config.preset }}"
+    data-thumb="{% if config.background %}{{ config.background | image_url: width: 320 | escape }}{% else %}{{ 'shift-studio-' | append: finish | append: '-small.webp' | asset_url }}{% endif %}"
+    data-mood="{{ config.mood | escape }}"
     data-label="{{ config.title | default: label | escape }}" data-block="{{ block.id }}" {{ block.shopify_attributes }} hidden>
     {% if heading != blank %}<h2 class="shift-layered__heading">{{ heading | escape }}</h2>{% endif %}
     {% if config.hint != blank %}<p class="shift-desk-hint" hidden>{{ config.hint | escape }}</p>{% endif %}
@@ -147,20 +130,7 @@
         <div class="shift-desk-summary" hidden>
           <div role="status" aria-live="polite" aria-atomic="true">
             <span>Subtotal</span>
-            {%- for mask in (0..7) -%}
-              {%- liquid
-                assign amount = 0
-                assign bit = 1
-                for piece in config.pieces
-                  assign selected = mask | divided_by: bit | modulo: 2
-                  if selected == 1
-                    assign amount = amount | plus: piece.price
-                  endif
-                  assign bit = bit | times: 2
-                endfor
-              -%}
-              <strong hidden data-total="{{ mask }}">{{ amount | money_with_currency }}</strong>
-            {%- endfor -%}
+            <strong data-total data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code }}"></strong>
           </div>
           <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
           {% if config.note != blank %}<small>{{ config.note | escape }}</small>{% endif %}

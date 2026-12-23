@@ -124,6 +124,49 @@ if (!customElements.get('shift-layered-products')) {
       const selected = () => controls.filter((control) =>
         control.matches('.shift-desk-switch[aria-pressed="true"]')
       );
+      const total = this.querySelector('[data-total]');
+      const currency = total.dataset.currency;
+      const money = new Intl.NumberFormat(document.documentElement.lang || 'en', {
+        style: 'currency', currency, currencyDisplay: 'narrowSymbol',
+      });
+      const pickers = [...this.querySelectorAll('[data-variant-picker]')];
+      let busy = false;
+      const updatePurchase = () => {
+        const pieces = selected();
+        const missing = pieces.filter((button) => !button.dataset.variant);
+        const restricted = missing.some((button) => !button.closest('li').querySelector('[data-variant-picker]'));
+        const cents = pieces.reduce((sum, button) => sum + Number(button.dataset.price), 0);
+        const amount = missing.length ? '—' : money.format(cents / 100);
+        total.textContent = missing.length || amount.includes(currency) ? amount : amount + ' ' + currency;
+        add.disabled = busy || !pieces.length || !!missing.length;
+        message.textContent = restricted ? 'Check options on the product page or remove that piece to continue.'
+          : missing.length ? 'Choose options for each selected piece.' : '';
+      };
+      for (const picker of pickers) {
+        const row = picker.closest('li');
+        const button = row.querySelector('.shift-desk-switch');
+        const link = row.querySelector('.shift-layered__product-link');
+        const applyVariant = () => {
+          const variant = picker.selectedOptions[0];
+          if (!variant?.value || variant.disabled) return;
+          button.dataset.variant = variant.value;
+          button.dataset.price = variant.dataset.price;
+          row.querySelector('[data-unit-price]').textContent = variant.dataset.print;
+          const url = new URL(link.href);
+          url.searchParams.set('variant', variant.value);
+          link.href = url.href;
+          const image = button.querySelector('img');
+          if (image && variant.dataset.image) {
+            image.removeAttribute('srcset');
+            image.src = variant.dataset.image;
+          }
+        };
+        applyVariant();
+        picker.addEventListener('change', () => {
+          applyVariant();
+          updatePurchase();
+        }, options);
+      }
       const render = () => {
         controls.forEach((control) => {
           control.setAttribute('aria-pressed', String(Boolean(mask & bit(control.dataset.piece))));
@@ -131,15 +174,13 @@ if (!customElements.get('shift-layered-products')) {
         pins.forEach((object) => {
           object.classList.toggle('is-removed', !(mask & bit(object.dataset.piece)));
         });
-        this.querySelectorAll('[data-total]').forEach((total) => {
-          total.hidden = Number(total.dataset.total) !== mask;
-        });
+        for (const picker of pickers) {
+          picker.hidden = !active(picker.closest('li').querySelector('.shift-desk-switch'));
+        }
         if (!manual) arrange();
         expand.disabled = !mask;
         reset.textContent = mask ? (living ? 'Clear space' : 'Clear desk') : 'Restore all';
-        const unavailable = selected().some((button) => !button.dataset.variant);
-        add.disabled = !mask || unavailable;
-        message.textContent = unavailable ? 'Open the selected pieces to check options and availability.' : '';
+        updatePurchase();
       };
 
       add.addEventListener('click', async () => {
@@ -150,8 +191,9 @@ if (!customElements.get('shift-layered-products')) {
         const sections = drawer?.getSectionsToRender().map((section) => section.id);
         const payload = { items, sections, sections_url: location.pathname };
         const label = add.textContent;
-        const lock = (busy) => {
-          [add, reset, ...controls].forEach((button) => { button.disabled = busy; });
+        const lock = (pending) => {
+          busy = pending;
+          [add, reset, ...controls, ...pickers].forEach((button) => { button.disabled = busy; });
           add.textContent = busy ? 'Adding…' : label;
         };
         message.textContent = '';
