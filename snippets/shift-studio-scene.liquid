@@ -151,12 +151,9 @@
               {%- liquid
                 assign amount = 0
                 assign bit = 1
-                for slot in (1..3)
+                for piece in config.pieces
                   assign selected = mask | divided_by: bit | modulo: 2
-                  assign key = slot | append: ''
-                  assign offset = slot | minus: 1
-                  assign piece = config.pieces[offset]
-                  if selected == 1 and slots contains key
+                  if selected == 1
                     assign amount = amount | plus: piece.price
                   endif
                   assign bit = bit | times: 2

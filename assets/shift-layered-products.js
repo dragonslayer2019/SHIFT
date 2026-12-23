@@ -39,7 +39,7 @@ if (!customElements.get('shift-layered-products')) {
         const ratio = Number(style.getPropertyValue('--ratio'));
         const natural = parseFloat(style.getPropertyValue('--base-size')) || (living ? 16 : 25);
         const size = Math.min(natural * Number(pin.dataset.scale) / 100,
-          (living ? 40 : 44) * ratio / 1.5, living ? 20 : 36);
+          (living ? 42 : 51) * ratio / 1.5, living ? 20 : 38);
         pin.style.setProperty('--size', size + '%');
       }
 
@@ -54,7 +54,6 @@ if (!customElements.get('shift-layered-products')) {
       const place = (pin, x, y) => {
         const style = getComputedStyle(pin);
         const width = parseFloat(style.getPropertyValue('--size'));
-
         const height = 1.5 * width / parseFloat(style.getPropertyValue('--ratio'));
         y = clamp(y, living ? topEdge + height : 51, floor);
         const depth = living ? 1 : .8 + y * .003;
