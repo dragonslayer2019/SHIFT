@@ -60,11 +60,11 @@
         when 'the-pocket-tile'
           assign art = 'pocket'
         else
-          assign art = blank
+          assign art = 'missing'
       endcase
     endif
   -%}
-  {%- if art == blank -%}
+  {%- if art == 'missing' -%}
     {% if request.design_mode %}<p>{{ label | escape }} · Add a Product cutout for {{ product.title | escape }} to show it here.</p>{% endif %}
     {% continue %}
   {%- endif -%}
