@@ -9,6 +9,8 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'shift-mark.svg' | asset_url }}">
     {%- endif -%}
 
     {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
@@ -51,6 +53,8 @@
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+    {{ 'shift-xi.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'shift-xi.js' | asset_url }}" defer></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'cart-disclosure-modal.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'cart-disclosure-tooltip.js' | asset_url }}" defer="defer"></script>
@@ -68,6 +72,7 @@
     {%- liquid
       assign body_font_medium = settings.type_body_font | font_modify: 'weight', '500'
       assign body_font_semibold = settings.type_body_font | font_modify: 'weight', '600'
+      assign heading_font_italic = settings.type_header_font | font_modify: 'style', 'italic'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
     %}
 
@@ -76,6 +81,9 @@
       {{ body_font_medium | font_face: font_display: 'swap' }}
       {{ body_font_semibold | font_face: font_display: 'swap' }}
       {{ body_font_italic | font_face: font_display: 'swap' }}
+      {% if heading_font_italic %}
+        {{ heading_font_italic | font_face: font_display: 'swap' }}
+      {% endif %}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
 
       {% for scheme in settings.color_schemes -%}
@@ -342,6 +350,9 @@
     </main>
 
     {% sections 'footer-group' %}
+    {%- unless settings.xi_mode == 'embedded' or settings.xi_mode == 'off' -%}
+      {% render 'shift-companion' %}
+    {%- endunless -%}
 
     {%- if settings.cart_type == 'drawer' and request.page_type != 'cart' -%}
       {%- render 'shift-floating-cart' -%}

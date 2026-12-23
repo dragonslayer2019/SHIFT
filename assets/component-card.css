@@ -380,27 +380,24 @@
   outline: 0;
 }
 
-@media screen and (min-width: 990px) {
-  .card .media.media--hover-effect > img:only-child,
-  .card-wrapper .media.media--hover-effect > img:only-child {
-    transition: transform var(--duration-long) ease;
-  }
-
-  .card:hover .media.media--hover-effect > img:first-child:only-child,
-  .card-wrapper:hover .media.media--hover-effect > img:first-child:only-child {
-    transform: scale(1.03);
-  }
-
-  .card-wrapper:hover .media.media--hover-effect > img:first-child:not(:only-child) {
-    opacity: 0;
-  }
-
+/* Keep the primary image underneath while the second view loads. */
+@media (hover: hover) and (pointer: fine) {
   .card-wrapper:hover .media.media--hover-effect > img + img {
     opacity: 1;
-    transition: transform var(--duration-long) ease;
-    transform: scale(1.03);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-wrapper .media.media--hover-effect > img {
+    transition: opacity 300ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .card-wrapper:hover .media.media--hover-effect > img:last-child {
+    transform: scale(1.016);
+  }
+}
+
+@media screen and (min-width: 990px) {
   .underline-links-hover:hover a {
     text-decoration: underline;
     text-underline-offset: 0.3rem;

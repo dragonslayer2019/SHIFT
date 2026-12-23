@@ -18,14 +18,14 @@
 .shift-floating-cart__button {
   position: relative;
   display: grid;
-  width: 6.2rem;
-  height: 6.2rem;
+  width: 5.4rem;
+  height: 5.4rem;
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: var(--shift-control-radius);
-  color: rgb(var(--color-button-text));
-  background-color: rgb(var(--color-button));
+  border-radius: 50%;
+  color: rgb(var(--color-background));
+  background-color: rgb(var(--color-foreground));
   background-image: none;
   background-clip: padding-box;
   box-shadow: 0 0.2rem 0.5rem rgba(var(--color-shadow), 0.16);
@@ -83,8 +83,8 @@
   }
 
   .shift-floating-cart__button {
-    width: 5.6rem;
-    height: 5.6rem;
+    width: 4.8rem;
+    height: 4.8rem;
   }
 }
 

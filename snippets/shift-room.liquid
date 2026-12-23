@@ -1,0 +1,37 @@
+{% doc %}
+  Interactive apartment.
+  @param {section} hero - Time-of-day images
+{% enddoc %}
+{{ 'shift-room.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shift-room.js' | asset_url }}" defer></script>
+{%- assign hours = 'morning,afternoon,evening' | split: ',' -%}
+<shift-room data-time="evening">
+  <div class="room-frame" role="img" aria-label="{{ hero.settings.image_alt | escape }}">
+    {%- for hour in hours reversed -%}
+      {%- liquid
+        assign photo = hero.settings[hour]
+        assign priority = 'low'
+        case hour
+          when 'evening'
+            assign asset = 'shift-lit.webp'
+            assign priority = 'high'
+          when 'morning'
+            assign asset = 'shift-morning.webp'
+          when 'afternoon'
+            assign asset = 'shift-homecoming.webp'
+        endcase
+      -%}
+      {% if photo != blank %}
+        {{ photo | image_url: width: 2000 | image_tag: class: 'room-photo', data-photo: hour, widths: '550, 750, 1100, 1500, 2000', sizes: '(min-width: 990px) 60vw, 100vw', fetchpriority: priority, alt: '', style: 'object-position: center' }}
+      {% else %}
+        <img class="room-photo" data-photo="{{ hour }}" src="{{ asset | asset_url }}" width="1536" height="1024" fetchpriority="{{ priority }}" alt="">
+      {% endif %}
+    {%- endfor -%}
+  </div>
+  {% render 'shift-xi', pose: 'hello' %}
+  <div hidden class="room-tools" role="group" aria-label="Time of day">
+    {%- for hour in hours -%}
+      <button type="button" data-hour="{{ hour }}" aria-pressed="{% if hour == 'evening' %}true{% else %}false{% endif %}">{{ hour | capitalize }}</button>
+    {%- endfor -%}
+  </div>
+</shift-room>

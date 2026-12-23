@@ -1,0 +1,144 @@
+{% doc %}
+  One independent scene. Only products with matching artwork enter the checklist and subtotal.
+  @param {block} block - Scene settings
+  @param {block[]} artwork - Shared product cutouts
+  @param {section} section - Studio headings
+{% enddoc %}
+{%- liquid
+  assign config = block.settings
+  assign finish = config.surface
+  assign desk = 'oak,stone,walnut' | split: ','
+  if desk contains finish
+    assign room = 'desk'
+    assign heading = section.settings.heading
+    assign surfaces = desk
+  else
+    assign room = 'living'
+    assign heading = section.settings.living_heading
+    assign surfaces = 'fridge,kitchen,sofa,tv' | split: ','
+  endif
+  for name in surfaces
+    if name == finish
+      assign index = forloop.index0
+    endif
+  endfor
+  assign label = finish | capitalize
+  if finish == 'tv'
+    assign label = 'TV area'
+  endif
+  assign background = 'shift-studio-' | append: finish | append: '.webp'
+  assign help = 'DeskHelp-' | append: block.id
+  assign pins = ''
+  assign rows = ''
+  assign slots = ''
+-%}
+{%- for product in config.pieces -%}
+  {%- liquid
+    assign slot = forloop.index
+    assign scale_key = 'scale_' | append: slot
+    assign scale = config[scale_key] | default: 100
+    assign cutout = product.metafields.custom.diy_cutout.value.preview_image
+    for entry in artwork
+      if entry.settings.piece.id == product.id and entry.settings.image != blank
+        assign cutout = entry.settings.image
+        break
+      endif
+    endfor
+    assign art = 'custom'
+    if cutout == blank
+      case product.handle
+        when 'the-little-horizon'
+          assign art = 'phone'
+        when 'the-pebble-pause'
+          assign art = 'pen'
+        when 'the-cloud-rest'
+          assign art = 'cable'
+        when 'the-key-perch'
+          assign art = 'hook'
+        when 'the-note-bloom'
+          assign art = 'bloom'
+        when 'the-pocket-tile'
+          assign art = 'pocket'
+        else
+          assign art = 'missing'
+      endcase
+    endif
+  -%}
+  {%- if art == 'missing' -%}
+    {% if request.design_mode %}<p>{{ label | escape }} · Add a Product cutout for {{ product.title | escape }} to show it here.</p>{% endif %}
+    {% continue %}
+  {%- endif -%}
+  {%- assign slots = slots | append: slot -%}
+  {%- capture pins -%}
+    {{ pins }}
+    <button class="shift-layered__object shift-desk-pin" type="button" disabled
+      data-piece="{{ slot }}" data-art="{{ art }}" data-scale="{{ scale }}" data-handle="{{ product.handle | escape }}"
+      aria-label="Move {{ product.title | escape }}" aria-describedby="{{ help }}"
+      {% if cutout %}style="--ratio: {{ cutout.aspect_ratio }}"{% endif %}>
+      {%- if cutout -%}
+        {{ cutout | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', draggable: false }}
+      {%- else -%}
+        <img src="{{ 'shift-studio-' | append: art | append: '.webp' | asset_url }}" alt="" width="880" height="880" loading="lazy" draggable="false">
+      {%- endif -%}
+    </button>
+  {%- endcapture -%}
+  {%- capture rows -%}
+    {{ rows }}
+    {% render 'shift-studio-piece', product: product, slot: slot %}
+  {%- endcapture -%}
+{%- endfor -%}
+{%- if slots != blank -%}
+  <shift-layered-products data-room="{{ room }}" data-index="{{ index }}" data-preset="{{ config.preset }}"
+    data-thumb="{% if config.background %}{{ config.background | image_url: width: 320 | escape }}{% else %}{{ 'shift-studio-' | append: finish | append: '-small.webp' | asset_url }}{% endif %}"
+    data-mood="{{ config.mood | escape }}"
+    data-label="{{ config.title | default: label | escape }}" data-block="{{ block.id }}" {{ block.shopify_attributes }} hidden>
+    {% if heading != blank %}<h2 class="shift-layered__heading">{{ heading | escape }}</h2>{% endif %}
+    {% if config.hint != blank %}<p class="shift-desk-hint" hidden>{{ config.hint | escape }}</p>{% endif %}
+    <div class="shift-layered__layout">
+      <div class="shift-desk-stage">
+        <div class="shift-desk-board">
+          <div class="shift-layered__scene" data-style="{{ index }}">
+            {% if config.background %}
+              {{ config.background | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1800', sizes: '(max-width: 989px) 100vw, 60vw', loading: 'lazy', class: 'shift-layered__background', alt: '' }}
+            {% else %}
+              <img class="shift-layered__background" src="{{ background | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
+            {% endif %}
+            {% if room == 'living' %}{% render 'shift-xi', pose: finish %}{% else %}{% render 'shift-xi', pose: 'laptop' %}{% endif %}
+            {{ pins }}
+          </div>
+          <div class="shift-desk-tools" hidden>
+            <div role="group" aria-label="Choose a scene"></div>
+            <button type="button" data-rewind title="Reset positions" aria-label="Reset positions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+            </button>
+            <button type="button" data-expand aria-label="Expand {{ room }}" title="Expand {{ room }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </button>
+          </div>
+          <span class="visually-hidden" id="{{ help }}">Drag or use arrow keys to move. In the main view, press Enter to remove.</span>
+          <span class="visually-hidden" role="status" data-placement></span>
+        </div>
+        <dialog class="shift-desk-dialog" aria-label="Arrange your {{ room }}">
+          <button type="button" data-close-desk>Done ×</button>
+        </dialog>
+      </div>
+      <div class="shift-desk-options">
+        <div class="shift-desk-label" hidden>Choose your pieces <button type="button" data-reset>Clear {{ room }}</button></div>
+        <ul class="shift-layered__products" role="list">
+          {{ rows }}
+        </ul>
+        <div class="shift-desk-summary" hidden>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <span>Subtotal</span>
+            <strong data-total data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code }}"></strong>
+          </div>
+          <button type="button" class="button button--full-width" data-add-desk disabled>Add selection to cart</button>
+          {% if config.note != blank %}<small>{{ config.note | escape }}</small>{% endif %}
+          <p class="shift-desk-message" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </shift-layered-products>
+{%- elsif request.design_mode -%}
+  <p {{ block.shopify_attributes }}>{{ label | escape }} · Select at least one product with a cutout.</p>
+{%- endif -%}

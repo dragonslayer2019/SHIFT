@@ -12,3 +12,30 @@
 .header__icon--wishlist .icon-heart { width: 2rem; height: 2rem; }
 @media screen and (max-width: 749px) { .shift-wishlist-button--card { top: 0.6rem; right: 0.6rem; } }
 @media (prefers-reduced-motion: reduce) { .shift-wishlist-button__control { transition: none; } }
+
+.shift-wishlist-button--card .shift-wishlist-button__control {
+  border: 0;
+  box-shadow: none;
+  background: radial-gradient(circle, rgba(var(--color-background), 0.96) 56%, transparent 58%);
+}
+
+.shift-wishlist-button--card .shift-wishlist-button__icon,
+.shift-wishlist-button--card .icon-heart {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.shift-wishlist-button__control:is(:hover, :focus-visible) .icon-heart path {
+  fill: rgba(var(--color-button), 0.16);
+}
+
+.shift-wishlist-button--product .shift-wishlist-button__control.button {
+  border: 0;
+  gap: 0.8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shift-wishlist-button__control:active .icon-heart {
+    transform: scale(0.92);
+  }
+}

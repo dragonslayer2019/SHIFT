@@ -1,0 +1,31 @@
+{% doc %}
+  Add quick links to published collections and the story when missing from the main menu.
+  @param {linklist} menu - Selected navigation menu.
+  @param {boolean} drawer - Use the mobile menu styling.
+{% enddoc %}
+{%- liquid
+  assign destinations = 'catalog,living-spaces,desk-spaces,about-shift' | split: ','
+  assign labels = 'Shop all,Living,Desk,Our story' | split: ','
+  assign existing_urls = menu.links | map: 'url'
+  assign item_class = 'header__menu-item list-menu__item link focus-inset'
+  if drawer
+    assign item_class = 'menu-drawer__menu-item list-menu__item link link--text focus-inset'
+  endif
+-%}
+{%- for destination in destinations -%}
+  {%- liquid
+    if destination == 'about-shift'
+      assign target = pages[destination] | default: pages.about
+    else
+      assign target = collections[destination]
+    endif
+    if target.url == blank or destination != 'catalog' and existing_urls contains target.url
+      continue
+    endif
+  -%}
+  <li>
+    <a class="{{ item_class }}" href="{{ target.url }}" {% if request.path == target.url %}aria-current="page"{% endif %}>
+      <span>{{ labels[forloop.index0] }}</span>
+    </a>
+  </li>
+{%- endfor -%}

@@ -58,8 +58,8 @@
     }
   },
   "wishlist": {
-    "save": "Save",
-    "save_product": "Save {{ title }}",
+    "save": "Save for later",
+    "save_product": "Save {{ title }} for later",
     "view_saved": "View saved pieces"
   },
   "newsletter": {
@@ -223,7 +223,7 @@
   },
   "templates": {
     "search": {
-      "no_results": "No results found for “{{ terms }}”. Check the spelling or use a different word or phrase.",
+      "no_results": "We couldn’t find “{{ terms }}”. Try a shorter search or browse by space.",
       "page": "Page",
       "products": "Products",
       "results_pages_with_count": {

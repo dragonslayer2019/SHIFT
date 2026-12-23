@@ -1,0 +1,62 @@
+{{ 'section-shift-founder.css' | asset_url | stylesheet_tag }}
+
+<section class="shift-founder color-{{ section.settings.color_scheme }} gradient">
+  <div class="shift-founder__inner page-width">
+    <figure class="shift-founder__figure">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            widths: '400, 640, 800, 1100, 1400, 1600',
+            sizes: '(min-width: 990px) 48vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.image_alt
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'shift-moving-day.webp' | asset_url }}"
+          width="1536"
+          height="1024"
+          alt="{{ section.settings.image_alt | escape }}"
+          loading="lazy"
+        >
+        <figcaption>Moving day in Japan · AI recreation</figcaption>
+      {%- endif -%}
+      {% render 'shift-xi', pose: 'move' %}
+    </figure>
+    <div class="shift-founder__letter">
+      <p class="shift-founder__label">{{ section.settings.label | escape }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="shift-founder__body rte">{{ section.settings.text }}</div>
+      {%- if section.settings.signature != blank -%}
+        <p class="shift-founder__signature">{{ section.settings.signature | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.story_page != blank and section.settings.link_label != blank -%}
+        <a href="{{ section.settings.story_page.url }}" class="shift-editorial-link">
+          {{ section.settings.link_label | escape }} <span aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SHIFT founder letter",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "A note from the founder" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "It started with an empty apartment." },
+    { "type": "richtext", "id": "text", "label": "Letter" },
+    { "type": "text", "id": "signature", "label": "Signature" },
+    { "type": "page", "id": "story_page", "label": "Story page" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Our story" },
+    { "type": "image_picker", "id": "image", "label": "Photograph" },
+    { "type": "text", "id": "image_alt", "label": "Image description" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "presets": [{ "name": "SHIFT founder letter" }]
+}
+{% endschema %}

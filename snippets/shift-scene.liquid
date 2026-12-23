@@ -1,0 +1,17 @@
+{% doc %}
+  Product-specific lifestyle photo, also used on single-image cards.
+  @param {product} item - Product to illustrate
+  @param {boolean} [decorative] - Hide redundant hover imagery from screen readers
+{% enddoc %}
+{%- liquid
+  assign scene = item.metafields.custom.scene_image.value.preview_image
+  assign alt = scene.alt | default: item.title
+  assign sizes = '(min-width: 1300px) 660px, (min-width: 750px) 55vw, 100vw'
+  if decorative
+    assign alt = ''
+    assign sizes = '(min-width: 990px) 25vw, 50vw'
+  endif
+  if scene != blank
+    echo scene | image_url: width: 1600 | image_tag: widths: '320, 550, 750, 1100, 1500', sizes: sizes, loading: 'lazy', class: 'motion-reduce shift-scene', alt: alt
+  endif
+-%}

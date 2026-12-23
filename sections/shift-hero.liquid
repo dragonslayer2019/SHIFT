@@ -1,36 +1,29 @@
 {{ 'section-shift-home.css' | asset_url | stylesheet_tag }}
 
 <section class="shift-section shift-section--hero color-{{ section.settings.color_scheme }} gradient">
-  <div class="shift-section__inner shift-hero__inner page-width">
+  <div class="shift-section__inner shift-hero__inner">
     <div class="shift-hero__grid">
       <div class="shift-hero__merchandise">
-        {%- if section.settings.image != blank -%}
+        {%- if section.settings.mode == 'static' and section.settings.image != blank -%}
           <div class="shift-hero__media">
             {{
               section.settings.image
               | image_url: width: 2000
               | image_tag:
                 widths: '550, 750, 1100, 1500, 2000',
-                sizes: '(min-width: 990px) calc(100vw - 10rem), 100vw',
+                sizes: '(min-width: 750px) 58vw, 100vw',
                 fetchpriority: 'high',
                 class: 'shift-hero__image',
                 alt: section.settings.image_alt
             }}
           </div>
         {%- else -%}
-          <div class="shift-hero__media shift-hero__placeholder shift-placeholder" role="img" aria-label="Products not configured">
-            <span class="shift-placeholder__label">Scene image not configured</span>
-            <div>
-              <p class="shift-placeholder__title">Show small-space life.</p>
-              <p class="shift-placeholder__text">Add an editable apartment scene in the theme editor.</p>
-            </div>
-          </div>
+          {% render 'shift-room', hero: section %}
         {%- endif -%}
       </div>
 
-      <span class="shift-hero__scrim" aria-hidden="true"></span>
-
       <div class="shift-hero__copy">
+        {% render 'shift-evening', scene: 'catalog' %}
         {%- if section.settings.eyebrow != blank -%}
           <p class="shift-kicker">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
@@ -47,8 +40,10 @@
               {% if section.settings.primary_link != blank %}href="{{ section.settings.primary_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
             >
               {{ section.settings.primary_label | escape }}
+              <span class="svg-wrapper" aria-hidden="true">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
             </a>
           {%- endif -%}
+          {% render 'shift-finder' %}
           {%- if section.settings.secondary_label != blank -%}
             <a
               class="button button--secondary"
@@ -72,7 +67,15 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Small-space goods, chosen with purpose" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Make more room for your life." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Useful, good-looking pieces for rental living rooms and hardworking desks—selected to make limited space feel easier to use.</p>" },
-    { "type": "image_picker", "id": "image", "label": "Apartment scene" },
+    { "type": "header", "content": "Apartment" },
+    { "type": "select", "id": "mode", "label": "Scene mode", "default": "static", "options": [
+      { "value": "static", "label": "Static photo" }, { "value": "interactive", "label": "Interactive room" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Static photo", "info": "Without a static photo the interactive room appears." },
+    { "type": "paragraph", "content": "For interactive scenes use matching 3:2 views. Empty slots use the original apartment." },
+    { "type": "image_picker", "id": "morning", "label": "Morning" },
+    { "type": "image_picker", "id": "afternoon", "label": "Afternoon" },
+    { "type": "image_picker", "id": "evening", "label": "Evening" },
     { "type": "text", "id": "image_alt", "label": "Image alternative text", "default": "Warm compact apartment arranged for everyday living" },
     { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Shop living spaces" },
     { "type": "url", "id": "primary_link", "label": "Primary button link" },

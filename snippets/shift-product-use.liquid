@@ -1,0 +1,5 @@
+{% doc %}
+  Short product description for the SHIFT catalog. Prefer merchant-entered copy.
+  @param {product} item - Product being displayed.
+{% enddoc %}
+{{- item.metafields.custom.space_fit.value | default: item.type | escape -}}

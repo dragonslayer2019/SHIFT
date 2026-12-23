@@ -29,11 +29,18 @@
                   </div>
                 </div>
               {%- endif -%}
+              {% if block.settings.link contains 'living-spaces' %}
+                {% render 'shift-xi', pose: 'read' %}
+              {% else %}
+                {% render 'shift-xi', pose: 'stretch' %}
+              {% endif %}
             </div>
             <div class="shift-path__content">
+              {%- assign space_handle = block.settings.link | split: '/' | last -%}
+              {% render 'shift-evening', scene: space_handle %}
               <h3 class="shift-path__heading">{{ block.settings.heading | escape }}</h3>
               <p class="shift-path__text">{{ block.settings.text | escape }}</p>
-              <span class="shift-path__cta shift-tactile">{{ block.settings.link_label | escape }} <span aria-hidden="true">→</span></span>
+              <span class="shift-path__cta shift-editorial-link">{{ block.settings.link_label | escape }} <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </article>

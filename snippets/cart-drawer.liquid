@@ -33,6 +33,7 @@
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
+              {% render 'shift-xi', pose: 'basket' %}
               <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
               <button
                 class="drawer__close"
@@ -44,6 +45,8 @@
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </span>
               </button>
+              <p class="shift-browse-intro">Which corner of home would you like to start with?</p>
+              {% render 'shift-browse-spaces', drawer: true %}
               <a href="{{ shift_catalog_url }}" class="button">
                 {{ 'general.continue_shopping' | t }}
               </a>
@@ -164,6 +167,9 @@
                               modal_id: cart_disclosure_modal_id
                             -%}
                           </div>
+
+                          {%- capture purpose -%}{% render 'shift-product-use', item: item.product %}{%- endcapture -%}
+                          {%- if purpose != blank -%}<span class="shift-card-note">{{ purpose }}</span>{%- endif -%}
 
                           {%- if item.original_price != item.final_price -%}
                             <div class="cart-item__discounted-prices">
