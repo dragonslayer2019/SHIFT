@@ -5,6 +5,7 @@
   @param {object} [placement] - Optional photo layout.
   @param {block} [editor_block] - Editor selection target.
 {% enddoc %}
+{%- if settings.xi_mode == 'embedded' -%}
 {%- assign character = pose | prepend: 'shift-xi-' | append: '.webp' -%}
 <shift-xi aria-hidden="true" data-pose="{{ pose }}"
   {{ editor_block.shopify_attributes }}
@@ -33,3 +34,4 @@
   </svg>
   {%- endif -%}
 </shift-xi>
+{%- endif -%}

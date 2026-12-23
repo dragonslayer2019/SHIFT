@@ -8,6 +8,23 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "SHIFT · Xi",
+    "settings": [
+      {
+        "type": "select",
+        "id": "xi_mode",
+        "label": "Illustration display",
+        "default": "fixed",
+        "options": [
+          { "value": "fixed", "label": "One companion by the screen edge" },
+          { "value": "embedded", "label": "Original in-photo illustrations" },
+          { "value": "off", "label": "Hide Xi" }
+        ],
+        "info": "The companion changes pose by section. Product photo settings only apply in the original mode."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.logo.name",
     "settings": [
       {

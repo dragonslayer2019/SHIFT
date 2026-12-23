@@ -19,3 +19,99 @@ if (!customElements.get('shift-xi') && 'IntersectionObserver' in window) {
     }
   });
 }
+
+// Fixed mode. Never follow individual slides or subscribe to their four-second timer.
+if (!customElements.get('shift-companion')) {
+  customElements.define('shift-companion', class extends HTMLElement {
+    connectedCallback() {
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const events = new AbortController();
+      const options = { signal: events.signal, passive: true };
+      let areas = [];
+      let frame;
+      let timer;
+      let requested;
+      let current;
+      let active;
+      const render = async (pose) => {
+        if (pose === current) { this.hidden = false; return; }
+        const image = new Image();
+        image.alt = '';
+        image.src = this.dataset[pose];
+        try { await image.decode(); } catch {
+          if (pose === requested) this.hidden = true;
+          return;
+        }
+        if (pose !== requested || events.signal.aborted) return;
+        this.replaceChildren(image);
+        this.dataset.pose = current = pose;
+        this.hidden = false;
+        queue();
+        if (!motion.matches && image.animate) {
+          image.animate([{ opacity: .35, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 210, easing: 'ease-out' });
+        }
+      };
+      const update = () => {
+        frame = null;
+        const mid = innerHeight * .48;
+        let next;
+        let distance = Infinity;
+        for (const area of areas) {
+          const rect = area.getBoundingClientRect();
+          if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) continue;
+          // A small dead band keeps poses steady near section boundaries.
+          const gap = Math.max(rect.top - mid, mid - rect.bottom, 0) - (area === active ? 22 : 0);
+          if (gap < distance) { next = area; distance = gap; }
+        }
+        active = next;
+        let pose = this.dataset.default;
+        if (next?.matches('footer')) pose = 'thanks';
+        else if (next?.matches('shift-studio')) {
+          const panel = next.querySelector('[data-room]:not([hidden])');
+          const index = panel?.querySelector('.shift-layered__scene')?.dataset.style || 0;
+          pose = panel?.dataset.room === 'living' ? ['fridge', 'kitchen', 'sofa', 'tv'][index] || 'read' : 'laptop';
+        } else if (next?.matches('.shift-founder')) pose = 'move';
+        else if (next?.matches('.shift-section--paths, shift-story')) pose = 'read';
+        else if (next?.matches('shift-favorites, .related-products, #product-grid')) pose = 'basket';
+        else if (next?.matches('.shift-section--hero')) pose = 'hello';
+        // Yield to controls at the fixed anchor, especially on narrow screens.
+        const box = this.getBoundingClientRect();
+        if (box.width) {
+          const x = box.left + box.width / 2;
+          const overControl = [0.25, 0.75].some((part) =>
+            document.elementFromPoint(x, box.top + box.height * part)?.closest('button, input, select, textarea, .button, [role="button"], .shift-desk-board')
+          );
+          this.toggleAttribute('data-yield', overControl);
+        }
+        if (pose === requested) return;
+        requested = pose;
+        clearTimeout(timer);
+        timer = setTimeout(() => render(pose), current ? 140 : 0);
+      };
+      const queue = () => { frame ??= requestAnimationFrame(update); };
+      const changes = new MutationObserver(queue);
+      const refresh = () => {
+        areas = document.querySelectorAll('.shift-section--hero, shift-favorites, .shift-founder, .shift-section--paths, shift-studio, shift-story, main product-info, #product-grid, .related-products, footer.footer');
+        changes.disconnect();
+        document.querySelectorAll('shift-studio').forEach((studio) => changes.observe(studio, {
+          subtree: true, attributes: true, attributeFilter: ['data-style', 'hidden'],
+        }));
+        queue();
+      };
+      window.addEventListener('scroll', queue, options);
+      window.addEventListener('resize', queue, options);
+      window.addEventListener('pageshow', refresh, options);
+      document.addEventListener('shopify:section:load', refresh, options);
+      document.addEventListener('shopify:section:unload', refresh, options);
+      refresh();
+      this.cleanup = () => {
+        events.abort();
+        changes.disconnect();
+        clearTimeout(timer);
+        cancelAnimationFrame(frame);
+      };
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  });
+}

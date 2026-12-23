@@ -143,3 +143,32 @@ shift-xi[data-placed]::before { top: auto; height: 4%; }
     --y: var(--xi-my, var(--xi-y));
   }
 }
+
+/* One quiet, non-interactive figure, opposite the floating cart. */
+shift-companion {
+  position: fixed;
+  z-index: 3;
+  left: max(env(safe-area-inset-left), .5vw);
+  bottom: max(env(safe-area-inset-bottom), 15px);
+  width: clamp(78px, 8vw, 122px);
+  height: min(16vh, 125px);
+  pointer-events: none;
+  user-select: none;
+}
+shift-companion[data-yield] { visibility: hidden; }
+shift-companion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(1px 3px 2px #30231330);
+}
+@media (max-width: 749px) {
+  shift-companion { width: 64px; height: 76px; left: env(safe-area-inset-left); }
+}
+body:has(dialog[open], cart-drawer.active, quick-add-modal[open], product-modal[open], .menu-opening, .search-modal[open], details[open] > .search-modal, .predictive-search--header[open], input:focus, textarea:focus) shift-companion,
+shift-companion[hidden] { display: none; }
+@media print {
+  shift-companion { display: none; }
+}

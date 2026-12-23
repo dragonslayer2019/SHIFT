@@ -1,0 +1,18 @@
+{%- liquid
+  assign poses = 'hello,basket,move,read,laptop,fridge,kitchen,sofa,tv,thanks,note' | split: ','
+  case request.page_type
+    when 'collection', 'cart', 'search', 'list-collections'
+      assign initial = 'basket'
+    when 'product'
+      assign initial = 'note'
+    when 'page', 'article', 'blog'
+      assign initial = 'read'
+    else
+      assign initial = 'hello'
+  endcase
+-%}
+<shift-companion hidden aria-hidden="true" data-default="{{ initial }}"
+  {% for pose in poses %}
+    data-{{ pose }}="{{ 'shift-xi-' | append: pose | append: '.webp' | asset_url }}"
+  {% endfor %}
+></shift-companion>

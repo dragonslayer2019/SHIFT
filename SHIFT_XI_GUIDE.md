@@ -2,6 +2,12 @@
 
 请先在开发店的 SHIFT Review — do not publish 中自定义主题。保存只影响当前主题，勿点击发布。
 
+## 默认模式（第 18 轮）
+
+主题设置 → SHIFT · Xi → Illustration display。默认 One companion by the screen edge，左下角只显示一位小夕。随浏览区域和生活场景换动作，轮播换片不换人。无需为新品上传人物或配置坐标。输入、弹窗与试摆控件优先。Hide Xi 可全局关闭主题人物。
+
+以下选品及排序仍然适用。逐商品插画、位置和动效设置仅在 Original in-photo illustrations 模式生效。此前配置保留，两个模式互斥。
+
 ## 首页推荐
 
 1. 打开首页 → Everyday favorites 所在的 Featured collection，勾选 Show illustrated carousel。

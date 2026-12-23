@@ -350,6 +350,9 @@
     </main>
 
     {% sections 'footer-group' %}
+    {%- unless settings.xi_mode == 'embedded' or settings.xi_mode == 'off' -%}
+      {% render 'shift-companion' %}
+    {%- endunless -%}
 
     {%- if settings.cart_type == 'drawer' and request.page_type != 'cart' -%}
       {%- render 'shift-floating-cart' -%}
