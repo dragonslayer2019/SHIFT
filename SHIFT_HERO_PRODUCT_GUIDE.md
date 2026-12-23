@@ -2,10 +2,8 @@
 
 ## 首页 → SHIFT hero
 
-1. Scene mode 选择 Interactive room。Morning、Afternoon、Evening 可分别上传照片，留空恢复对应的内置图。建议同一机位、相同物件位置、3:2 横图，更新 Image alternative text。默认打开傍晚。原图支持微风，自定义照片隐藏微风。台灯保留在照片里，没有开关。
+1. Scene mode 选择 Interactive room。Morning、Afternoon、Evening 可分别上传照片，留空恢复对应的内置图。建议同一机位、相同物件位置、3:2 横图，更新 Image alternative text。默认打开傍晚。画面仅保留三个时段按钮。
 2. 只想放一张图时选择 Static photo 并上传静态图。未上传时回到互动公寓。切换模式保留已有配置。
-3. 点击 Product hotspot 选择商品。标题、价格、链接跟随商品，清空选择即隐藏。Optional note 留空时跟随商品的 Everyday use，换品时检查手填内容。Story hotspot 填标题和故事，可加链接与按钮文字，清空标题隐藏。
-4. 两种热点合计最多四个，建议保留一至两个。左右、上下滑杆以照片左上角为原点，三个时段共用位置。检查手机和电脑，避开圆角和其他热点。底栏附近会自动向上避让。
 
 ## 商品 → 选择商品 → 元字段
 
@@ -14,7 +12,7 @@
 | 后台名称（带 SHIFT 前缀） | 键 | 类型 | 展示位置 |
 |---|---|---|---|
 | Short product description | space_fit | 单行文本 | 商品卡和标题上方，留空时使用商品类型 |
-| Everyday use | use_case | 多行文本 | 商品故事、未另填说明的首页商品热点 |
+| Everyday use | use_case | 多行文本 | 商品故事 |
 | Dimensions | dimensions | 单行文本 | 价格下方和 Good to know，含单位 |
 | Material | material | 单行文本 | 价格下方和 Good to know |
 | Best for | best_for | 多行文本 | Good to know |

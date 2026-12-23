@@ -13,26 +13,18 @@ shift-room {
   top: 50%;
   translate: -50% -50%;
 }
-.room-photo, .room-air {
+.room-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+  opacity: 0;
+  object-fit: cover;
 }
-.room-photo { opacity: 0; object-fit: cover; }
 shift-room[data-time=morning] [data-photo=morning],
 shift-room[data-time=afternoon] [data-photo=afternoon],
 shift-room[data-time=evening] [data-photo=evening] { opacity: 1; }
-shift-room[data-time=morning]:has([data-photo=morning][data-custom]) :is(.room-air, .room-wind),
-shift-room[data-time=afternoon]:has([data-photo=afternoon][data-custom]) :is(.room-air, .room-wind),
-shift-room[data-time=evening]:has([data-photo=evening][data-custom]) :is(.room-air, .room-wind) { display: none; }
-.room-sprig { transform-origin: 302px 0; }
-.room-curtain { transform-origin: 54px 0; }
-shift-room[data-time=evening] .room-air { opacity: .48; }
-.is-breezy .room-curtain { animation: shift-draft 7s ease-in-out infinite alternate; }
-.is-breezy .room-sprig { animation: shift-draft 4.2s ease-in-out infinite alternate-reverse; }
-@keyframes shift-draft { from { transform: rotate(-2deg); } to { transform: rotate(4deg); } }
 shift-room button {
   background: transparent;
   color: inherit;
@@ -43,23 +35,6 @@ shift-room button {
   min-width: 44px;
   border: 0;
 }
-shift-room button svg { width: 1.8rem; vertical-align: middle; }
-shift-room .room-pin {
-  position: absolute;
-  z-index: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  color: white;
-  font-size: 2.2rem;
-  background: radial-gradient(circle, #233129b8 43%, #fff 45% 47%, transparent 49%);
-}
-.room-pin:focus-visible, .room-pin:hover { outline: 2px solid white; outline-offset: -4px; }
-shift-room .room-pin {
-  left: clamp(24px, var(--pin-x), calc(100% - 24px));
-  left: clamp(50% - 50cqw + 24px, var(--pin-x), 50% + 50cqw - 24px);
-  top: clamp(50% - 50cqh + 24px, var(--pin-y), 50% + 50cqh - 70px - clamp(1rem, 3cqw, 2.4rem));
-}
-.room-note { overflow-wrap: anywhere; }
 .room-tools:not([hidden]) {
   display: flex;
   position: absolute;
@@ -83,32 +58,11 @@ shift-room .room-pin {
   box-shadow: inset 0 0 0 4px #fbf8ee;
   color: white;
 }
-.room-wind[aria-pressed=true] { color: #aa4628; }
-.room-note {
-  width: min(44rem, 92vw);
-  padding: 3rem;
-  background: #faf7ef;
-  color: #2e3d32;
-  border: 0;
-  border-radius: 1.6rem;
-  letter-spacing: 0;
-}
-.room-note h2 { font-size: 3.2rem; line-height: 1.05; margin: 1.6rem 0; }
-.room-note::backdrop { background: #1a241d88; }
-.room-note form { position: absolute; right: 1rem; top: 1rem; }
-body:has(.room-note[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .room-photo { transition: opacity 520ms ease-in-out; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .room-wind, .room-air { display: none; }
 }
 @media (min-width: 750px) and (max-width: 989px) {
   .shift-hero__grid:has(shift-room) { grid-template-columns: 1fr; }
   .shift-hero__grid:has(shift-room) .shift-hero__merchandise { grid-area: auto; aspect-ratio: 3/2; }
   .shift-hero__grid:has(shift-room) .shift-hero__copy { grid-area: auto; padding: 3rem 5rem; }
-}
-/* Reserve separate 44px touch targets for the book and the time controls. */
-@media (max-width: 389px) {
-  .shift-hero__merchandise:has(shift-room) { aspect-ratio: 5 / 4; }
 }

@@ -1,12 +1,12 @@
 {% doc %}
   Interactive apartment.
-  @param {section} hero - Hero images and hotspots
+  @param {section} hero - Time-of-day images
 {% enddoc %}
 {{ 'shift-room.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'shift-room.js' | asset_url }}" defer></script>
 {%- assign hours = 'morning,afternoon,evening' | split: ',' -%}
 <shift-room data-time="evening">
-  <div class="room-frame" role="group" aria-label="{{ hero.settings.image_alt | escape }}">
+  <div class="room-frame" role="img" aria-label="{{ hero.settings.image_alt | escape }}">
     {%- for hour in hours reversed -%}
       {%- liquid
         assign photo = hero.settings[hour]
@@ -22,68 +22,16 @@
         endcase
       -%}
       {% if photo != blank %}
-        {{ photo | image_url: width: 2000 | image_tag: class: 'room-photo', data-photo: hour, data-custom: 'true', widths: '550, 750, 1100, 1500, 2000', sizes: '(min-width: 990px) 60vw, 100vw', fetchpriority: priority, alt: '', style: 'object-position: center' }}
+        {{ photo | image_url: width: 2000 | image_tag: class: 'room-photo', data-photo: hour, widths: '550, 750, 1100, 1500, 2000', sizes: '(min-width: 990px) 60vw, 100vw', fetchpriority: priority, alt: '', style: 'object-position: center' }}
       {% else %}
         <img class="room-photo" data-photo="{{ hour }}" src="{{ asset | asset_url }}" width="1536" height="1024" fetchpriority="{{ priority }}" alt="">
       {% endif %}
     {%- endfor -%}
-    <svg class="room-air" viewBox="0 0 768 512" aria-hidden="true">
-      <g class="room-curtain" fill="#fff9e9">
-        <path opacity=".21" d="M0 0H63C54 94 101 195 98 234Q60 229 0 246Z"/>
-        <path opacity=".18" d="M54 0Q63 140 74 233L88 233Q60 87 59 0Z"/>
-      </g>
-      <g class="room-sprig" fill="#394b28">
-        <path d="M302 1Q326 53 365 75" stroke="#45341b" stroke-width="2" fill="none"/>
-        <path d="M320 37Q329 4 346 11Q342 32 320 37M333 51Q345 35 366 44Q350 59 333 51M349 64Q336 73 346 96Q364 85 349 64M361 72Q380 61 391 81Q370 86 361 72"/>
-      </g>
-    </svg>
-    {%- assign notes = '' -%}
-    {% for block in hero.blocks %}
-      {%- liquid
-        assign piece = block.settings.piece
-        assign title = block.settings.title
-        assign copy = block.settings.text
-        if block.type == 'product'
-          if piece == blank
-            continue
-          endif
-          assign title = piece.title
-          assign copy = copy | default: piece.metafields.custom.use_case.value
-        endif
-        if title == blank
-          continue
-        endif
-      -%}
-      <button hidden type="button" class="room-pin" style="--pin-x: {{ block.settings.x }}%; --pin-y: {{ block.settings.y }}%"
-        data-story="{{ block.id }}" aria-label="{{ title | escape }}" aria-haspopup="dialog" {{ block.shopify_attributes }}>+</button>
-      {%- capture notes -%}
-        {{ notes }}
-        <div data-note="{{ block.id }}" hidden>
-          {% render 'shift-evening', scene: 'catalog' %}
-          <h2 id="Room-{{ hero.id }}-{{ block.id }}">{{ title | escape }}</h2>
-          {% if copy != blank %}<p>{{ copy | escape | newline_to_br }}</p>{% endif %}
-          {% if block.type == 'product' %}
-            <a class="button" href="{{ piece.url }}">View product · {% if piece.price_varies %}From {% endif %}{{ piece.price | money_with_currency }}</a>
-          {% elsif block.settings.link != blank and block.settings.label != blank %}
-            <a class="shift-editorial-link" href="{{ block.settings.link | escape }}">{{ block.settings.label | escape }} →</a>
-          {% endif %}
-        </div>
-      {%- endcapture -%}
-    {% endfor %}
   </div>
   {% render 'shift-xi', pose: 'hello' %}
   <div hidden class="room-tools" role="group" aria-label="Time of day">
     {%- for hour in hours -%}
       <button type="button" data-hour="{{ hour }}" aria-pressed="{% if hour == 'evening' %}true{% else %}false{% endif %}">{{ hour | capitalize }}</button>
     {%- endfor -%}
-    <button type="button" class="room-wind" title="Window breeze" aria-label="Window breeze" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>
-    </button>
   </div>
-  {% if notes != blank %}
-    <dialog class="room-note">
-      <form method="dialog"><button aria-label="Close">{{ 'icon-close.svg' | inline_asset_content }}</button></form>
-      {{ notes }}
-    </dialog>
-  {% endif %}
 </shift-room>
