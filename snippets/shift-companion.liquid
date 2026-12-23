@@ -1,5 +1,5 @@
 {%- liquid
-  assign poses = 'hello,basket,move,read,laptop,fridge,kitchen,sofa,tv,thanks,note' | split: ','
+  assign poses = 'hello,basket,move,read,laptop,fridge,kitchen,sofa,tv,note' | split: ','
   case request.page_type
     when 'collection', 'cart', 'search', 'list-collections'
       assign initial = 'basket'
@@ -12,6 +12,7 @@
   endcase
 -%}
 <shift-companion hidden aria-hidden="true" data-default="{{ initial }}"
+  data-thanks="{{ 'shift-xi-gift.webp' | asset_url }}"
   {% for pose in poses %}
     data-{{ pose }}="{{ 'shift-xi-' | append: pose | append: '.webp' | asset_url }}"
   {% endfor %}
