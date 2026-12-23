@@ -21,15 +21,16 @@ if (window.HTMLDialogElement && !customElements.get('shift-finder')) {
         if (target?.dataset.to) show(target.dataset.to);
         if (target?.hasAttribute('data-style-choice')) {
           const room = target.closest('[data-page]').dataset.page;
-          const desk = document.querySelector('shift-layered-products[data-room="' + room + '"]');
-          const surface = desk?.querySelector('[data-arrange="' + target.dataset.styleChoice + '"]');
+          const index = target.hasAttribute('data-skip') ? '' : '[data-index="' + target.dataset.styleChoice + '"]';
+          const desk = document.querySelector('shift-layered-products[data-room="' + room + '"]' + index);
+          const surface = desk?.querySelector('[data-arrange][aria-pressed=true]');
           if (!surface || !desk.querySelector('.shift-desk-pin:enabled')) {
             show(room + '-fallback');
             return;
           }
           dialog.close();
-          desk.closest('shift-studio').selectRoom(room);
-          desk.dispatchEvent(new CustomEvent('shift:preview', { detail: { layout: Number(target.dataset.styleChoice) } }));
+          desk.closest('shift-studio').activate(desk);
+          desk.dispatchEvent(new CustomEvent('shift:preview'));
           surface.focus({ preventScroll: true });
           desk.closest('shift-studio').scrollIntoView({
             behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

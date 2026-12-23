@@ -56,9 +56,13 @@
   border-radius: .6rem;
 }
 .shift-layered .shift-layered__object:not(:disabled) { cursor: grab; }
-.shift-layered__object[data-piece="1"] { --x: 29%; --y: 65%; --size: 21%; --ratio: .69; --spread: 92%; }
-.shift-layered__object[data-piece="2"] { --x: 49%; --y: 86%; --size: 30%; --ratio: 1.94; --spread: 85%; }
-.shift-layered__object[data-piece="3"] { --x: 72%; --y: 57%; --size: 34%; --ratio: 2.43; --spread: 57%; }
+.shift-layered__object { --spread: 80%; --ratio: 1; }
+.shift-layered__object[data-art="phone"] { --base-size: 21; --ratio: .69; --spread: 92%; }
+.shift-layered__object[data-art="pen"] { --base-size: 30; --ratio: 1.94; --spread: 85%; }
+.shift-layered__object[data-art="cable"] { --base-size: 34; --ratio: 2.43; --spread: 57%; }
+.shift-layered__object[data-art="hook"] { --base-size: 10; --ratio: .356; }
+.shift-layered__object[data-art="bloom"] { --base-size: 15; --ratio: .535; }
+.shift-layered__object[data-art="pocket"] { --base-size: 19; --ratio: .747; }
 .shift-layered__object::before {
   content: '';
   position: absolute;
@@ -70,7 +74,7 @@
   background: radial-gradient(ellipse, #4c200d65, transparent 71%);
   filter: blur(3px);
 }
-.shift-layered__object[data-piece="1"]::before { height: 13%; bottom: -4%; }
+.shift-layered__object[data-art="phone"]::before { height: 13%; bottom: -4%; }
 .shift-layered__object img {
   position: absolute;
   pointer-events: none;
@@ -78,10 +82,10 @@
   height: auto;
   filter: drop-shadow(.45rem .65rem .45rem #54250733);
 }
-.shift-layered__object[data-piece="1"] img { width: 171%; left: -39%; top: -9.5%; }
-.shift-layered__object[data-piece="2"] img { width: 134%; left: -20%; top: -47%; }
-.shift-layered__object[data-piece="3"] img { width: 110%; left: -5%; top: -24%; }
-.shift-layered .shift-layered__object img.shift-desk-custom {
+.shift-layered__object[data-art="phone"] img { width: 171%; left: -39%; top: -9.5%; }
+.shift-layered__object[data-art="pen"] img { width: 134%; left: -20%; top: -47%; }
+.shift-layered__object[data-art="cable"] img { width: 110%; left: -5%; top: -24%; }
+.shift-layered__object:is([data-art="custom"], [data-art="hook"], [data-art="bloom"], [data-art="pocket"]) img {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -177,10 +181,6 @@ body:has(.shift-desk-dialog[open]) { overflow: hidden; }
   .shift-layered__object:not(.is-moving) { transition: left .38s ease, top .38s ease, transform .38s ease, opacity .22s, visibility .22s; }
   .shift-layered__object img { transition: translate .17s ease, filter .17s ease; }
 }
-.shift-layered__background[data-surface] { opacity: 0; }
-.shift-layered__scene[data-style="1"] [data-surface="1"],
-.shift-layered__scene[data-style="3"] [data-surface="3"],
-.shift-layered__scene[data-style="2"] [data-surface="2"] { opacity: 1; }
 [data-room=desk] .shift-layered__scene[data-style="2"] .shift-layered__object,
 [data-room=living] .shift-layered__scene[data-style="3"] .shift-layered__object {
   filter: brightness(.83) sepia(.24) drop-shadow(.6rem .6rem .6rem #18090070);
@@ -203,7 +203,6 @@ body:has(.shift-desk-dialog[open]) { overflow: hidden; }
   .shift-desk-tools [data-arrange]::before { width: 1rem; height: 1rem; margin-right: .25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .shift-layered__background[data-surface] { transition: opacity .38s ease; }
 }
 @media (orientation: landscape) and (max-height: 540px) {
   .shift-desk-dialog {
@@ -236,15 +235,12 @@ shift-layered-products:not([hidden]) { display: block; }
   color: var(--shift-accent);
   box-shadow: 0 2px var(--shift-accent);
 }
-[data-room=living] .shift-layered__object[data-piece="1"] { --x: 31%; --y: 70%; --size: 10%; --ratio: .356; }
-[data-room=living] .shift-layered__object[data-piece="2"] { --x: 49%; --y: 56%; --size: 15%; --ratio: .535; }
-[data-room=living] .shift-layered__object[data-piece="3"] { --x: 68%; --y: 75%; --size: 19%; --ratio: .747; }
+shift-studio[hidden], shift-layered-products[hidden] { display: none; }
+.shift-desk-tools [role=group] { flex-wrap: wrap; row-gap: 0; min-width: 0; }
+.shift-desk-tools button { overflow-wrap: anywhere; }
+.shift-desk-tools button:not([data-arrange]) { flex-shrink: 0; }
 [data-room=living] .shift-layered__object::before { display: none; }
 [data-room=living] .shift-layered__object[data-piece] img {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   filter: drop-shadow(.15rem .3rem .18rem #44251548) drop-shadow(.45rem .7rem .55rem #45250c30);
 }
 [data-room=living] [data-arrange]::before { display: none; }

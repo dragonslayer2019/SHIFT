@@ -30,7 +30,18 @@ if (!customElements.get('shift-layered-products')) {
       // Safe mounting rectangles in the four photographs, as percentages.
       const bounds = [[22, 81, 10, 88], [17, 84, 12, 83], [24, 87, 11, 74], [22, 82, 11, 76]];
       const positions = new Map();
-      let layout = 0;
+      const layout = Number(this.dataset.index);
+      const preset = this.dataset.preset;
+      const [leftEdge, rightEdge, topEdge, floor] = living ? bounds[layout] : [2, 98, 0, 93];
+      // Limit tall uploads by their height, and leave room for neighbouring pieces.
+      for (const pin of pins) {
+        const style = getComputedStyle(pin);
+        const ratio = Number(style.getPropertyValue('--ratio'));
+        const natural = parseFloat(style.getPropertyValue('--base-size')) || (living ? 16 : 25);
+        const size = Math.min(natural * Number(pin.dataset.scale) / 100,
+          (living ? 40 : 44) * ratio / 1.5, living ? 20 : 36);
+        pin.style.setProperty('--size', size + '%');
+      }
 
       let manual = false;
       const bit = (slot) => 1 << (Number(slot) - 1);
@@ -43,35 +54,35 @@ if (!customElements.get('shift-layered-products')) {
       const place = (pin, x, y) => {
         const style = getComputedStyle(pin);
         const width = parseFloat(style.getPropertyValue('--size'));
-        const [left, right, top, bottom] = living ? bounds[layout] : [2, 98, 0, 93];
+
         const height = 1.5 * width / parseFloat(style.getPropertyValue('--ratio'));
-        y = clamp(y, living ? top + height : 51, bottom);
+        y = clamp(y, living ? topEdge + height : 51, floor);
         const depth = living ? 1 : .8 + y * .003;
-        x = clamp(x, left + width * depth / 2, right - width * depth / 2);
+        x = clamp(x, leftEdge + width * depth / 2, rightEdge - width * depth / 2);
         positions.set(pin, [x, y]);
         pin.style.setProperty('--x', x + '%');
         pin.style.setProperty('--y', y + '%');
         pin.style.setProperty('--depth', depth);
         pin.style.zIndex = Math.round(y);
       };
-      const markLayout = () => {
-        this.querySelectorAll('[data-arrange]').forEach((button) => {
-          button.setAttribute('aria-pressed', Number(button.dataset.arrange) === layout);
-        });
-      };
       const arrange = () => {
-        const preset = (pin) => layouts[layout][pin.dataset.piece - 1];
-        const visible = pins.filter(active).sort((a, b) => preset(a)[0] - preset(b)[0]);
+        const anchor = (pin) => layouts[layout][pin.dataset.piece - 1];
+        const visible = pins.filter(active).sort((a, b) => anchor(a)[0] - anchor(b)[0]);
         visible.forEach((pin, index) => {
-          let point = preset(pin);
+          let point = anchor(pin);
           if (living && visible.length === 1) point = [50, 68];
           else if (visible.length === 1) point = [[50, 74], [38, 79], [62, 65]][layout];
           if (visible.length === 2) point = [[[32, 63], [66, 79]], [[34, 81], [69, 60]], [[35, 69], [70, 62]], [[34, 60], [66, 72]]][layout][index];
+          if (preset === 'row') {
+            const spacing = living ? 20 : 30;
+            point = [50 + spacing * (index - (visible.length - 1) / 2), living ? 70 : 80];
+          } else if (preset === 'mirror') {
+            point = [leftEdge + rightEdge - point[0], point[1]];
+          }
           place(pin, ...point);
         });
         manual = false;
-        scene.dataset.style = layout;
-        markLayout();
+
       };
       const settle = (pin) => {
         const [x, y] = positions.get(pin);
@@ -119,7 +130,7 @@ if (!customElements.get('shift-layered-products')) {
           control.setAttribute('aria-pressed', String(Boolean(mask & bit(control.dataset.piece))));
         });
         pins.forEach((object) => {
-          object.classList.toggle('is-removed', !(mask & bit(object.dataset.layeredObject)));
+          object.classList.toggle('is-removed', !(mask & bit(object.dataset.piece)));
         });
         this.querySelectorAll('[data-total]').forEach((total) => {
           total.hidden = Number(total.dataset.total) !== mask;
@@ -170,6 +181,7 @@ if (!customElements.get('shift-layered-products')) {
           message.textContent = 'We couldn’t confirm the update. Check your cart before trying again.';
         } finally {
           lock(false);
+          add.disabled = !mask || selected().some((button) => !button.dataset.variant);
         }
       }, { signal: this.listeners.signal });
       const select = (event) => {
@@ -189,18 +201,12 @@ if (!customElements.get('shift-layered-products')) {
         render();
       };
       this.addEventListener('click', select, options);
-      this.addEventListener('shift:preview', (event) => {
-        layout = event.detail.layout;
+      this.addEventListener('shift:preview', () => {
         mask = full;
         manual = false;
         render();
       }, options);
-      this.querySelectorAll('[data-arrange], [data-rewind]').forEach((button) => {
-        button.addEventListener('click', () => {
-          layout = Number(button.dataset.arrange ?? layout);
-          arrange();
-        }, options);
-      });
+      this.querySelector('[data-rewind]').addEventListener('click', arrange, options);
       expand.addEventListener('click', () => {
         dialog.append(board);
         dialog.showModal();
@@ -208,7 +214,7 @@ if (!customElements.get('shift-layered-products')) {
       dialog.querySelector('[data-close-desk]').addEventListener('click', () => dialog.close(), options);
       dialog.addEventListener('close', () => {
         stage.prepend(board);
-        expand.focus({ preventScroll: true });
+        if (!this.hidden) expand.focus({ preventScroll: true });
       }, options);
 
       pins.forEach((pin) => {
@@ -260,24 +266,70 @@ if (!customElements.get('shift-studio')) {
   customElements.define('shift-studio', class extends HTMLElement {
     connectedCallback() {
       const group = this.querySelector('.shift-rooms');
-      const buttons = [...group.querySelectorAll('[data-room-choice]')];
-      for (const button of buttons) {
+      this.panels = [...this.querySelectorAll('shift-layered-products')];
+      this.rooms = [...group.querySelectorAll('[data-room-choice]')];
+      this.last = new Map();
+      for (const button of this.rooms) {
         const room = button.dataset.roomChoice;
-        button.hidden = !this.querySelector('[data-room="' + room + '"] [data-piece]');
+        button.hidden = !this.panels.some((panel) => panel.dataset.room === room);
         button.onclick = () => this.selectRoom(room);
       }
-      const available = buttons.filter((button) => !button.hidden);
-      group.hidden = available.length < 2;
-      this.selectRoom(available[0]?.dataset.roomChoice);
+      group.hidden = this.rooms.filter((button) => !button.hidden).length < 2;
+      this.hidden = !this.panels.length && !window.Shopify?.designMode;
+      for (const panel of this.panels) {
+        const tabs = panel.querySelector('.shift-desk-tools [role=group]');
+        tabs.replaceChildren();
+        for (const target of this.panels) {
+          if (panel.dataset.room !== target.dataset.room) continue;
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.dataset.arrange = target.dataset.index;
+          tab.textContent = target.dataset.label;
+          tab.setAttribute('aria-pressed', target === panel);
+          tab.onclick = () => {
+            if (target === panel) return;
+            const modal = panel.querySelector('dialog[open]');
+            modal?.close();
+            this.activate(target);
+            if (modal) {
+              // Fullscreen remains available even after clearing a scene.
+              const dialog = target.querySelector('dialog');
+              dialog.append(target.querySelector('.shift-desk-board'));
+              dialog.showModal();
+            }
+            target.querySelector('[data-arrange][aria-pressed=true]').focus({ preventScroll: true });
+          };
+          tabs.append(tab);
+        }
+      }
+      const wrapper = this.closest('.shopify-section');
+      if (window.Shopify?.designMode && wrapper) {
+        this.onSelect = (event) => {
+          const panel = this.panels.find((item) => item.dataset.block === event.detail.blockId);
+          if (panel) this.activate(panel);
+        };
+        this.addEventListener('shopify:block:select', this.onSelect);
+        this.wrapper = wrapper;
+      }
+      const retained = this.panels.find((item) => item.dataset.block === this.wrapper?.dataset.studioBlock);
+      this.activate(retained || this.panels[0]);
+    }
+
+    disconnectedCallback() {
+      if (this.onSelect) this.removeEventListener('shopify:block:select', this.onSelect);
     }
 
     selectRoom(room) {
-      this.querySelectorAll('[data-room]').forEach((panel) => {
-        panel.hidden = panel.dataset.room !== room;
-      });
-      this.querySelectorAll('[data-room-choice]').forEach((button) => {
-        button.setAttribute('aria-pressed', button.dataset.roomChoice === room);
-      });
+      this.activate(this.last.get(room) || this.panels.find((panel) => panel.dataset.room === room));
+    }
+
+    activate(target) {
+      if (!target) return;
+      const room = target.dataset.room;
+      this.last.set(room, target);
+      if (this.wrapper) this.wrapper.dataset.studioBlock = target.dataset.block;
+      this.panels.forEach((panel) => { panel.hidden = panel !== target; });
+      this.rooms.forEach((button) => button.setAttribute('aria-pressed', button.dataset.roomChoice === room));
     }
   });
 }

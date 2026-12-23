@@ -81,20 +81,21 @@
     },
     "layered_products": {
       "type": "shift-layered-products",
+      "blocks": {
+        "oak": { "type": "scene", "settings": {"surface": "oak", "title": "Oak", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "stone": { "type": "scene", "settings": {"surface": "stone", "title": "Stone", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "walnut": { "type": "scene", "settings": {"surface": "walnut", "title": "Walnut", "pieces": ["the-little-horizon", "the-pebble-pause", "the-cloud-rest"]} },
+        "fridge": { "type": "scene", "settings": {"surface": "fridge", "title": "Fridge", "pieces": ["the-key-perch", "the-note-bloom", "the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },
+        "kitchen": { "type": "scene", "settings": {"surface": "kitchen", "title": "Kitchen", "pieces": ["the-note-bloom", "the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },
+        "sofa": { "type": "scene", "settings": {"surface": "sofa", "title": "Sofa", "pieces": ["the-pocket-tile"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} },
+        "tv": { "type": "scene", "settings": {"surface": "tv", "title": "TV area", "pieces": ["the-key-perch", "the-note-bloom"], "note": "Use on a magnetic fridge door or metal board. Board and props not included."} }
+      },
+      "block_order": ["oak", "stone", "walnut", "fridge", "kitchen", "sofa", "tv"],
       "settings": {
         "enable_section": true,
         "heading": "Make the desk yours",
-        "color_scheme": "scheme-1",
-        "background_image": "",
-        "product_1": "the-little-horizon",
-        "cutout_1": "",
-        "product_2": "the-pebble-pause",
-        "cutout_2": "",
-        "product_3": "the-cloud-rest",
-        "cutout_3": "",
-        "living_product_1": "the-key-perch",
-        "living_product_2": "the-note-bloom",
-        "living_product_3": "the-pocket-tile"
+        "living_heading": "A place for the little things",
+        "color_scheme": "scheme-1"
       }
     }
   },
